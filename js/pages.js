@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * DYNAMIC PAGE RENDERER — SDIT ULUL ALBAB
+ * DYNAMIC PAGE RENDERER — SDIT ULUL ALBAB (MODERN EDITORIAL REDESIGN)
  * Membaca window.SCHOOL_DATA dan merender isi Beranda, Profil, atau PPDB.
  * ============================================================================
  */
@@ -41,64 +41,96 @@
     const profil = data.profil;
     const kepsek = profil.kepalaSekolah;
     const pimpinan = data.strukturOrganisasi.tingkat3;
+    const harian = data.program.sehariBersamaKami;
     const galeri = data.galeri;
+    const testimoni = data.testimoni;
+    const firstDaily = harian[0];
+    const firstTesti = testimoni[0];
     const kategoriGaleri = ["Semua"].concat(
       Array.from(new Set(galeri.map(function (g) { return g.kategori; })))
     );
 
+    const stars5 = Array(5).fill(icon("star")).join("");
+
     return (
-      /* 1. HERO SECTION */
-      '<section class="hero">' +
-      '  <div class="container hero-grid">' +
-      '    <div class="hero-content reveal">' +
-      '      <span class="badge badge--yellow"><span class="badge-dot"></span>' + esc(hero.badge) + "</span>" +
-      '      <h1 class="hero-title">' +
+      /* 1. HERO FULL-BLEED SCENE (TANPA BADGE PPDB, LANGSUNG FOTO SEKOLAH CERAH) */
+      '<section class="hero-scene">' +
+      '  <div class="hero-scene-bg">' +
+      '    <img src="' + esc(hero.gambar) + '" alt="' + esc(hero.gambarAlt) + '" fetchpriority="high">' +
+      "  </div>" +
+      '  <div class="hero-scene-scrim" aria-hidden="true"></div>' +
+      '  <div class="container hero-scene-inner">' +
+      '    <div class="hero-scene-copy reveal">' +
+      '      <div class="hero-scene-title-wrap">' +
+      '        <svg class="hero-spark-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">' +
+      '          <path d="M12 34c3-9 9-17 18-22"/><path d="M22 38c6-5 12-9 20-11"/><path d="M8 21c1-5 3-10 6-14"/>' +
+      "        </svg>" +
+      '        <h1 class="hero-scene-title">' +
       esc(hero.judulSebelum) + " " +
-      '        <span class="hero-rotator-wrap">' +
-      '          <span class="hero-rotator-word" id="hero-rotator" aria-live="polite">' + esc(hero.kataHighlight[0]) + "</span>" +
-      "        </span>" +
-      "      </h1>" +
-      '      <p class="hero-desc">' + esc(hero.deskripsi) + "</p>" +
-      '      <div class="hero-actions">' +
+      '          <span class="hero-rotator-wrap">' +
+      '            <span class="hero-rotator-word" id="hero-rotator" aria-live="polite">' + esc(hero.kataHighlight[0]) + "</span>" +
+      "          </span>" +
+      "        </h1>" +
+      "      </div>" +
+      '      <p class="hero-scene-desc">' + esc(hero.deskripsi) + "</p>" +
+      '      <div class="hero-scene-actions">' +
       '        <a href="' + esc(hero.ctaUtamaLink) + '" class="btn btn--primary btn--lg">' + esc(hero.ctaUtamaLabel) + " " + icon("arrowRight") + "</a>" +
-      '        <a href="' + waUrl("umum") + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">' + icon("whatsapp") + " " + esc(hero.ctaSekunderLabel) + "</a>" +
+      '        <a href="' + waUrl("umum") + '" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--lg">' + icon("whatsapp") + " " + esc(hero.ctaSekunderLabel) + "</a>" +
       "      </div>" +
       "    </div>" +
-      '    <div class="hero-visual reveal" style="--reveal-delay:120ms">' +
-      '      <div class="hero-photo-frame">' +
-      '        <img src="' + esc(hero.gambar) + '" alt="' + esc(hero.gambarAlt) + '" width="800" height="600" fetchpriority="high">' +
+
+      '    <div class="hero-floating-bar reveal" style="--reveal-delay:140ms">' +
+      '      <div class="hero-float-pill hero-float-pill--tilt">' +
+      '        <div class="hero-float-pill-icon">' + icon("shield") + "</div>" +
+      '        <div>' +
+      '          <div class="hero-float-pill-sub">' + esc(hero.badgeKiriLabel) + "</div>" +
+      '          <div class="hero-float-pill-val">' + esc(hero.badgeKiriNilai) + "</div>" +
+      "        </div>" +
       "      </div>" +
-      '      <div class="hero-float-grid">' +
-      hero.badgeMelayang
-        .map(function (b, idx) {
-          return (
-            '<div class="hero-float-card hero-float-card--' + idx + '" data-parallax="' + (idx === 0 ? "14" : "-12") + '">' +
-            '  <div class="hero-float-icon">' + icon(b.ikon) + "</div>" +
-            '  <div>' +
-            '    <div class="hero-float-title">' + esc(b.judul) + "</div>" +
-            '    <div class="hero-float-sub">' + esc(b.sub) + "</div>" +
-            "  </div>" +
-            "</div>"
-          );
+
+      '      <a href="#testimoni" class="hero-rating-pill" aria-label="Lihat testimoni wali murid">' +
+      '        <div class="avatar-stack">' +
+      testimoni
+        .slice(0, 4)
+        .map(function (t) {
+          return '<img src="' + esc(t.foto) + '" alt="' + esc(t.nama) + '" width="34" height="34">';
         })
         .join("") +
-      "      </div>" +
+      "        </div>" +
+      '        <div>' +
+      '          <div class="hero-rating-score">' + icon("star") + " " + esc(hero.ratingSkor) + "</div>" +
+      '          <div class="hero-rating-label">' + esc(hero.ratingLabel) + "</div>" +
+      "        </div>" +
+      "      </a>" +
+
+      '      <a href="#program" class="hero-preview-card" aria-label="Lihat program unggulan sekolah">' +
+      '        <img src="' + esc(hero.gambarMini) + '" alt="' + esc(hero.gambarMiniLabel) + '" width="256" height="160">' +
+      '        <span class="hero-preview-caption">' + esc(hero.gambarMiniLabel) + "</span>" +
+      "      </a>" +
       "    </div>" +
+      "  </div>" +
+
+      /* Cloud / Scalloped Organic Wave Divider menyatu ke section statistik */
+      '  <div class="hero-cloud-wave" aria-hidden="true">' +
+      '    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">' +
+      '      <path fill="#FFFBF5" d="M0,78 C55,22 145,18 205,64 C265,24 350,24 415,62 C475,18 575,16 645,60 C710,14 815,12 885,58 C955,20 1055,22 1125,64 C1190,18 1285,18 1350,60 C1385,40 1418,38 1440,56 L1440,110 L0,110 Z"></path>' +
+      "    </svg>" +
       "  </div>" +
       "</section>" +
 
-      /* 2. TRUST BAR / ANGKA KEUNGGULAN */
-      '<section class="trust-section" aria-label="Ringkasan keunggulan sekolah">' +
-      '  <div class="container trust-grid">' +
+      /* 2. ANGKA KEUNGGULAN (TEPAT DI BAWAH AWAN HERO — BERSIH & LAPANG) */
+      '<section class="stats-band" aria-label="Angka keunggulan sekolah">' +
+      '  <div class="container stats-grid">' +
       data.statistik
         .map(function (s, idx) {
+          const accentClass = "stat-number--" + (s.aksen || "ink");
           return (
-            '<div class="trust-item reveal" style="--reveal-delay:' + idx * 70 + 'ms">' +
-            '  <div class="trust-value" data-counter data-target="' + esc(s.angka) + '" data-prefix="' + esc(s.prefix) + '" data-suffix="' + esc(s.suffix) + '">' +
+            '<div class="stat-item reveal" style="--reveal-delay:' + idx * 80 + 'ms">' +
+            '  <div class="stat-number ' + accentClass + '" data-counter data-target="' + esc(s.angka) + '" data-prefix="' + esc(s.prefix) + '" data-suffix="' + esc(s.suffix) + '">' +
             esc(s.prefix) + esc(s.angka) + esc(s.suffix) +
             "  </div>" +
-            '  <div class="trust-label">' + esc(s.label) + "</div>" +
-            '  <div class="trust-sub">' + esc(s.sub) + "</div>" +
+            '  <div class="stat-label">' + esc(s.label) + "</div>" +
+            '  <div class="stat-sub">' + esc(s.sub) + "</div>" +
             "</div>"
           );
         })
@@ -106,72 +138,81 @@
       "  </div>" +
       "</section>" +
 
-      /* 3. PREVIEW PROFIL & STRUKTUR ORGANISASI */
+      /* 3. PREVIEW PROFIL, KOLASE EDITORIAL & SUARA KEPALA SEKOLAH (MODERN, NON-AI-SLOP) */
       '<section class="section" id="profil-preview">' +
-      '  <div class="container profile-preview-grid">' +
-      '    <div class="reveal">' +
-      '      <div class="section-eyebrow">Mengenal ' + esc(data.identitas.nama) + "</div>" +
-      '      <h2 class="section-title">Sekolah kecil yang akrab, terarah, dan tergabung dalam jaringan JSIT</h2>' +
-      '      <p class="section-desc">' + esc(profil.ringkasanBeranda) + "</p>" +
-      '      <div class="kepsek-mini-card">' +
-      '        <img class="kepsek-mini-avatar" src="' + esc(kepsek.foto) + '" alt="' + esc(kepsek.nama) + '" loading="lazy" width="76" height="76">' +
-      '        <div>' +
-      '          <p class="kepsek-mini-quote">&ldquo;' + esc(kepsek.kutipanSingkat) + '&rdquo;</p>' +
-      '          <div class="kepsek-mini-meta">' + esc(kepsek.nama) + "<span>" + esc(kepsek.jabatan) + "</span></div>" +
-      "        </div>" +
+      '  <div class="container editorial-about-grid">' +
+      '    <div class="collage-stage reveal">' +
+      '      <span class="collage-year-chip">Berdiri ' + esc(data.identitas.tahunBerdiri) + " • " + esc(data.identitas.badgeSingkat) + "</span>" +
+      '      <div class="collage-photo-back">' +
+      '        <img src="' + esc(profil.collageFoto2) + '" alt="' + esc(profil.collageFoto2Alt) + '" loading="lazy" width="320" height="400">' +
       "      </div>" +
-      '      <div class="profile-preview-actions">' +
-      '        <a href="profil.html" class="btn btn--secondary">Lihat Profil & Struktur Lengkap ' + icon("arrowRight") + "</a>" +
+      '      <div class="collage-photo-main">' +
+      '        <img src="' + esc(profil.collageFoto1) + '" alt="' + esc(profil.collageFoto1Alt) + '" loading="lazy" width="520" height="572">' +
       "      </div>" +
       "    </div>" +
-      '    <div class="leaders-preview-box reveal" style="--reveal-delay:120ms">' +
-      '      <div class="leaders-preview-head">' +
-      '        <div>' +
-      '          <div class="leaders-preview-title">Jajaran Pimpinan Inti Sekolah</div>' +
-      '          <div class="trust-sub">Struktur lengkap & dewan guru tersedia di halaman Profil</div>' +
+
+      '    <div class="reveal" style="--reveal-delay:120ms">' +
+      '      <div class="section-eyebrow">Mengenal ' + esc(data.identitas.nama) + "</div>" +
+      '      <h2 class="section-title">' + esc(profil.judulBeranda) + "</h2>" +
+      '      <p class="section-desc">' + esc(profil.ringkasanBeranda) + "</p>" +
+
+      '      <div class="principal-voice">' +
+      '        <span class="principal-voice-mark" aria-hidden="true">&ldquo;</span>' +
+      '        <p class="principal-voice-quote">&ldquo;' + esc(kepsek.kutipanSingkat) + '&rdquo;</p>' +
+      '        <div class="principal-voice-author">' +
+      '          <img src="' + esc(kepsek.foto) + '" alt="' + esc(kepsek.nama) + '" loading="lazy" width="52" height="52">' +
+      '          <div>' +
+      '            <div class="principal-voice-name">' + esc(kepsek.nama) + "</div>" +
+      '            <div class="principal-voice-role">' + esc(kepsek.jabatan) + "</div>" +
+      "          </div>" +
       "        </div>" +
-      '        <span class="badge badge--orange">Berdiri ' + esc(data.identitas.tahunBerdiri) + "</span>" +
       "      </div>" +
-      '      <div class="leaders-mini-grid">' +
+
+      '      <div class="leaders-dock">' +
+      '        <div class="leaders-dock-left">' +
+      '          <div class="leaders-dock-avatars">' +
       pimpinan
         .slice(0, 4)
         .map(function (p) {
-          return (
-            '<div class="leader-mini-item">' +
-            '  <img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '" loading="lazy" width="52" height="52">' +
-            '  <div>' +
-            '    <div class="leader-mini-name">' + esc(p.nama) + "</div>" +
-            '    <div class="leader-mini-role">' + esc(p.jabatan) + "</div>" +
-            "  </div>" +
-            "</div>"
-          );
+          return '<img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '" loading="lazy" width="40" height="40">';
         })
         .join("") +
-      "      </div>" +
-      '      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-warm); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">' +
-      '        <span style="font-size:0.84375rem; color:var(--ink-500);">Lihat bagan struktur organisasi & daftar wali kelas</span>' +
-      '        <a href="profil.html#struktur" class="btn btn--outline btn--sm">Selengkapnya ' + icon("arrowRight") + "</a>" +
+      "          </div>" +
+      '          <div>' +
+      '            <div class="leaders-dock-title">Jajaran Pimpinan & Dewan Guru</div>' +
+      '            <div class="leaders-dock-sub">Bagan struktur organisasi & wali kelas</div>' +
+      "          </div>" +
+      "        </div>" +
+      '        <a href="profil.html" class="btn btn--secondary btn--sm">Lihat Profil Lengkap ' + icon("arrowRight") + "</a>" +
       "      </div>" +
       "    </div>" +
       "  </div>" +
       "</section>" +
 
-      /* 4. PROGRAM & KEUNGGULAN SDIT + EKSTRAKURIKULER + SEHARI BERSAMA KAMI */
+      /* 4. PROGRAM UNGGULAN (BERGAMBAR + ANIMASI), EKSTRAKURIKULER & ALUR HARIAN (BERGAMBAR + MOTION) */
       '<section class="section section--alt" id="program">' +
       '  <div class="container">' +
-      '    <div class="section-head reveal">' +
-      '      <div class="section-eyebrow">Program & Keunggulan SDIT</div>' +
-      '      <h2 class="section-title">Memadukan pembinaan Al-Qur\'an, adab harian, dan belajar aktif</h2>' +
-      '      <p class="section-desc">Setiap program dirancang agar ananda tumbuh mencintai Al-Qur\'an, beribadah dengan sadar, dan tetap menikmati masa belajar sekolah dasar dengan gembira.</p>' +
+      '    <div class="section-head--split reveal">' +
+      '      <div>' +
+      '        <div class="section-eyebrow">Program & Keunggulan SDIT</div>' +
+      '        <h2 class="section-title">Memadukan pembinaan Al-Qur\'an, adab harian, dan belajar aktif</h2>' +
+      "      </div>" +
+      '      <p class="section-desc" style="max-width:420px;">Setiap program dirancang agar ananda mencintai Al-Qur\'an, beribadah dengan sadar, dan menikmati masa belajar sekolah dasar dengan gembira.</p>' +
       "    </div>" +
-      '    <div class="card-grid-3">' +
+
+      '    <div class="program-grid">' +
       data.program.unggulan
         .map(function (item, idx) {
           return (
-            '<article class="feature-card reveal" style="--reveal-delay:' + (idx % 3) * 80 + 'ms">' +
-            '  <div class="icon-box">' + icon(item.ikon) + "</div>" +
-            '  <h3 class="feature-card-title">' + esc(item.judul) + "</h3>" +
-            '  <p class="feature-card-desc">' + esc(item.deskripsi) + "</p>" +
+            '<article class="program-card reveal" style="--reveal-delay:' + (idx % 3) * 90 + 'ms">' +
+            '  <div class="program-media">' +
+            '    <img src="' + esc(item.gambar) + '" alt="' + esc(item.judul) + '" loading="lazy" width="480" height="300">' +
+            '    <span class="program-tag">' + icon(item.ikon) + " " + esc(item.tag) + "</span>" +
+            "  </div>" +
+            '  <div class="program-body">' +
+            '    <h3 class="program-title">' + esc(item.judul) + "</h3>" +
+            '    <p class="program-desc">' + esc(item.deskripsi) + "</p>" +
+            "  </div>" +
             "</article>"
           );
         })
@@ -185,9 +226,9 @@
       "      </div>" +
       '      <div class="ekskul-grid">' +
       data.program.ekstrakurikuler
-        .map(function (ex) {
+        .map(function (ex, idx) {
           return (
-            '<div class="ekskul-item">' +
+            '<div class="ekskul-item reveal" style="--reveal-delay:' + (idx % 3) * 60 + 'ms">' +
             '  <div class="ekskul-icon">' + icon(ex.ikon) + "</div>" +
             '  <div>' +
             '    <div class="ekskul-name">' + esc(ex.nama) + "</div>" +
@@ -200,51 +241,80 @@
       "      </div>" +
       "    </div>" +
 
-      '    <div class="daily-box reveal">' +
-      '      <div class="section-eyebrow">Sehari Bersama Kami</div>' +
-      '      <h3 class="subblock-title">Alur kegiatan siswa dari pagi hingga waktu pulang</h3>' +
-      '      <p class="subblock-desc" style="margin-top:6px;">Gambaran rutinitas harian ananda di ' + esc(data.identitas.nama) + " yang seimbang antara ibadah, belajar, dan bermain.</p>" +
-      '      <ol class="timeline-list">' +
-      data.program.sehariBersamaKami
-        .map(function (step) {
+      /* ALUR KEGIATAN — "SEHARI BERSAMA KAMI" (VISUAL STORY BERGAMBAR + MOTION) */
+      '    <div class="subblock" id="sehari-bersama-kami">' +
+      '      <div class="section-head reveal" style="margin-bottom:28px;">' +
+      '        <div class="section-eyebrow">Sehari Bersama Kami</div>' +
+      '        <h3 class="section-title">Alur kegiatan siswa dari pagi hingga waktu pulang</h3>' +
+      '        <p class="section-desc">Klik setiap sesi waktu untuk melihat suasana rutinitas harian ananda di ' + esc(data.identitas.nama) + ".</p>" +
+      "      </div>" +
+      '      <div class="daily-showcase reveal" id="daily-showcase">' +
+      '        <div class="story-stage" id="story-stage">' +
+      '          <div class="story-stage-media">' +
+      '            <img id="story-img" src="' + esc(firstDaily.gambar) + '" alt="' + esc(firstDaily.judul) + '" loading="lazy">' +
+      "          </div>" +
+      '          <div class="story-stage-scrim" aria-hidden="true"></div>' +
+      '          <div class="story-stage-top">' +
+      '            <span class="story-clock-pill" id="story-clock">' + icon("clock") + " " + esc(firstDaily.waktu) + " WIB</span>" +
+      '            <span class="story-tag-pill" id="story-tag">' + esc(firstDaily.tag) + "</span>" +
+      "          </div>" +
+      '          <div class="story-stage-content">' +
+      '            <h4 class="story-stage-title" id="story-title">' + esc(firstDaily.judul) + "</h4>" +
+      '            <p class="story-stage-desc" id="story-desc">' + esc(firstDaily.deskripsi) + "</p>" +
+      "          </div>" +
+      "        </div>" +
+
+      '        <div class="story-steps" id="story-steps" role="tablist" aria-label="Pilih waktu kegiatan harian">' +
+      harian
+        .map(function (step, idx) {
           return (
-            '<li class="timeline-item">' +
-            '  <span class="timeline-time">' + esc(step.waktu) + "</span>" +
-            '  <div>' +
-            '    <div class="timeline-title">' + esc(step.judul) + "</div>" +
-            '    <p class="timeline-desc">' + esc(step.deskripsi) + "</p>" +
+            '<button type="button" class="story-step-btn' + (idx === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (idx === 0 ? "true" : "false") + '" data-story-index="' + idx + '">' +
+            '  <img class="story-step-thumb" src="' + esc(step.gambar) + '" alt="' + esc(step.judul) + '" loading="lazy" width="64" height="52">' +
+            '  <div class="story-step-meta">' +
+            '    <div class="story-step-time">' + esc(step.waktu) + " WIB • " + esc(step.tag) + "</div>" +
+            '    <div class="story-step-title">' + esc(step.judul) + "</div>" +
             "  </div>" +
-            "</li>"
+            '  <span class="story-step-progress" aria-hidden="true"></span>' +
+            "</button>"
           );
         })
         .join("") +
-      "      </ol>" +
+      "        </div>" +
+      "      </div>" +
       "    </div>" +
       "  </div>" +
       "</section>" +
 
-      /* 5. FASILITAS & GALERI KEGIATAN */
+      /* 5. FASILITAS (PHOTO CARDS) & GALERI KEGIATAN + LIGHTBOX */
       '<section class="section" id="galeri">' +
       '  <div class="container">' +
       '    <div class="section-head reveal">' +
       '      <div class="section-eyebrow">Fasilitas & Galeri Kegiatan</div>' +
       '      <h2 class="section-title">Lingkungan belajar yang rapi, aman, dan hangat untuk anak</h2>' +
-      '      <p class="section-desc">Cuplikan fasilitas pendukung serta potret kegiatan mengaji, belajar di kelas, dan ekstrakurikuler di sekolah kami.</p>' +
+      '      <p class="section-desc">Setiap ruang di sekolah dirancang nyaman untuk mendukung fokus belajar, pembiasaan ibadah, serta gerak aktif siswa.</p>' +
       "    </div>" +
-      '    <div class="facility-grid">' +
+
+      '    <div class="facility-photo-grid">' +
       data.fasilitas
         .map(function (fas, idx) {
           return (
-            '<div class="facility-card reveal" style="--reveal-delay:' + (idx % 3) * 60 + 'ms">' +
-            '  <div class="icon-box">' + icon(fas.ikon) + "</div>" +
-            '  <div>' +
-            '    <div class="facility-name">' + esc(fas.nama) + "</div>" +
-            '    <p class="facility-desc">' + esc(fas.keterangan) + "</p>" +
+            '<article class="facility-photo-card reveal" style="--reveal-delay:' + (idx % 3) * 80 + 'ms">' +
+            '  <img src="' + esc(fas.gambar) + '" alt="' + esc(fas.nama) + '" loading="lazy" width="480" height="360">' +
+            '  <div class="facility-photo-scrim" aria-hidden="true"></div>' +
+            '  <span class="facility-photo-tag">' + icon(fas.ikon) + " " + esc(fas.tag) + "</span>" +
+            '  <div class="facility-photo-body">' +
+            '    <h3 class="facility-photo-name">' + esc(fas.nama) + "</h3>" +
+            '    <p class="facility-photo-desc">' + esc(fas.keterangan) + "</p>" +
             "  </div>" +
-            "</div>"
+            "</article>"
           );
         })
         .join("") +
+      "    </div>" +
+
+      '    <div class="subblock-head reveal" style="margin-bottom:20px;">' +
+      '      <h3 class="subblock-title">Galeri Momen Belajar & Mengaji</h3>' +
+      '      <p class="subblock-desc">Pilih kategori atau klik foto untuk melihat tampilan penuh.</p>' +
       "    </div>" +
 
       '    <div class="filter-tabs" role="tablist" aria-label="Filter kategori galeri" id="gallery-filters">' +
@@ -279,42 +349,58 @@
       "  </div>" +
       "</section>" +
 
-      /* 6. TESTIMONI ORANG TUA & ALUMNI */
-      '<section class="section section--alt" id="testimoni">' +
+      /* 6. TESTIMONI "WOW" — EDITORIAL DARK SPOTLIGHT + INTERACTIVE DECK */
+      '<section class="wow-testimonial-section" id="testimoni">' +
       '  <div class="container">' +
-      '    <div class="section-head reveal">' +
-      '      <div class="section-eyebrow">Kata Orang Tua & Alumni</div>' +
-      '      <h2 class="section-title">Kepercayaan keluarga yang bertumbuh bersama kami</h2>' +
-      '      <p class="section-desc">Cerita singkat para ayah dan bunda yang mempercayakan pendidikan dasar ananda di ' + esc(data.identitas.nama) + ".</p>" +
+      '    <div class="wow-header-row reveal">' +
+      '      <div>' +
+      '        <div class="section-eyebrow section-eyebrow--light">Kata Orang Tua & Alumni</div>' +
+      '        <h2 class="section-title section-title--light">Kepercayaan keluarga yang bertumbuh bersama kami</h2>' +
+      '        <p class="section-desc section-desc--light">Cerita nyata para ayah dan bunda yang mempercayakan pendidikan dasar ananda di ' + esc(data.identitas.nama) + ".</p>" +
+      "      </div>" +
+      '      <div class="wow-controls-top">' +
+      '        <span class="wow-score-pill">' + icon("star") + " " + esc(hero.ratingSkor) + " / 5.0 • Wali Murid</span>" +
+      '        <button type="button" class="wow-arrow-btn" id="wow-prev" aria-label="Testimoni sebelumnya">' + icon("chevronLeft") + "</button>" +
+      '        <button type="button" class="wow-arrow-btn" id="wow-next" aria-label="Testimoni berikutnya">' + icon("chevronRight") + "</button>" +
+      "      </div>" +
       "    </div>" +
-      '    <div class="testimonial-wrap reveal" id="testimonial-slider">' +
-      '      <div class="testimonial-viewport">' +
-      '        <div class="testimonial-track" id="testimonial-track">' +
-      data.testimoni
-        .map(function (t) {
-          const starsHtml = Array(t.bintang || 5).fill(icon("star")).join("");
+
+      '    <div class="wow-grid reveal">' +
+      '      <article class="wow-spotlight" id="wow-spotlight">' +
+      '        <span class="wow-quote-watermark" aria-hidden="true">&ldquo;</span>' +
+      '        <div class="wow-spotlight-body">' +
+      '          <div class="stars" id="wow-stars" aria-label="Rating 5 dari 5 bintang">' + stars5 + "</div>" +
+      '          <h3 class="wow-highlight-heading" id="wow-sorotan">' + esc(firstTesti.sorotan) + "</h3>" +
+      '          <p class="wow-quote-text" id="wow-quote">&ldquo;' + esc(firstTesti.kutipan) + '&rdquo;</p>' +
+      "        </div>" +
+      '        <div class="wow-spotlight-footer">' +
+      '          <div class="wow-author">' +
+      '            <img id="wow-avatar" src="' + esc(firstTesti.foto) + '" alt="' + esc(firstTesti.nama) + '" width="58" height="58">' +
+      '            <div>' +
+      '              <div class="wow-author-name" id="wow-name">' + esc(firstTesti.nama) + "</div>" +
+      '              <div class="wow-author-role" id="wow-role">' + esc(firstTesti.peran) + "</div>" +
+      "            </div>" +
+      "          </div>" +
+      '          <span class="wow-verified-tag">' + icon("check") + " Keluarga " + esc(data.identitas.nama) + "</span>" +
+      "        </div>" +
+      '        <div class="wow-progress-bar" aria-hidden="true"><div class="wow-progress-fill" id="wow-progress"></div></div>' +
+      "      </article>" +
+
+      '      <div class="wow-deck" id="wow-deck" role="tablist" aria-label="Pilih cerita orang tua">' +
+      testimoni
+        .map(function (t, idx) {
           return (
-            '<div class="testimonial-slide">' +
-            '  <article class="testimonial-card">' +
-            '    <div class="stars" aria-label="Rating ' + esc(t.bintang || 5) + ' dari 5 bintang">' + starsHtml + "</div>" +
-            '    <p class="testimonial-quote">&ldquo;' + esc(t.kutipan) + '&rdquo;</p>' +
-            '    <div class="testimonial-author">' +
-            '      <div class="testimonial-name">' + esc(t.nama) + "</div>" +
-            '      <div class="testimonial-role">' + esc(t.peran) + "</div>" +
-            "    </div>" +
-            "  </article>" +
-            "</div>"
+            '<button type="button" class="wow-deck-item' + (idx === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (idx === 0 ? "true" : "false") + '" data-testi-index="' + idx + '">' +
+            '  <img src="' + esc(t.foto) + '" alt="' + esc(t.nama) + '" loading="lazy" width="48" height="48">' +
+            '  <div style="min-width:0;">' +
+            '    <div class="wow-deck-name">' + esc(t.nama) + "</div>" +
+            '    <div class="wow-deck-role">' + esc(t.peran) + "</div>" +
+            '    <div class="wow-deck-snippet">' + esc(t.sorotan) + "</div>" +
+            "  </div>" +
+            "</button>"
           );
         })
         .join("") +
-      "        </div>" +
-      "      </div>" +
-      '      <div class="slider-controls">' +
-      '        <div class="slider-dots" id="testimonial-dots" role="tablist" aria-label="Pilih slide testimoni"></div>' +
-      '        <div class="slider-arrows">' +
-      '          <button type="button" class="slider-btn" id="testimonial-prev" aria-label="Testimoni sebelumnya">' + icon("chevronLeft") + "</button>" +
-      '          <button type="button" class="slider-btn" id="testimonial-next" aria-label="Testimoni berikutnya">' + icon("chevronRight") + "</button>" +
-      "        </div>" +
       "      </div>" +
       "    </div>" +
       "  </div>" +
@@ -339,7 +425,7 @@
       "  </div>" +
       "</section>" +
 
-      /* 8. KONTAK & LOKASI */
+      /* 8. KONTAK & LOKASI (ARCHITECTURAL CONCIERGE HUB) */
       '<section class="section section--alt" id="kontak">' +
       '  <div class="container">' +
       '    <div class="section-head reveal">' +
@@ -347,36 +433,47 @@
       '      <h2 class="section-title">Silakan berkunjung atau hubungi admin sekolah kami</h2>' +
       '      <p class="section-desc">Kami terbuka untuk kunjungan orang tua agar ayah dan bunda dapat melihat langsung lingkungan kelas serta berdiskusi santai.</p>' +
       "    </div>" +
-      '    <div class="contact-grid">' +
-      '      <div class="contact-card reveal">' +
-      '        <div class="contact-list">' +
-      '          <div class="contact-row">' +
-      '            <div class="icon-box">' + icon("mapPin") + "</div>" +
-      '            <div><div class="contact-label">Alamat Sekolah</div><div class="contact-value">' + esc(data.identitas.alamat) + "</div></div>" +
+      '    <div class="contact-hub">' +
+      '      <div class="contact-concierge reveal">' +
+      '        <div class="concierge-wa-box">' +
+      '          <span class="concierge-live-row"><span class="concierge-live-dot"></span>Layanan Informasi & Kunjungan Sekolah</span>' +
+      '          <div>' +
+      '            <div class="concierge-phone">' + esc(data.whatsapp.nomorTampil) + "</div>" +
+      '            <div class="concierge-admin">' + esc(data.whatsapp.namaAdmin) + " • Fast Response di Jam Layanan</div>" +
       "          </div>" +
-      '          <div class="contact-row">' +
-      '            <div class="icon-box">' + icon("clock") + "</div>" +
-      '            <div><div class="contact-label">Jam Layanan</div><div class="contact-value">' + esc(data.identitas.jamLayanan) + "</div></div>" +
-      "          </div>" +
-      '          <div class="contact-row">' +
-      '            <div class="icon-box">' + icon("whatsapp") + "</div>" +
-      '            <div><div class="contact-label">WhatsApp Admin</div><div class="contact-value"><a href="' + waUrl("umum") + '" target="_blank" rel="noopener noreferrer">' + esc(data.whatsapp.nomorTampil) + " (" + esc(data.whatsapp.namaAdmin) + ")</a></div></div>" +
-      "          </div>" +
-      '          <div class="contact-row">' +
-      '            <div class="icon-box">' + icon("mail") + "</div>" +
-      '            <div><div class="contact-label">Email & Media Sosial</div><div class="contact-value">' + esc(data.identitas.email) + " • " + esc(data.identitas.sosialMedia.instagramHandle) + "</div></div>" +
+      '          <div style="display:flex; flex-wrap:wrap; gap:10px;">' +
+      '            <a href="' + waUrl("kunjungan") + '" target="_blank" rel="noopener noreferrer" class="btn btn--wa">' + icon("whatsapp") + " Jadwalkan Kunjungan</a>" +
+      '            <a href="ppdb.html" class="btn btn--outline-light">Alur Pendaftaran</a>' +
       "          </div>" +
       "        </div>" +
-      '        <div class="hero-actions" style="margin-top:auto;">' +
-      '          <a href="' + waUrl("kunjungan") + '" target="_blank" rel="noopener noreferrer" class="btn btn--wa">' + icon("whatsapp") + " Jadwalkan Kunjungan</a>" +
-      '          <a href="ppdb.html" class="btn btn--outline">Alur Pendaftaran</a>' +
+
+      '        <div class="concierge-meta-grid">' +
+      '          <div class="concierge-meta-cell">' +
+      '            <div class="concierge-meta-label">' + icon("clock") + " Jam Layanan</div>" +
+      '            <div class="concierge-meta-value">' + esc(data.identitas.jamLayanan) + "</div>" +
+      "          </div>" +
+      '          <div class="concierge-meta-cell">' +
+      '            <div class="concierge-meta-label">' + icon("mail") + " Email & Instagram</div>" +
+      '            <div class="concierge-meta-value">' + esc(data.identitas.email) + "<br>" + esc(data.identitas.sosialMedia.instagramHandle) + "</div>" +
+      "          </div>" +
+      "        </div>" +
+
+      '        <div class="concierge-address-row">' +
+      '          <div>' +
+      '            <div class="concierge-meta-label">' + icon("mapPin") + " Alamat Sekolah</div>" +
+      '            <div class="concierge-meta-value">' + esc(data.identitas.alamat) + "</div>" +
+      "          </div>" +
       "        </div>" +
       "      </div>" +
-      '      <div class="map-card reveal" style="--reveal-delay:100ms">' +
+
+      '      <div class="map-canvas reveal" style="--reveal-delay:120ms">' +
       '        <iframe class="map-frame" title="Peta Lokasi ' + esc(data.identitas.nama) + '" src="' + esc(data.identitas.googleMapsEmbed) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
-      '        <div class="map-footer">' +
-      "          <span>" + esc(data.identitas.alamatSingkat) + "</span>" +
-      '          <a href="' + esc(data.identitas.googleMapsLink) + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Buka di Google Maps ' + icon("arrowRight") + "</a>" +
+      '        <div class="map-floating-dock">' +
+      '          <div>' +
+      '            <div class="map-dock-title">' + esc(data.identitas.nama) + "</div>" +
+      '            <div class="map-dock-sub">' + esc(data.identitas.alamatSingkat) + "</div>" +
+      "          </div>" +
+      '          <a href="' + esc(data.identitas.googleMapsLink) + '" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Buka Google Maps ' + icon("arrowRight") + "</a>" +
       "        </div>" +
       "      </div>" +
       "    </div>" +
@@ -476,18 +573,18 @@
       "      </div>" +
       '      <div class="misi-card reveal" style="--reveal-delay:100ms">' +
       '        <h3 class="subblock-title">Misi Kami</h3>' +
-      '        <ul class="misi-list">' +
+      '        <ol class="misi-list">' +
       profil.misi
-        .map(function (m) {
+        .map(function (m, idx) {
           return (
             '<li class="misi-item">' +
-            '  <span class="misi-check">' + icon("check") + "</span>" +
+            '  <span class="misi-num">0' + (idx + 1) + "</span>" +
             "  <span>" + esc(m) + "</span>" +
             "</li>"
           );
         })
         .join("") +
-      "        </ul>" +
+      "        </ol>" +
       "      </div>" +
       "    </div>" +
 
@@ -508,13 +605,13 @@
       "  </div>" +
       "</section>" +
 
-      /* 4. SAMBUTAN KEPALA SEKOLAH */
+      /* 4. SAMBUTAN KEPALA SEKOLAH (OPEN EDITORIAL LAYOUT) */
       '<section class="section">' +
       '  <div class="container">' +
-      '    <div class="kepsek-full reveal">' +
+      '    <div class="kepsek-editorial reveal">' +
       '      <div class="kepsek-portrait-box">' +
-      '        <img class="kepsek-portrait" src="' + esc(kepsek.foto) + '" alt="' + esc(kepsek.nama) + '" loading="lazy" width="280" height="308">' +
-      '        <div>' +
+      '        <img class="kepsek-portrait" src="' + esc(kepsek.foto) + '" alt="' + esc(kepsek.nama) + '" loading="lazy" width="320" height="368">' +
+      '        <div class="kepsek-caption-pill">' +
       '          <div class="kepsek-name">' + esc(kepsek.nama) + "</div>" +
       '          <div class="kepsek-role">' + esc(kepsek.jabatan) + "</div>" +
       "        </div>" +
@@ -539,7 +636,6 @@
       '      <p class="section-desc">Tata kelola yang tertib dan pendidik yang hangat untuk mendampingi proses belajar serta hafalan Al-Qur\'an siswa setiap hari.</p>' +
       "    </div>" +
 
-      /* Bagian A: Bagan Hierarki Ringkas Pimpinan Inti */
       '    <div class="org-chart reveal" aria-label="Bagan hierarki pimpinan inti sekolah">' +
       '      <div class="org-tier">' +
       '        <span class="org-tier-label">Pembina Yayasan & Komite Sekolah</span>' +
@@ -600,8 +696,7 @@
       "      </div>" +
       "    </div>" +
 
-      /* Bagian B: Grid Kartu Dewan Guru & Staf */
-      '    <div class="subblock" style="margin-top:64px;">' +
+      '    <div class="subblock">' +
       '      <div class="subblock-head reveal">' +
       '        <h3 class="subblock-title">Dewan Guru, Wali Kelas & Pembimbing Al-Qur\'an</h3>' +
       '        <p class="subblock-desc">Kenali para ustadz dan ustadzah yang mendampingi proses belajar harian di kelas maupun halaqah Al-Qur\'an.</p>' +
@@ -622,7 +717,7 @@
         .map(function (g, idx) {
           return (
             '<article class="teacher-card reveal" style="--reveal-delay:' + (idx % 3) * 60 + 'ms" data-teacher-item data-category="' + esc(g.kategori) + '">' +
-            '  <img src="' + esc(g.foto) + '" alt="' + esc(g.nama) + '" loading="lazy" width="72" height="72">' +
+            '  <img src="' + esc(g.foto) + '" alt="' + esc(g.nama) + '" loading="lazy" width="74" height="74">' +
             '  <div>' +
             '    <span class="teacher-cat">' + esc(g.kategori) + "</span>" +
             '    <h4 class="teacher-name">' + esc(g.nama) + "</h4>" +
@@ -726,6 +821,7 @@
         .map(function (st, idx) {
           return (
             '<li class="step-card reveal" style="--reveal-delay:' + idx * 80 + 'ms">' +
+            '  <span class="step-num-bg" aria-hidden="true">' + esc(st.nomor) + "</span>" +
             '  <span class="step-num">' + esc(st.nomor) + "</span>" +
             '  <h3 class="step-title">' + esc(st.judul) + "</h3>" +
             '  <p class="step-desc">' + esc(st.deskripsi) + "</p>" +
@@ -745,8 +841,7 @@
       '      <h2 class="section-title">Kelengkapan yang perlu disiapkan orang tua</h2>' +
       '      <p class="section-desc">Berkas fisik dapat diserahkan saat kunjungan sekolah atau tahap daftar ulang setelah mengisi formulir dari admin.</p>' +
       "    </div>" +
-      '    <div class="req-card reveal">' +
-      '      <ul class="req-grid">' +
+      '    <ul class="req-grid reveal">' +
       ppdb.persyaratan
         .map(function (req) {
           return (
@@ -757,8 +852,7 @@
           );
         })
         .join("") +
-      "      </ul>" +
-      "    </div>" +
+      "    </ul>" +
       "  </div>" +
       "</section>" +
 

@@ -34,12 +34,12 @@ window.SCHOOL_DATA = {
     akreditasi: "Terakreditasi B — Menuju A (Data Contoh)",
     alamat: "Jl. Pendidikan Islam No. 14, Kel. Sukamaju, Kec. Harapan Mulya, Kota Contoh 16415",
     alamatSingkat: "Jl. Pendidikan Islam No. 14, Sukamaju",
-    jamLayanan: "Senin – Jumat: 07.00 – 15.00 WIB • Sabtu: 08.00 – 12.00 WIB (Dengan Janji)",
+    jamLayanan: "Senin – Jumat: 07.00 – 15.00 WIB • Sabtu: 08.00 – 12.00 WIB",
     email: "info@sditululalbab.sch.id",
     /**
-     * Cara ganti Google Maps:
-     * Buka Google Maps -> cari lokasi sekolah -> klik Bagikan -> Sematkan Peta ->
-     * salin isi atribut src="..." lalu tempel di googleMapsEmbed di bawah ini.
+     * Cara ganti Peta Lokasi:
+     * Buka Google Maps -> cari lokasi sekolah -> Bagikan -> Sematkan Peta ->
+     * salin isi src="..." lalu tempel di googleMapsEmbed di bawah ini.
      */
     googleMapsEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=106.8166%2C-6.2188%2C106.8366%2C-6.2008&layer=mapnik&marker=-6.2098%2C106.8266",
     googleMapsLink: "https://maps.google.com/?q=SDIT+Ulul+Albab",
@@ -69,10 +69,9 @@ window.SCHOOL_DATA = {
   },
 
   /* ==========================================================================
-   * 3. HERO SECTION (BERANDA)
+   * 3. HERO SECTION (BERANDA — FULL-BLEED FOTO SEKOLAH CERAH)
    * ========================================================================== */
   hero: {
-    badge: "PPDB Tahun Ajaran 2027/2028 Dibuka • Jaringan JSIT",
     judulSebelum: "Membentuk Generasi Qur'ani yang",
     kataHighlight: [
       "Berakhlak Mulia",
@@ -81,28 +80,22 @@ window.SCHOOL_DATA = {
       "Cinta Al-Qur'an"
     ],
     deskripsi:
-      "Sekolah Dasar Islam Terpadu dengan kelas kecil dan suasana kekeluargaan. Kami mendampingi ananda bertumbuh melalui bimbingan tahsin-tahfidz harian, pembiasaan adab Islami, serta pembelajaran aktif terpadu standar JSIT.",
+      "Sekolah Dasar Islam Terpadu jaringan JSIT dengan kelas kecil, bimbingan tahsin-tahfidz harian, dan lingkungan belajar hangat yang ramah anak.",
     ctaUtamaLabel: "Info & Daftar PPDB",
     ctaUtamaLink: "ppdb.html",
     ctaSekunderLabel: "Tanya via WhatsApp",
     gambar: "assets/images/hero-utama.jpg",
-    gambarAlt: "Suasana belajar dan membaca Al-Qur'an siswa SDIT Ulul Albab",
-    badgeMelayang: [
-      {
-        ikon: "book",
-        judul: "Tahsin & Tahfidz Harian",
-        sub: "Dibimbing bertahap setiap pagi"
-      },
-      {
-        ikon: "users",
-        judul: "Kelas Kecil & Akrab",
-        sub: "Perhatian guru lebih personal"
-      }
-    ]
+    gambarAlt: "Keceriaan siswa SDIT Ulul Albab di lingkungan sekolah yang cerah dan hangat",
+    gambarMini: "assets/images/hero-mini.jpg",
+    gambarMiniLabel: "Belajar Aktif & Tahfidz",
+    badgeKiriLabel: "Lingkungan Aman",
+    badgeKiriNilai: "100% Terpadu JSIT",
+    ratingSkor: "4.9",
+    ratingLabel: "Dipercaya Wali Murid"
   },
 
   /* ==========================================================================
-   * 4. TRUST BAR / ANGKA KEUNGGULAN
+   * 4. ANGKA KEUNGGULAN (TEPAT DI BAWAH GELOMBANG HERO)
    * ========================================================================== */
   statistik: [
     {
@@ -110,28 +103,32 @@ window.SCHOOL_DATA = {
       prefix: "",
       suffix: "+",
       label: "Tahun Mengabdi",
-      sub: "Tumbuh bersama keluarga sekitar"
+      sub: "Tumbuh bersama keluarga sekitar",
+      aksen: "ink"
     },
     {
       angka: 15,
       prefix: "1:",
       suffix: "",
       label: "Rasio Guru & Siswa",
-      sub: "Pendampingan kelas lebih dekat"
+      sub: "Pendampingan kelas lebih dekat",
+      aksen: "orange"
     },
     {
       angka: 2,
       prefix: "",
       suffix: " Juz",
       label: "Target Hafalan",
-      sub: "Juz 30 & 29 dengan bacaan terjaga"
+      sub: "Juz 30 & 29 dengan tahsin terjaga",
+      aksen: "amber"
     },
     {
       angka: 100,
       prefix: "",
       suffix: "%",
       label: "Terpadu JSIT",
-      sub: "Kurikulum nasional & nilai Islam"
+      sub: "Kurikulum nasional & nilai Islam",
+      aksen: "ink"
     }
   ],
 
@@ -139,8 +136,13 @@ window.SCHOOL_DATA = {
    * 5. PROFIL SEKOLAH, VISI-MISI & SAMBUTAN KEPALA SEKOLAH
    * ========================================================================== */
   profil: {
+    judulBeranda: "Ruang Tumbuh yang Hangat untuk Belajar, Mengaji & Berkarya",
     ringkasanBeranda:
-      "Berdiri lebih dari sepuluh tahun dan tergabung dalam Jaringan Sekolah Islam Terpadu (JSIT), SDIT Ulul Albab hadir sebagai ruang tumbuh yang hangat, aman, dan terarah. Skala sekolah kami yang akrab justru menjadi kekuatan utama: setiap guru mengenal karakter, perkembangan akademik, serta capaian hafalan Al-Qur'an tiap ananda secara personal.",
+      "Berdiri lebih dari sepuluh tahun dan tergabung dalam Jaringan Sekolah Islam Terpadu (JSIT), SDIT Ulul Albab menghadirkan kelas kecil yang akrab. Setiap guru mengenal karakter, perkembangan belajar, serta capaian hafalan Al-Qur'an ananda secara personal.",
+    collageFoto1: "assets/images/profil-collage-1.jpg",
+    collageFoto1Alt: "Suasana ceria siswa bermain di halaman sekolah",
+    collageFoto2: "assets/images/profil-collage-2.jpg",
+    collageFoto2Alt: "Semangat siswa SDIT Ulul Albab menuntut ilmu",
     gambarGedung: "assets/images/profil-sekolah.jpg",
     gambarGedungAlt: "Lingkungan ruang belajar SDIT Ulul Albab yang rapi dan terang",
     sejarah: [
@@ -248,11 +250,6 @@ window.SCHOOL_DATA = {
         foto: "assets/images/pengurus-06.jpg"
       }
     ],
-    /**
-     * Dewan Guru:
-     * Nilai kategori harus "Wali Kelas" atau "Al-Qur'an & Mapel" agar cocok dengan tab filter.
-     * Tambah atau kurangi data di bawah ini sesuai kebutuhan — tampilan akan menyesuaikan otomatis.
-     */
     dewanGuru: [
       {
         nama: "Ustadzah Nisa Kartika, S.Pd.",
@@ -300,42 +297,54 @@ window.SCHOOL_DATA = {
   },
 
   /* ==========================================================================
-   * 7. PROGRAM UNGGULAN, EKSTRAKURIKULER & ALUR HARIAN ("SEHARI BERSAMA KAMI")
+   * 7. PROGRAM UNGGULAN (BERGAMBAR), EKSTRAKURIKULER & ALUR HARIAN (BERGAMBAR)
    * ========================================================================== */
   program: {
     unggulan: [
       {
+        tag: "Program Al-Qur'an",
         ikon: "book",
+        gambar: "assets/images/program-01.jpg",
         judul: "Tahsin & Tahfidz Al-Qur'an",
         deskripsi:
           "Pembelajaran membaca Al-Qur'an berjenjang dalam kelompok kecil (halaqah) setiap pagi dengan target hafalan Juz 30 & Juz 29 yang mutqin."
       },
       {
+        tag: "Karakter & Adab",
         ikon: "moon",
+        gambar: "assets/images/program-02.jpg",
         judul: "Pembiasaan Ibadah & Adab",
         deskripsi:
           "Praktik wudhu, sholat Dhuha, sholat Dhuhur berjamaah, dzikir pagi, adab makan bersama, dan buku penghubung ibadah di rumah."
       },
       {
+        tag: "Standar JSIT",
         ikon: "layers",
+        gambar: "assets/images/program-03.jpg",
         judul: "Kurikulum Nasional Terpadu JSIT",
         deskripsi:
-          "Memadukan Kurikulum Merdeka dengan pendekatan Islam Terpadu sehingga pelajaran sains, matematika, dan bahasa selaras dengan nilai keimanan."
+          "Memadukan Kurikulum Merdeka dengan pendekatan Islam Terpadu sehingga sains, matematika, dan bahasa selaras dengan nilai keimanan."
       },
       {
+        tag: "Rasio 1:15",
         ikon: "users",
+        gambar: "assets/images/program-04.jpg",
         judul: "Kelas Kecil, Perhatian Dekat",
         deskripsi:
           "Jumlah siswa yang terkendali memudahkan guru mengenali gaya belajar setiap anak dan membantu langsung bila ada materi yang perlu diulang."
       },
       {
+        tag: "Karya & Proyek",
         ikon: "compass",
+        gambar: "assets/images/program-05.jpg",
         judul: "Pembelajaran Aktif & Proyek",
         deskripsi:
           "Anak belajar lewat eksperimen sederhana, kunjungan edukatif, market day, dan kegiatan literasi agar ilmu terasa dekat dengan keseharian."
       },
       {
+        tag: "Sinergi Rumah",
         ikon: "message",
+        gambar: "assets/images/program-06.jpg",
         judul: "Kemitraan Erat Orang Tua",
         deskripsi:
           "Laporan perkembangan hafalan dan karakter disampaikan rutin disertai forum parenting hangat agar pendidikan di sekolah dan rumah sejalan."
@@ -352,65 +361,87 @@ window.SCHOOL_DATA = {
     sehariBersamaKami: [
       {
         waktu: "07.15",
+        tag: "Pagi Ceria",
+        gambar: "assets/images/alur-01.jpg",
         judul: "Penyambutan Hangat & Senyum Salam",
-        deskripsi: "Guru menyambut ananda di gerbang sekolah, menata sepatu rapi, dan menyiapkan hati sebelum belajar."
+        deskripsi: "Guru menyambut ananda di gerbang sekolah dengan senyum, menata sepatu rapi, dan menyiapkan hati sebelum belajar."
       },
       {
         waktu: "07.45",
+        tag: "Halaqah Pagi",
+        gambar: "assets/images/alur-02.jpg",
         judul: "Sholat Dhuha, Muraja'ah & Tahsin-Tahfidz",
         deskripsi: "Mengawali pagi dengan sholat Dhuha, dzikir singkat, lalu belajar mengaji serta setoran hafalan dalam kelompok kecil."
       },
       {
         waktu: "09.15",
+        tag: "Belajar Aktif",
+        gambar: "assets/images/alur-03.jpg",
         judul: "Pembelajaran Terpadu & Istirahat Sehat",
         deskripsi: "Belajar tematik aktif di kelas dengan diselingi istirahat makan bekal sehat dan bermain bersama teman."
       },
       {
         waktu: "12.00",
+        tag: "Ibadah Siang",
+        gambar: "assets/images/alur-04.jpg",
         judul: "Sholat Dhuhur Berjamaah & Makan Bersama",
         deskripsi: "Melatih tertib berwudhu, sholat berjamaah di mushola sekolah, dan pembiasaan adab makan dengan tenang."
       },
       {
         waktu: "13.30",
+        tag: "Bakat & Pulang",
+        gambar: "assets/images/alur-05.jpg",
         judul: "Pengembangan Diri, Refleksi & Doa Pulang",
-        deskripsi: "Kegiatan literasi/ekstrakurikuler terjadwal, merapikan ruang kelas bersama, doa penutup, lalu dijemput ayah bunda."
+        deskripsi: "Kegiatan literasi atau ekstrakurikuler terjadwal, merapikan kelas bersama, doa penutup, lalu dijemput ayah bunda."
       }
     ]
   },
 
   /* ==========================================================================
-   * 8. FASILITAS & GALERI KEGIATAN
+   * 8. FASILITAS (BERGAMBAR) & GALERI KEGIATAN
    * ========================================================================== */
   fasilitas: [
     {
+      tag: "Kelas Nyaman",
       ikon: "home",
+      gambar: "assets/images/fasilitas-01.jpg",
       nama: "Ruang Kelas Terang & Nyaman",
-      keterangan: "Ventilasi baik, tertata rapi, dan kapasitas kelas yang kondusif."
+      keterangan: "Ventilasi baik, tertata rapi, dan kapasitas kelas kecil yang kondusif."
     },
     {
+      tag: "Pusat Ibadah",
       ikon: "moon",
+      gambar: "assets/images/fasilitas-02.jpg",
       nama: "Mushola Sekolah",
       keterangan: "Pusat pembiasaan sholat berjamaah dan halaqah Al-Qur'an siswa."
     },
     {
+      tag: "Literasi",
       ikon: "book",
+      gambar: "assets/images/fasilitas-03.jpg",
       nama: "Perpustakaan & Sudut Baca",
-      keterangan: "Koleksi buku cerita Islami, ensiklopedia anak, dan bahan literasi."
+      keterangan: "Koleksi buku cerita Islami, ensiklopedia anak, dan sudut baca santai."
     },
     {
+      tag: "Ruang Gerak",
       ikon: "sun",
+      gambar: "assets/images/fasilitas-04.jpg",
       nama: "Halaman & Area Bermain",
       keterangan: "Ruang terbuka aman untuk olahraga pagi, upacara, dan Pramuka SIT."
     },
     {
+      tag: "Kesehatan",
       ikon: "shield",
+      gambar: "assets/images/fasilitas-05.jpg",
       nama: "UKS & Lingkungan Aman",
       keterangan: "Ruang kesehatan bersih dengan pengawasan guru selama jam sekolah."
     },
     {
+      tag: "Gizi Anak",
       ikon: "heart",
+      gambar: "assets/images/fasilitas-06.jpg",
       nama: "Kantin Sehat Terpantau",
-      keterangan: "Menyediakan jajanan higienis serta mendorong kebiasaan membawa bekal."
+      keterangan: "Jajanan higienis serta mendorong kebiasaan membawa bekal sehat."
     }
   ],
 
@@ -475,31 +506,39 @@ window.SCHOOL_DATA = {
   testimoni: [
     {
       bintang: 5,
+      sorotan: "Semangat berangkat & lancar Juz 30",
       kutipan:
         "Alhamdulillah, anak saya jadi lebih senang bangun pagi dan semangat berangkat sekolah. Gurunya sangat sabar menyimak ngaji dari dasar sampai sekarang lancar hafalan Juz 30.",
       nama: "Ibu Rina Wulandari",
-      peran: "Wali Murid Kelas 3"
+      peran: "Wali Murid Kelas 3",
+      foto: "assets/images/testimoni-01.jpg"
     },
     {
       bintang: 5,
+      sorotan: "Perhatian guru terasa sangat dekat",
       kutipan:
         "Karena kelasnya tidak terlalu besar, kami merasa anak benar-benar diperhatikan. Kalau ada perkembangan belajar atau hafalan, wali kelas langsung memberi kabar dengan ramah.",
       nama: "Bapak Hendra Wijaya",
-      peran: "Wali Murid Kelas 5"
+      peran: "Wali Murid Kelas 5",
+      foto: "assets/images/testimoni-02.jpg"
     },
     {
       bintang: 5,
+      sorotan: "Adab harian terbawa sampai ke rumah",
       kutipan:
         "Yang paling terasa di rumah adalah adabnya. Sekarang tanpa disuruh sudah terbiasa merapikan sandal, berdoa sebelum makan, dan mengingatkan sholat berjamaah.",
       nama: "Ibu Siti Maryam",
-      peran: "Wali Murid Kelas 2"
+      peran: "Wali Murid Kelas 2",
+      foto: "assets/images/testimoni-03.jpg"
     },
     {
       bintang: 5,
+      sorotan: "Bekal kuat saat lanjut ke SMPIT",
       kutipan:
         "Bekal hafalan dan kebiasaan belajar mandiri dari SDIT Ulul Albab sangat membantu putri kami saat melanjutkan ke jenjang SMPIT. Lingkungan guru dan teman-temannya selalu dirindukan.",
       nama: "Bapak Dedi Kurniawan",
-      peran: "Orang Tua Alumni Angkatan 2025"
+      peran: "Orang Tua Alumni Angkatan 2025",
+      foto: "assets/images/testimoni-04.jpg"
     }
   ],
 

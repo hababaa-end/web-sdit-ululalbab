@@ -12,11 +12,11 @@
   function initAll() {
     initScrollReveal();
     initWordRotator();
-    initHeroParallax();
     initStatCounters();
+    initDailyStoryTimeline();
     initGalleryAndLightbox();
     initTeacherFilter();
-    initTestimonialSlider();
+    initWowTestimonials();
     initFaqAccordion();
   }
 
@@ -39,7 +39,7 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
     );
 
     items.forEach(function (el) { observer.observe(el); });
@@ -65,46 +65,13 @@
         el.textContent = words[idx];
         el.classList.remove("is-exiting");
         el.classList.add("is-entering");
-        // Force reflow to restart smooth entrance
         void el.offsetWidth;
         el.classList.remove("is-entering");
-      }, 250);
+      }, 260);
     }, 3200);
   }
 
-  /* 3. SUBTLE DESKTOP PARALLAX ON HERO FLOATING BADGES */
-  function initHeroParallax() {
-    if (prefersReducedMotion) return;
-    const cards = Array.from(document.querySelectorAll(".hero-float-card[data-parallax]"));
-    if (!cards.length) return;
-
-    let ticking = false;
-    function update() {
-      ticking = false;
-      if (window.innerWidth < 1024) {
-        cards.forEach(function (c) { c.style.marginTop = ""; });
-        return;
-      }
-      const scrollRatio = Math.min(window.scrollY / 600, 1);
-      cards.forEach(function (card) {
-        const factor = parseFloat(card.dataset.parallax || "10");
-        card.style.marginTop = (scrollRatio * factor).toFixed(1) + "px";
-      });
-    }
-
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
-  }
-
-  /* 4. ANIMATED STAT COUNTERS */
+  /* 3. ANIMATED STAT COUNTERS */
   function initStatCounters() {
     const counters = document.querySelectorAll("[data-counter]");
     if (!counters.length) return;
@@ -151,10 +118,110 @@
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
 
     counters.forEach(function (el) { obs.observe(el); });
+  }
+
+  /* 4. INTERACTIVE VISUAL STORY TIMELINE — "SEHARI BERSAMA KAMI" */
+  function initDailyStoryTimeline() {
+    const showcase = document.getElementById("daily-showcase");
+    const stage = document.getElementById("story-stage");
+    const stepsWrap = document.getElementById("story-steps");
+    const imgEl = document.getElementById("story-img");
+    const clockEl = document.getElementById("story-clock");
+    const tagEl = document.getElementById("story-tag");
+    const titleEl = document.getElementById("story-title");
+    const descEl = document.getElementById("story-desc");
+
+    const items =
+      window.SCHOOL_DATA &&
+      window.SCHOOL_DATA.program &&
+      Array.isArray(window.SCHOOL_DATA.program.sehariBersamaKami)
+        ? window.SCHOOL_DATA.program.sehariBersamaKami
+        : [];
+
+    if (!showcase || !stage || !stepsWrap || !items.length) return;
+
+    const buttons = Array.from(stepsWrap.querySelectorAll("[data-story-index]"));
+    const clockSvg = window.SchoolSite ? window.SchoolSite.getIcon("clock") : "";
+    let activeIdx = 0;
+    let isPaused = false;
+    let timer = null;
+
+    function selectStep(index, animate) {
+      const nextIdx = ((index % items.length) + items.length) % items.length;
+      const item = items[nextIdx];
+      activeIdx = nextIdx;
+
+      buttons.forEach(function (btn, i) {
+        const isActive = i === nextIdx;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+        // Restart progress bar CSS animation cleanly
+        const bar = btn.querySelector(".story-step-progress");
+        if (bar && isActive) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
+        }
+      });
+
+      const applyContent = function () {
+        imgEl.src = item.gambar;
+        imgEl.alt = item.judul;
+        clockEl.innerHTML = clockSvg + " " + item.waktu + " WIB";
+        tagEl.textContent = item.tag;
+        titleEl.textContent = item.judul;
+        descEl.textContent = item.deskripsi;
+      };
+
+      if (animate && !prefersReducedMotion) {
+        stage.classList.add("is-switching");
+        window.setTimeout(function () {
+          applyContent();
+          stage.classList.remove("is-switching");
+        }, 180);
+      } else {
+        applyContent();
+      }
+    }
+
+    function startTimer() {
+      if (prefersReducedMotion) return;
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(function () {
+        if (!isPaused) selectStep(activeIdx + 1, true);
+      }, 5500);
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const idx = parseInt(btn.dataset.storyIndex || "0", 10);
+        selectStep(idx, true);
+        startTimer();
+      });
+    });
+
+    showcase.addEventListener("mouseenter", function () {
+      isPaused = true;
+      showcase.classList.add("is-paused");
+    });
+    showcase.addEventListener("mouseleave", function () {
+      isPaused = false;
+      showcase.classList.remove("is-paused");
+    });
+    showcase.addEventListener("focusin", function () {
+      isPaused = true;
+      showcase.classList.add("is-paused");
+    });
+    showcase.addEventListener("focusout", function () {
+      isPaused = false;
+      showcase.classList.remove("is-paused");
+    });
+
+    startTimer();
   }
 
   /* 5. GALERI FILTER KATEGORI & LIGHTBOX KEYBOARD-ACCESSIBLE */
@@ -175,13 +242,11 @@
     const prevBtn = document.getElementById("lightbox-prev");
     const nextBtn = document.getElementById("lightbox-next");
 
-    let activeCategory = "Semua";
     let activeIndices = allData.map(function (_, i) { return i; });
     let currentPos = 0;
     let lastTrigger = null;
 
     function updateFilter(cat) {
-      activeCategory = cat;
       activeIndices = [];
       cards.forEach(function (card) {
         const idx = parseInt(card.dataset.index || "0", 10);
@@ -290,117 +355,115 @@
     });
   }
 
-  /* 7. AUTO-PLAYING TESTIMONIAL SLIDER (PAUSE ON HOVER/INTERACTION) */
-  function initTestimonialSlider() {
-    const wrap = document.getElementById("testimonial-slider");
-    const track = document.getElementById("testimonial-track");
-    const dotsWrap = document.getElementById("testimonial-dots");
-    const prevBtn = document.getElementById("testimonial-prev");
-    const nextBtn = document.getElementById("testimonial-next");
-    if (!wrap || !track || !dotsWrap) return;
+  /* 7. TESTIMONI "WOW" — INTERACTIVE EDITORIAL SPOTLIGHT + STORY DECK */
+  function initWowTestimonials() {
+    const section = document.getElementById("testimoni");
+    const spotlight = document.getElementById("wow-spotlight");
+    const deck = document.getElementById("wow-deck");
+    const sorotanEl = document.getElementById("wow-sorotan");
+    const quoteEl = document.getElementById("wow-quote");
+    const avatarEl = document.getElementById("wow-avatar");
+    const nameEl = document.getElementById("wow-name");
+    const roleEl = document.getElementById("wow-role");
+    const progressEl = document.getElementById("wow-progress");
+    const prevBtn = document.getElementById("wow-prev");
+    const nextBtn = document.getElementById("wow-next");
 
-    const slides = Array.from(track.children);
-    if (!slides.length) return;
+    const list = (window.SCHOOL_DATA && window.SCHOOL_DATA.testimoni) || [];
+    if (!section || !spotlight || !deck || !list.length) return;
 
-    let currentIndex = 0;
-    let timer = null;
+    const deckButtons = Array.from(deck.querySelectorAll("[data-testi-index]"));
+    let activeIdx = 0;
     let isPaused = false;
+    let timer = null;
 
-    function getPerView() {
-      return window.innerWidth >= 820 ? 2 : 1;
+    function restartProgress() {
+      if (!progressEl || prefersReducedMotion) return;
+      progressEl.style.animation = "none";
+      void progressEl.offsetWidth;
+      progressEl.style.animation = "";
     }
 
-    function getMaxIndex() {
-      return Math.max(0, slides.length - getPerView());
-    }
+    function showTestimonial(index, animate) {
+      const nextIdx = ((index % list.length) + list.length) % list.length;
+      const t = list[nextIdx];
+      activeIdx = nextIdx;
 
-    function buildDots() {
-      const count = getMaxIndex() + 1;
-      dotsWrap.innerHTML = "";
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "slider-dot" + (i === currentIndex ? " is-active" : "");
-        dot.setAttribute("aria-label", "Ke testimoni " + (i + 1));
-        dot.setAttribute("aria-selected", String(i === currentIndex));
-        dot.addEventListener("click", function () {
-          goTo(i);
-          restartAutoPlay();
-        });
-        dotsWrap.appendChild(dot);
-      }
-    }
-
-    function goTo(index) {
-      const maxIndex = getMaxIndex();
-      if (index > maxIndex) currentIndex = 0;
-      else if (index < 0) currentIndex = maxIndex;
-      else currentIndex = index;
-
-      const percent = (100 / getPerView()) * currentIndex;
-      track.style.transform = "translateX(-" + percent + "%)";
-
-      Array.from(dotsWrap.children).forEach(function (dot, i) {
-        const active = i === currentIndex;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", String(active));
+      deckButtons.forEach(function (btn, i) {
+        const active = i === nextIdx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
       });
-    }
 
-    function startAutoPlay() {
-      if (prefersReducedMotion) return;
-      stopAutoPlay();
-      timer = window.setInterval(function () {
-        if (!isPaused) goTo(currentIndex + 1);
-      }, 5000);
-    }
+      const apply = function () {
+        sorotanEl.textContent = t.sorotan || "";
+        quoteEl.innerHTML = "&ldquo;" + (window.SchoolSite ? window.SchoolSite.escapeHtml(t.kutipan) : t.kutipan) + "&rdquo;";
+        avatarEl.src = t.foto;
+        avatarEl.alt = t.nama;
+        nameEl.textContent = t.nama;
+        roleEl.textContent = t.peran;
+        restartProgress();
+      };
 
-    function stopAutoPlay() {
-      if (timer) {
-        window.clearInterval(timer);
-        timer = null;
+      if (animate && !prefersReducedMotion) {
+        spotlight.classList.add("is-switching");
+        window.setTimeout(function () {
+          apply();
+          spotlight.classList.remove("is-switching");
+        }, 180);
+      } else {
+        apply();
       }
     }
 
-    function restartAutoPlay() {
-      stopAutoPlay();
-      startAutoPlay();
+    function startTimer() {
+      if (prefersReducedMotion) return;
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(function () {
+        if (!isPaused) showTestimonial(activeIdx + 1, true);
+      }, 6000);
     }
+
+    deckButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const idx = parseInt(btn.dataset.testiIndex || "0", 10);
+        showTestimonial(idx, true);
+        startTimer();
+      });
+    });
 
     if (prevBtn) {
       prevBtn.addEventListener("click", function () {
-        goTo(currentIndex - 1);
-        restartAutoPlay();
+        showTestimonial(activeIdx - 1, true);
+        startTimer();
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener("click", function () {
-        goTo(currentIndex + 1);
-        restartAutoPlay();
+        showTestimonial(activeIdx + 1, true);
+        startTimer();
       });
     }
 
-    wrap.addEventListener("mouseenter", function () { isPaused = true; });
-    wrap.addEventListener("mouseleave", function () { isPaused = false; });
-    wrap.addEventListener("focusin", function () { isPaused = true; });
-    wrap.addEventListener("focusout", function () { isPaused = false; });
-    wrap.addEventListener("touchstart", function () { isPaused = true; }, { passive: true });
-
-    let lastPerView = getPerView();
-    window.addEventListener("resize", function () {
-      const pv = getPerView();
-      if (pv !== lastPerView) {
-        lastPerView = pv;
-        if (currentIndex > getMaxIndex()) currentIndex = getMaxIndex();
-        buildDots();
-        goTo(currentIndex);
-      }
+    section.addEventListener("mouseenter", function () {
+      isPaused = true;
+      section.classList.add("is-paused");
+    });
+    section.addEventListener("mouseleave", function () {
+      isPaused = false;
+      section.classList.remove("is-paused");
+    });
+    section.addEventListener("focusin", function () {
+      isPaused = true;
+      section.classList.add("is-paused");
+    });
+    section.addEventListener("focusout", function () {
+      isPaused = false;
+      section.classList.remove("is-paused");
     });
 
-    buildDots();
-    goTo(0);
-    startAutoPlay();
+    startTimer();
   }
 
   /* 8. SMOOTH FAQ ACCORDION (ppdb.html) */
@@ -414,7 +477,6 @@
       if (!btn) return;
       btn.addEventListener("click", function () {
         const isOpen = item.classList.contains("is-open");
-        // Tutup item lain agar rapi dan fokus
         items.forEach(function (other) {
           other.classList.remove("is-open");
           const otherBtn = other.querySelector(".faq-trigger");

@@ -41,12 +41,18 @@ Seluruh foto tersimpan rapi di folder:
 Cara tercepat mengganti foto **tanpa perlu mengubah kode**:
 1. Siapkan foto asli sekolah (format `.jpg` atau `.png`, disarankan ukuran file di bawah 400 KB agar cepat dibuka di HP).
 2. Ganti file yang ada di `assets/images/` dengan **nama file yang sama persis**:
-   - `hero-utama.jpg` — Foto utama di bagian atas Beranda (disarankan rasio lanskap 4:3, lebar ±1200px).
+   - `hero-utama.jpg` — Foto utama cerah full-bleed di bagian atas Beranda (disarankan rasio lanskap lebar 16:10, lebar ±1400px).
+   - `hero-mini.jpg` — Foto preview mini di pojok kanan bawah Hero (lanskap 16:10).
+   - `profil-collage-1.jpg` & `profil-collage-2.jpg` — 2 foto kolase miring di bagian Preview Profil Beranda.
    - `profil-sekolah.jpg` — Foto gedung / ruang kelas di halaman Profil (lanskap 16:10, lebar ±900px).
    - `kepala-sekolah.jpg` — Potret Kepala Sekolah (lebar ±450px).
    - `pengurus-01.jpg` s.d. `pengurus-06.jpg` — Potret pengurus yayasan, komite, waka, dan tata usaha (persegi/potret ±400px).
    - `guru-01.jpg` s.d. `guru-06.jpg` — Potret wali kelas & guru Al-Qur'an (persegi/potret ±400px).
+   - `program-01.jpg` s.d. `program-06.jpg` — Foto untuk 6 kartu Program Unggulan (lanskap 16:10).
+   - `alur-01.jpg` s.d. `alur-05.jpg` — Foto untuk 5 sesi waktu di Alur Kegiatan *"Sehari Bersama Kami"*.
+   - `fasilitas-01.jpg` s.d. `fasilitas-06.jpg` — Foto untuk 6 kartu Fasilitas Sekolah (lanskap 4:3).
    - `galeri-01.jpg` s.d. `galeri-08.jpg` — Foto kegiatan & fasilitas di Galeri (lanskap 4:3, lebar ±800px).
+   - `testimoni-01.jpg` s.d. `testimoni-04.jpg` — Foto avatar wali murid/alumni pada bagian Testimoni.
 3. Muat ulang (*refresh*) browser — foto baru langsung tampil.
 
 ### Mengganti Logo Monogram Bawaan dengan Logo Asli

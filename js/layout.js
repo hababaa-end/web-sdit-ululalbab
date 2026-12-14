@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * LAYOUT GLOBAL & HELPER — SDIT ULUL ALBAB
- * Merender Sticky Navbar, Mobile Drawer, Footer, Floating WA, & Ikon SVG
+ * Merender Adaptive Transparent/Sticky Navbar, Mobile Drawer, Footer, Floating WA
  * ============================================================================
  */
 
@@ -68,7 +68,7 @@
   }
 
   /**
-   * Logo monogram SVG bawaan (oktagram Islami + huruf UA)
+   * Logo monogram SVG bawaan (oktagram Islami + kitab terbuka)
    * Otomatis diganti <img> bila SCHOOL_DATA.identitas.logoGambar diisi.
    */
   function getBrandMark(identitas) {
@@ -96,7 +96,6 @@
     const galeriHref = isHome ? "#galeri" : "index.html#galeri";
     const kontakHref = isHome ? "#kontak" : "index.html#kontak";
 
-    // Update judul tab browser secara dinamis dari pusat data
     const pageTitleMap = {
       beranda: id.nama + " — " + id.subNama,
       profil: "Profil & Struktur Organisasi — " + id.nama,
@@ -116,7 +115,7 @@
 
     const headerEl = document.getElementById("site-header");
     if (headerEl) {
-      headerEl.className = "site-header";
+      headerEl.className = isHome ? "site-header site-header--hero" : "site-header";
       headerEl.innerHTML =
         '<div class="container nav-inner">' +
         '  <a href="index.html" class="brand" aria-label="Beranda ' + escapeHtml(id.nama) + '">' +
@@ -126,7 +125,8 @@
         '      <span class="brand-sub">' + escapeHtml(id.badgeSingkat) + "</span>" +
         "    </span>" +
         "  </a>" +
-        '  <nav class="nav-desktop" aria-label="Navigasi utama">' +
+        '  <div class="nav-pill-group">' +
+        '    <nav class="nav-desktop" aria-label="Navigasi utama">' +
         navItems
           .map(function (item) {
             const activeCls = item.key === activePage ? " is-active" : "";
@@ -134,16 +134,14 @@
             return '<a class="nav-link' + activeCls + '" href="' + item.href + '"' + currentAttr + ">" + escapeHtml(item.label) + "</a>";
           })
           .join("") +
-        "  </nav>" +
-        '  <div class="nav-actions">' +
-        '    <a href="ppdb.html" class="btn btn--primary btn--sm"' + (activePage === "ppdb" ? ' aria-current="page"' : "") + ">Info PPDB " + getIcon("arrowRight") + "</a>" +
+        "    </nav>" +
+        '    <a href="ppdb.html" class="btn btn--primary btn--sm"' + (activePage === "ppdb" ? ' aria-current="page"' : "") + ">Info PPDB</a>" +
         "  </div>" +
         '  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">' +
         getIcon("menu") +
         "  </button>" +
         "</div>";
 
-      // Mobile drawer + backdrop
       const drawerHtml =
         '<div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>' +
         '<aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu navigasi mobile" aria-hidden="true">' +
@@ -276,7 +274,7 @@
     });
 
     function onScroll() {
-      headerEl.classList.toggle("is-scrolled", window.scrollY > 12);
+      headerEl.classList.toggle("is-scrolled", window.scrollY > 36);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();

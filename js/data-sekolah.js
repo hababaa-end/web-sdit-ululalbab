@@ -84,7 +84,7 @@ window.SCHOOL_DATA = {
     ctaUtamaLabel: "Info & Daftar PPDB",
     ctaUtamaLink: "ppdb.html",
     ctaSekunderLabel: "Tanya via WhatsApp",
-    gambar: "assets/images/hero-utama.jpg",
+    gambar: "https://sd.situkhuwah.sch.id/assets/blog/2115dcfae83772449471a4e1b0879869.jpeg",
     gambarAlt: "Keceriaan siswa SDIT Ulul Albab di lingkungan sekolah yang cerah dan hangat",
     gambarMini: "assets/images/hero-mini.jpg",
     gambarMiniLabel: "Belajar Aktif & Tahfidz",

@@ -28,7 +28,9 @@ window.SCHOOL_DATA = {
      * Jika sudah punya file logo asli, simpan di folder assets/images/
      * lalu isi misalnya: "assets/images/logo-ululalbab.png"
      */
-    logoGambar: "",
+    logoGambar: "assets/images/logo sdit.png",
+    /** Logo jaringan JSIT untuk sisi kanan navbar */
+    logoJsit: "assets/images/logo-jsit-06.png",
     tahunBerdiri: "2014",
     npsn: "69980053",
     akreditasi: "Terakreditasi B",
@@ -58,8 +60,8 @@ window.SCHOOL_DATA = {
    * ========================================================================== */
   whatsapp: {
     /** Format internasional tanpa tanda + dan tanpa spasi (diawali 62) */
-    nomor: "6281234567890",
-    nomorTampil: "0812-3456-7890",
+    nomor: "6281339411282",
+    nomorTampil: "0813-3941-1282",
     namaAdmin: "Admin SDIT Ulul Albab",
     pesan: {
       umum: "Assalamu'alaikum Admin SDIT Ulul Albab, saya ingin bertanya informasi mengenai sekolah.",
@@ -115,11 +117,11 @@ window.SCHOOL_DATA = {
       aksen: "orange"
     },
     {
-      angka: 2,
+      angka: 3,
       prefix: "",
       suffix: " Juz",
       label: "Target Hafalan",
-      sub: "Juz 30 & 29 dengan tahsin terjaga",
+      sub: "Juz 30, 29, dan 28 dengan tahsin terjaga",
       aksen: "amber"
     },
     {

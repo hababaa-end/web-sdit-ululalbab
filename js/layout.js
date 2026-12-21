@@ -22,7 +22,7 @@
   function buildWhatsAppUrl(contextKey) {
     const data = window.SCHOOL_DATA || {};
     const wa = data.whatsapp || {};
-    const rawNumber = String(wa.nomor || "6281234567890").replace(/\D/g, "");
+    const rawNumber = String(wa.nomor || "6281339411282").replace(/\D/g, "");
     const pesanMap = wa.pesan || {};
     const text = pesanMap[contextKey] || pesanMap.umum || "Assalamu'alaikum, saya ingin bertanya tentang sekolah.";
     return "https://wa.me/" + rawNumber + "?text=" + encodeURIComponent(text);
@@ -85,6 +85,17 @@
     );
   }
 
+  function getBrandMarkClass(identitas) {
+    return identitas && identitas.logoGambar ? "brand-mark brand-mark--image" : "brand-mark";
+  }
+
+  function getJsitMark(identitas) {
+    if (identitas && identitas.logoJsit) {
+      return '<img src="' + escapeHtml(identitas.logoJsit) + '" alt="Logo JSIT Indonesia">';
+    }
+    return getIcon("shield");
+  }
+
   function renderLayout(activePage) {
     const data = window.SCHOOL_DATA;
     if (!data) return;
@@ -113,16 +124,20 @@
       { key: "kontak", label: "Kontak", href: kontakHref }
     ];
 
+    const brandMarkClass = getBrandMarkClass(id);
     const headerEl = document.getElementById("site-header");
     if (headerEl) {
       headerEl.className = isHome ? "site-header site-header--hero" : "site-header";
       headerEl.innerHTML =
         '<div class="container nav-inner">' +
         '  <a href="index.html" class="brand" aria-label="Beranda ' + escapeHtml(id.nama) + '">' +
-        '    <span class="brand-mark">' + getBrandMark(id) + "</span>" +
+        '    <span class="brand-logos">' +
+        '      <span class="' + brandMarkClass + '">' + getBrandMark(id) + "</span>" +
+        '      <span class="nav-jsit-mark brand-jsit-mark--mobile" aria-hidden="true">' + getJsitMark(id) + "</span>" +
+        "    </span>" +
         '    <span class="brand-text">' +
         '      <span class="brand-name">' + escapeHtml(id.nama) + "</span>" +
-        '      <span class="brand-sub">' + escapeHtml(id.badgeSingkat) + "</span>" +
+        '      <span class="brand-sub brand-sub--mobile">' + escapeHtml(id.badgeSingkat) + "</span>" +
         "    </span>" +
         "  </a>" +
         '  <div class="nav-pill-group">' +
@@ -137,6 +152,10 @@
         "    </nav>" +
         '    <a href="ppdb.html" class="btn btn--primary btn--sm"' + (activePage === "ppdb" ? ' aria-current="page"' : "") + ">Info PPDB</a>" +
         "  </div>" +
+        '  <div class="nav-jsit" aria-label="Jaringan Sekolah Islam Terpadu">' +
+        '    <span class="nav-jsit-text">Jaringan Sekolah<br>Islam Terpadu</span>' +
+        '    <span class="nav-jsit-mark">' + getJsitMark(id) + "</span>" +
+        "  </div>" +
         '  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">' +
         getIcon("menu") +
         "  </button>" +
@@ -147,7 +166,7 @@
         '<aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu navigasi mobile" aria-hidden="true">' +
         '  <div class="mobile-drawer-head">' +
         '    <a href="index.html" class="brand">' +
-        '      <span class="brand-mark">' + getBrandMark(id) + "</span>" +
+        '      <span class="' + brandMarkClass + '">' + getBrandMark(id) + "</span>" +
         '      <span class="brand-text">' +
         '        <span class="brand-name">' + escapeHtml(id.nama) + "</span>" +
         '        <span class="brand-sub">' + escapeHtml(id.badgeSingkat) + "</span>" +
@@ -187,7 +206,7 @@
         '  <div class="footer-grid">' +
         '    <div class="footer-brand">' +
         '      <a href="index.html" class="brand">' +
-        '        <span class="brand-mark">' + getBrandMark(id) + "</span>" +
+        '        <span class="' + brandMarkClass + '">' + getBrandMark(id) + "</span>" +
         '        <span class="brand-text">' +
         '          <span class="brand-name">' + escapeHtml(id.nama) + "</span>" +
         '          <span class="brand-sub">' + escapeHtml(id.subNama) + "</span>" +

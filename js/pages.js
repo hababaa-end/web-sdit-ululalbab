@@ -545,7 +545,7 @@
       '    <div class="school-photo-card reveal" style="--reveal-delay:100ms">' +
       '      <img src="' + esc(profil.gambarGedung) + '" alt="' + esc(profil.gambarGedungAlt) + '" width="720" height="450">' +
       '      <div class="identity-box">' +
-      '        <h3 class="identity-title">Ringkasan Identitas Sekolah</h3>' +
+      '        <h3 class="identity-title">Identitas Sekolah</h3>' +
       '        <dl class="identity-list">' +
       '          <div class="identity-row"><dt class="identity-key">Nama Sekolah</dt><dd class="identity-val">' + esc(id.nama) + "</dd></div>" +
       '          <div class="identity-row"><dt class="identity-key">Afiliasi Jaringan</dt><dd class="identity-val">' + esc(id.badgeSingkat) + "</dd></div>" +

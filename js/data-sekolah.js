@@ -18,9 +18,9 @@ window.SCHOOL_DATA = {
    * 1. IDENTITAS SEKOLAH & KONTAK
    * ========================================================================== */
   identitas: {
-    nama: "SDIT Ulul Albab",
+    nama: "SDIT Ulul Albab Kertosono",
     subNama: "Jaringan Sekolah Islam Terpadu (JSIT)",
-    badgeSingkat: "Jaringan JSIT",
+    badgeSingkat: "Jaringan Sekolah Islam Terpadu (JSIT)",
     tagline: "Sekolah Dasar Islam Terpadu yang hangat, tertata, dan dekat dengan keluarga.",
     /**
      * Logo sekolah:
@@ -29,11 +29,11 @@ window.SCHOOL_DATA = {
      * lalu isi misalnya: "assets/images/logo-ululalbab.png"
      */
     logoGambar: "",
-    tahunBerdiri: "2016",
-    npsn: "20291845 (Data Contoh)",
-    akreditasi: "Terakreditasi B — Menuju A (Data Contoh)",
+    tahunBerdiri: "2014",
+    npsn: "69980053",
+    akreditasi: "Terakreditasi B",
     alamat: "Jl. Pendidikan Islam No. 14, Kel. Sukamaju, Kec. Harapan Mulya, Kota Contoh 16415",
-    alamatSingkat: "Jl. Pendidikan Islam No. 14, Sukamaju",
+    alamatSingkat: "Jl. Kh. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk",
     jamLayanan: "Senin – Jumat: 07.00 – 15.00 WIB • Sabtu: 08.00 – 12.00 WIB",
     email: "info@sditululalbab.sch.id",
     /**
@@ -146,7 +146,7 @@ window.SCHOOL_DATA = {
     gambarGedung: "assets/images/profil-sekolah.jpg",
     gambarGedungAlt: "Lingkungan ruang belajar SDIT Ulul Albab yang rapi dan terang",
     sejarah: [
-      "SDIT Ulul Albab mulai dirintis pada tahun 2016 dari harapan para pendidik dan orang tua di lingkungan sekitar akan hadirnya sekolah dasar Islam yang tidak hanya mengejar nilai akademik, tetapi juga menjaga adab, kebiasaan ibadah, dan kecintaan anak terhadap Al-Qur'an.",
+      "SDIT Ulul Albab mulai dirintis pada tahun 2014 dari harapan para pendidik dan orang tua di lingkungan sekitar akan hadirnya sekolah dasar Islam yang tidak hanya mengejar nilai akademik, tetapi juga menjaga adab, kebiasaan ibadah, dan kecintaan anak terhadap Al-Qur'an.",
       "Sebagai anggota Jaringan Sekolah Islam Terpadu (JSIT), kami memadukan kurikulum nasional dengan pembinaan karakter Islami yang terstruktur dan ramah usia anak. Dalam satu dekade perjalanan, sekolah kami berkembang secara bertahap dengan tetap menjaga jumlah siswa per kelas tetap proporsional.",
       "Bagi kami, ukuran sekolah yang akrab bukanlah keterbatasan—melainkan keunggulan yang memungkinkan guru, orang tua, dan siswa saling mengenal dekat, berkomunikasi terbuka, dan bersama-sama mengawal masa emas pendidikan dasar."
     ],
@@ -186,9 +186,9 @@ window.SCHOOL_DATA = {
       }
     ],
     kepalaSekolah: {
-      nama: "Ustadz H. Ahmad Fauzan, S.Pd.I., M.Pd.",
-      jabatan: "Kepala Sekolah SDIT Ulul Albab",
-      foto: "assets/images/kepala-sekolah.jpg",
+      nama: "Ustadzah Yani Purwanti, S.Pd, M.Pd.",
+      jabatan: "Kepala SDIT Ulul Albab Kertosono",
+      foto: "assets/images/IMG-20260710-WA0169.jpg",
       kutipanSingkat:
         "Di sekolah yang hangat dan kelas yang akrab, setiap anak tidak sekadar menjadi nomor absen—mereka dikenal, didengar, dan dibimbing sepenuh hati.",
       sambutan: [
@@ -557,14 +557,14 @@ window.SCHOOL_DATA = {
     gelombang: [
       {
         nama: "Gelombang 1 (Inden)",
-        periode: "November – Januari (Contoh)",
+        periode: "Januari – Maret",
         status: "Sedang Dibuka",
         aktif: true,
         deskripsi: "Kesempatan awal untuk berkonsultasi, survey sekolah lebih leluasa, dan memastikan kuota kelas."
       },
       {
         nama: "Gelombang 2 (Reguler)",
-        periode: "Februari – April (Contoh)",
+        periode: "April – Juni",
         status: "Segera",
         aktif: false,
         deskripsi: "Dibuka selama kuota rombongan belajar kelas 1 masih tersedia."
@@ -605,6 +605,7 @@ window.SCHOOL_DATA = {
       "Menyiapkan fotokopi Kartu Keluarga / KK (2 lembar).",
       "Menyiapkan fotokopi KTP Ayah dan Ibu / Wali (masing-masing 1 lembar).",
       "Pas foto terbaru calon siswa ukuran 3x4 (2 lembar).",
+      "Menyiapkan fotokopi Ijazah TK (2 Lembar).",
       "Khusus siswa pindahan: melampirkan rapor terakhir dan surat keterangan pindah dari sekolah asal."
     ],
     faq: [
@@ -626,7 +627,7 @@ window.SCHOOL_DATA = {
       {
         tanya: "Pukul berapa jam belajar harian siswa di SDIT Ulul Albab?",
         jawab:
-          "Kegiatan belajar dimulai pukul 07.15 WIB hingga sekitar pukul 13.30 WIB (untuk kelas awal disesuaikan bertahap pada masa adaptasi) termasuk sholat Dhuha, tahsin-tahfidz, pembelajaran tematik, dan sholat Dhuhur berjamaah."
+          "Kegiatan belajar dimulai pukul 07.00 WIB hingga sekitar pukul 14.00 WIB (untuk kelas awal disesuaikan bertahap pada masa adaptasi) termasuk sholat Dhuha, tahsin-tahfidz, KBM, dan sholat Dhuhur berjamaah."
       },
       {
         tanya: "Bagaimana program tahfidz untuk anak yang baru mulai belajar Iqro?",

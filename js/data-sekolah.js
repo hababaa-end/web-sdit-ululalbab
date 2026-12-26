@@ -28,7 +28,7 @@ window.SCHOOL_DATA = {
      * Jika sudah punya file logo asli, simpan di folder assets/images/
      * lalu isi misalnya: "assets/images/logo-ululalbab.png"
      */
-    logoGambar: "assets/images/logo sdit.png",
+    logoGambar: "assets/images/logo-sdit.png",
     /** Logo jaringan JSIT untuk sisi kanan navbar */
     logoJsit: "assets/images/logo-jsit-06.png",
     tahunBerdiri: "2014",

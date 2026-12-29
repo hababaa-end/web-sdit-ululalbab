@@ -87,8 +87,6 @@ window.SCHOOL_DATA = {
     ctaSekunderLabel: "Tanya via WhatsApp",
     gambar: "assets/images/Cover.jpg",
     gambarAlt: "Keceriaan siswa SDIT Ulul Albab di lingkungan sekolah yang cerah dan hangat",
-    gambarMini: "assets/images/hero-mini.jpg",
-    gambarMiniLabel: "Belajar Aktif & Tahfidz",
     badgeKiriLabel: "Lingkungan Aman",
     badgeKiriNilai: "100% Terpadu JSIT"
   },

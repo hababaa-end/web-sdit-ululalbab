@@ -1735,7 +1735,7 @@
 .wow-spotlight {
   position: relative;
   border-radius: var(--radius-xl);
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-5);
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
@@ -1744,6 +1744,13 @@
   justify-content: space-between;
   gap: var(--space-6);
   overflow: hidden;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .wow-spotlight {
+    padding: var(--space-8);
+  }
 }
 
 @media (min-width: 768px) {
@@ -1966,10 +1973,16 @@
     var(--pattern-islamic-dark);
   color: var(--surface-white);
   border-radius: var(--radius-xl);
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-6) var(--space-5);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 640px) {
+  .cta-banner {
+    padding: var(--space-8) var(--space-6);
+  }
 }
 
 @media (min-width: 768px) {
@@ -1983,6 +1996,10 @@
   grid-template-columns: 1fr;
   gap: var(--space-6);
   align-items: center;
+}
+
+.cta-banner-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 900px) {
@@ -2042,16 +2059,18 @@
   background-image: var(--pattern-islamic-dark);
   color: var(--surface-white);
   border-radius: var(--radius-xl);
-  padding: var(--space-6);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
   box-shadow: var(--shadow-md);
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
   .contact-concierge {
     padding: var(--space-8);
+    gap: var(--space-6);
   }
 }
 
@@ -2059,10 +2078,17 @@
   background-color: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .concierge-wa-box {
+    padding: var(--space-5);
+  }
 }
 
 .concierge-live-row {
@@ -2131,6 +2157,7 @@
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .concierge-address-row {
@@ -2252,6 +2279,16 @@
   margin-top: var(--space-6);
 }
 
+@media (max-width: 520px) {
+  .page-header-actions .btn,
+  .hero-scene-actions .btn,
+  .brochure-actions .btn,
+  .cta-banner-actions .btn,
+  .wa-cta-card .btn {
+    width: 100%;
+  }
+}
+
 /* ============================================================================
  * 11. HALAMAN PROFIL & STRUKTUR ORGANISASI (profil.html — MODERN EDITORIAL)
  * ============================================================================ */
@@ -2356,12 +2393,19 @@
     var(--pattern-islamic-dark);
   color: var(--surface-white);
   border-radius: var(--radius-xl);
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-5);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: var(--space-4);
   box-shadow: var(--shadow-md);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .visi-card {
+    padding: var(--space-8);
+  }
 }
 
 .visi-card-label {
@@ -2381,8 +2425,15 @@
   background-color: var(--surface-white);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-5);
   box-shadow: var(--shadow-xs);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .misi-card {
+    padding: var(--space-8);
+  }
 }
 
 .misi-list {
@@ -2807,7 +2858,7 @@
 .brochure-banner {
   position: relative;
   border-radius: var(--radius-xl);
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-5);
   background-color: var(--ink-950);
   background-image:
     radial-gradient(circle at 85% 20%, rgba(234, 88, 12, 0.28) 0%, rgba(234, 88, 12, 0) 55%),
@@ -2816,16 +2867,27 @@
   color: var(--surface-white);
   box-shadow: var(--shadow-lg);
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
   align-items: center;
   overflow: hidden;
+}
+
+.brochure-banner > * {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .brochure-banner {
+    padding: var(--space-8);
+    gap: var(--space-8);
+  }
 }
 
 @media (min-width: 920px) {
   .brochure-banner {
     padding: var(--space-10) var(--space-12);
-    grid-template-columns: 1.32fr 0.68fr;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
     gap: var(--space-10);
   }
 }
@@ -2835,19 +2897,21 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-4);
+  min-width: 0;
+  width: 100%;
 }
 
 .brochure-title {
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.375rem, 2.8vw, 2.15rem);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--surface-white);
 }
 
 .brochure-desc {
-  font-size: 0.96875rem;
-  line-height: 1.68;
+  font-size: 0.9375rem;
+  line-height: 1.66;
   color: #D6D3D1;
   max-width: 560px;
 }
@@ -2855,16 +2919,24 @@
 .brochure-points {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  width: 100%;
 }
 
 .brochure-points li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.45;
   color: #F5F5F4;
+  min-width: 0;
+}
+
+.brochure-points li span {
+  min-width: 0;
+  flex: 1;
 }
 
 .brochure-points svg {
@@ -2875,13 +2947,15 @@
   background-color: rgba(250, 204, 21, 0.2);
   color: var(--yellow-300);
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .brochure-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
+  width: 100%;
 }
 
 .brochure-dl-btn {
@@ -2891,20 +2965,27 @@
 .brochure-visual {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .brochure-sheet {
   position: relative;
   width: 100%;
-  max-width: 268px;
+  max-width: 248px;
   border-radius: 16px;
   background-color: var(--bg-cream);
   color: var(--ink-900);
   border: 2px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
   overflow: hidden;
-  transform: rotate(2.2deg);
   transition: transform 340ms var(--ease-spring), box-shadow 340ms var(--ease-out);
+}
+
+@media (min-width: 920px) {
+  .brochure-sheet {
+    max-width: 268px;
+    transform: rotate(2.2deg);
+  }
 }
 
 .brochure-sheet:hover {
@@ -3276,10 +3357,17 @@
 
 .wa-cta-card {
   border-radius: var(--radius-xl);
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .wa-cta-card {
+    padding: var(--space-8);
+  }
 }
 
 .wa-cta-card--dark {

@@ -83,11 +83,6 @@
       '          <div class="hero-float-pill-val">' + esc(hero.badgeKiriNilai) + "</div>" +
       "        </div>" +
       "      </div>" +
-
-      '      <a href="#program" class="hero-preview-card" aria-label="Lihat program unggulan sekolah">' +
-      '        <img src="' + esc(hero.gambarMini) + '" alt="' + esc(hero.gambarMiniLabel) + '" width="256" height="160">' +
-      '        <span class="hero-preview-caption">' + esc(hero.gambarMiniLabel) + "</span>" +
-      "      </a>" +
       "    </div>" +
       "  </div>" +
 

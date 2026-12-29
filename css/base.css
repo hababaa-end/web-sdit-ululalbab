@@ -762,8 +762,37 @@ ul, ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--border-warm);
+}
+
+.mobile-drawer-head .brand {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  gap: 10px;
+}
+
+.mobile-drawer-head .brand-text {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.mobile-drawer-head .brand-name {
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.mobile-drawer-head .brand-sub {
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+.mobile-drawer-head .nav-toggle {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
 }
 
 .mobile-nav-list {

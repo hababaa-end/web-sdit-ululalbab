@@ -34,17 +34,17 @@ window.SCHOOL_DATA = {
     tahunBerdiri: "2014",
     npsn: "69980053",
     akreditasi: "Terakreditasi B",
-    alamat: "Jl. Pendidikan Islam No. 14, Kel. Sukamaju, Kec. Harapan Mulya, Kota Contoh 16415",
+    alamat: "Jl. KH. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk",
     alamatSingkat: "Jl. Kh. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk",
-    jamLayanan: "Senin – Jumat: 07.00 – 15.00 WIB • Sabtu: 08.00 – 12.00 WIB",
+    jamLayanan: "Senin – Sabtu: 07.00 – 13.30 WIB",
     email: "info@sditululalbab.sch.id",
     /**
      * Cara ganti Peta Lokasi:
      * Buka Google Maps -> cari lokasi sekolah -> Bagikan -> Sematkan Peta ->
      * salin isi src="..." lalu tempel di googleMapsEmbed di bawah ini.
      */
-    googleMapsEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=106.8166%2C-6.2188%2C106.8366%2C-6.2008&layer=mapnik&marker=-6.2098%2C106.8266",
-    googleMapsLink: "https://maps.google.com/?q=SDIT+Ulul+Albab",
+    googleMapsEmbed: "https://maps.google.com/maps?q=SDIT+Ulul+Albab+Kertosono,+Jl.+KH.+Abdul+Fattah,+Dsn.+Mentaos,+Desa+Nglawak,+Kec.+Kertosono,+Kab.+Nganjuk&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    googleMapsLink: "https://maps.google.com/?q=SDIT+Ulul+Albab+Kertosono,+Jl.+KH.+Abdul+Fattah,+Dsn.+Mentaos,+Desa+Nglawak,+Kec.+Kertosono,+Kab.+Nganjuk",
     sosialMedia: {
       instagram: "https://instagram.com/sditululalbab.official",
       instagramHandle: "@sditululalbab.official",
@@ -74,26 +74,23 @@ window.SCHOOL_DATA = {
    * 3. HERO SECTION (BERANDA — FULL-BLEED FOTO SEKOLAH CERAH)
    * ========================================================================== */
   hero: {
-    judulSebelum: "Membentuk Generasi Qur'ani yang",
+    judulSebelum: "Membentuk Generasi Muslim Rabbani yang",
     kataHighlight: [
-      "Berakhlak Mulia",
-      "Cerdas & Mandiri",
-      "Bahagia Belajar",
-      "Cinta Al-Qur'an"
+      "Qur'ani",
+      "Berprestasi",
+      "Berjiwa Wirausaha"
     ],
     deskripsi:
       "Sekolah Dasar Islam Terpadu jaringan JSIT dengan kelas kecil, bimbingan tahsin-tahfidz harian, dan lingkungan belajar hangat yang ramah anak.",
     ctaUtamaLabel: "Info & Daftar PPDB",
     ctaUtamaLink: "ppdb.html",
     ctaSekunderLabel: "Tanya via WhatsApp",
-    gambar: "https://sd.situkhuwah.sch.id/assets/blog/2115dcfae83772449471a4e1b0879869.jpeg",
+    gambar: "assets/images/Cover.jpg",
     gambarAlt: "Keceriaan siswa SDIT Ulul Albab di lingkungan sekolah yang cerah dan hangat",
     gambarMini: "assets/images/hero-mini.jpg",
     gambarMiniLabel: "Belajar Aktif & Tahfidz",
     badgeKiriLabel: "Lingkungan Aman",
-    badgeKiriNilai: "100% Terpadu JSIT",
-    ratingSkor: "4.9",
-    ratingLabel: "Dipercaya Wali Murid"
+    badgeKiriNilai: "100% Terpadu JSIT"
   },
 
   /* ==========================================================================
@@ -141,25 +138,25 @@ window.SCHOOL_DATA = {
     judulBeranda: "Ruang Tumbuh yang Hangat untuk Belajar, Mengaji & Berkarya",
     ringkasanBeranda:
       "Berdiri lebih dari sepuluh tahun dan tergabung dalam Jaringan Sekolah Islam Terpadu (JSIT), SDIT Ulul Albab menghadirkan kelas kecil yang akrab. Setiap guru mengenal karakter, perkembangan belajar, serta capaian hafalan Al-Qur'an ananda secara personal.",
-    collageFoto1: "assets/images/profil-collage-1.jpg",
-    collageFoto1Alt: "Suasana ceria siswa bermain di halaman sekolah",
-    collageFoto2: "assets/images/profil-collage-2.jpg",
-    collageFoto2Alt: "Semangat siswa SDIT Ulul Albab menuntut ilmu",
+    collageFoto1: "assets/images/TAHFIDZ DAN TAHSIN.jpg",
+    collageFoto1Alt: "Suasana hangat siswa SDIT Ulul Albab Kertosono mengikuti munaqosah dan tahfidz Al-Qur'an bersama ustadzah",
+    collageFoto2: "assets/images/EKSKUL PRAMUKA.jpg",
+    collageFoto2Alt: "Semangat siswa SDIT Ulul Albab Kertosono mengibarkan bendera Pramuka Sekolah Islam Terpadu",
     gambarGedung: "assets/images/profil-sekolah.jpg",
     gambarGedungAlt: "Lingkungan ruang belajar SDIT Ulul Albab yang rapi dan terang",
     sejarah: [
-      "SDIT Ulul Albab mulai dirintis pada tahun 2014 dari harapan para pendidik dan orang tua di lingkungan sekitar akan hadirnya sekolah dasar Islam yang tidak hanya mengejar nilai akademik, tetapi juga menjaga adab, kebiasaan ibadah, dan kecintaan anak terhadap Al-Qur'an.",
-      "Sebagai anggota Jaringan Sekolah Islam Terpadu (JSIT), kami memadukan kurikulum nasional dengan pembinaan karakter Islami yang terstruktur dan ramah usia anak. Dalam satu dekade perjalanan, sekolah kami berkembang secara bertahap dengan tetap menjaga jumlah siswa per kelas tetap proporsional.",
-      "Bagi kami, ukuran sekolah yang akrab bukanlah keterbatasan—melainkan keunggulan yang memungkinkan guru, orang tua, dan siswa saling mengenal dekat, berkomunikasi terbuka, dan bersama-sama mengawal masa emas pendidikan dasar."
+      "SDIT Ulul Albab Kertosono didirikan oleh Yayasan An-Nurhadi Kertosono–Nganjuk (SK Menkumham Nomor AHU-0030999.AH.01.04.Tahun 2015) berdasarkan hasil musyawarah pengurus pada tanggal 2 Januari 2014, dan mulai beroperasi pada tahun 2014 sebagai wujud tanggung jawab peningkatan kualitas pendidikan Islam yang integral dan terpadu.",
+      "Nama Ulul Albab diambil dari Al-Qur'an surat Ali Imran ayat 190–192, yang menggambarkan pribadi yang mempergunakan akalnya untuk berpikir dan hatinya untuk berdzikir kepada Allah SWT. Sebagai bagian dari Jaringan Sekolah Islam Terpadu (JSIT), sekolah memadukan pendidikan nasional dengan nilai-nilai keislaman untuk mencetak generasi muslim yang berilmu, beriman, dan beramal.",
+      "Berlokasi di Jl. KH. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk di atas tanah wakaf milik sendiri seluas 2.100 m², SDIT Ulul Albab Kertosono menghadirkan lingkungan belajar yang nyaman dan asri bagi peserta didik dari wilayah Kertosono, Baron, Patianrowo, dan sekitarnya."
     ],
     visi:
-      "Menjadi Sekolah Dasar Islam Terpadu yang menumbuhkan generasi Qur'ani berakhlak mulia, mencintai ilmu, dan mandiri dalam lingkungan belajar yang hangat serta terpercaya.",
+      "Membentuk Generasi Muslim Rabbani yang Qur'ani, Berprestasi, dan Berjiwa Wirausaha.",
     misi: [
-      "Menyelenggarakan bimbingan tahsin dan tahfidz Al-Qur'an harian secara bertahap sesuai kemampuan setiap siswa.",
-      "Membiasakan ibadah harian dan adab Islami melalui keteladanan guru di sekolah serta sinergi bersama orang tua di rumah.",
-      "Menerapkan pembelajaran kurikulum nasional terpadu JSIT yang aktif, kontekstual, dan menyenangkan.",
-      "Menjaga rasio kelas yang kecil agar perkembangan potensi, literasi, dan kemandirian tiap siswa terpantau personal.",
-      "Membangun komunikasi kemitraan yang jujur, hangat, dan terbuka antara sekolah dengan seluruh wali murid."
+      "Menyelenggarakan sistem pendidikan berkarakter Qur'ani.",
+      "Mengedepankan semangat untuk belajar (tarbiyah) dan berubah secara dinamis terhadap perkembangan pendidikan yang lebih baik demi tercapainya visi lembaga.",
+      "Menyelenggarakan sistem pendidikan yang berorientasi pada prestasi akademis.",
+      "Keberadaan lembaga harus bisa dirasakan manfaatnya, baik untuk seluruh anak didik secara khusus maupun untuk masyarakat sekitar dan lembaga pendidikan yang lain dalam rangka pencerahan pendidikan dan kecerdasan umat.",
+      "Menanamkan jiwa entrepreneur / wirausaha di lingkungan sekolah."
     ],
     nilaiJsit: [
       {
@@ -208,23 +205,17 @@ window.SCHOOL_DATA = {
   strukturOrganisasi: {
     tingkat1: [
       {
-        nama: "Ir. H. Bambang Sulistyo",
-        jabatan: "Ketua Yayasan Pendidikan Ulul Albab",
-        keterangan: "Pembina & Arah Kebijakan Yayasan",
+        nama: "Andi Prihatos Setyawan, S.Pd.",
+        jabatan: "Ketua Yayasan An-Nurhadi",
+        keterangan: "Pembina & Arah Kebijakan Yayasan An-Nurhadi Kertosono",
         foto: "assets/images/pengurus-01.jpg"
-      },
-      {
-        nama: "Bunda Ratna Dewi, S.E.",
-        jabatan: "Ketua Komite Sekolah",
-        keterangan: "Mitra Aspirasi Orang Tua & Sekolah",
-        foto: "assets/images/pengurus-02.jpg"
       }
     ],
     tingkat2: {
-      nama: "Ustadz H. Ahmad Fauzan, S.Pd.I., M.Pd.",
+      nama: "Ustadzah Yani Purwanti, S.Pd, M.Pd.",
       jabatan: "Kepala Sekolah",
-      keterangan: "Penanggung Jawab Pendidikan & Mutu JSIT",
-      foto: "assets/images/kepala-sekolah.jpg"
+      keterangan: "Penanggung Jawab Pendidikan & Mutu SDIT Ulul Albab Kertosono",
+      foto: "assets/images/IMG-20260710-WA0169.jpg"
     },
     tingkat3: [
       {
@@ -254,46 +245,102 @@ window.SCHOOL_DATA = {
     ],
     dewanGuru: [
       {
-        nama: "Ustadzah Nisa Kartika, S.Pd.",
-        jabatan: "Wali Kelas 1",
-        kategori: "Wali Kelas",
-        keterangan: "Pendampingan transisi PAUD ke SD & literasi awal",
-        foto: "assets/images/guru-01.jpg"
-      },
-      {
-        nama: "Ustadzah Dewi Lestari, S.Pd.",
-        jabatan: "Wali Kelas 2",
-        kategori: "Wali Kelas",
-        keterangan: "Pembinaan membaca lancar & numerasi dasar",
-        foto: "assets/images/guru-02.jpg"
-      },
-      {
-        nama: "Ustadz Arif Pratama, S.Pd.",
-        jabatan: "Wali Kelas 3 & 4",
-        kategori: "Wali Kelas",
-        keterangan: "Pembelajaran tematik aktif & proyek sains",
-        foto: "assets/images/guru-03.jpg"
-      },
-      {
-        nama: "Ustadzah Fitri Handayani, S.Pd.",
-        jabatan: "Wali Kelas 5 & 6",
-        kategori: "Wali Kelas",
-        keterangan: "Kemandirian belajar & persiapan kelulusan",
-        foto: "assets/images/guru-04.jpg"
-      },
-      {
-        nama: "Ustadz Salman Al-Farisi, S.Ag.",
-        jabatan: "Koordinator Tahfidz & Tahsin",
-        kategori: "Al-Qur'an & Mapel",
-        keterangan: "Halaqah Al-Qur'an & setoran hafalan harian",
+        nama: "Sulisno, S.Pd.I.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "PAI & Al-Qur'an",
+        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
         foto: "assets/images/guru-05.jpg"
       },
       {
-        nama: "Ustadzah Khadijah Mulyani, S.Pd.I.",
-        jabatan: "Guru Al-Qur'an & Bahasa Arab",
-        kategori: "Al-Qur'an & Mapel",
-        keterangan: "Bimbingan iqro, tahsin dasar & adab harian",
+        nama: "Shofiya Ulfah, S.Pd.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "PAI & Al-Qur'an",
+        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
+        foto: "assets/images/guru-01.jpg"
+      },
+      {
+        nama: "Isti Mubarokah, S.Pd.I.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "PAI & Al-Qur'an",
+        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
+        foto: "assets/images/guru-02.jpg"
+      },
+      {
+        nama: "Agustin Reniferatania, S.Pd.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "PAI & Al-Qur'an",
+        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
+        foto: "assets/images/guru-04.jpg"
+      },
+      {
+        nama: "Mokh. Arif Hadi Sucahyo, S.Pd.I.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "PAI & Al-Qur'an",
+        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
+        foto: "assets/images/guru-03.jpg"
+      },
+      {
+        nama: "Ayu Hartini, M.Pd.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Guru Kelas & Mapel",
+        keterangan: "Pendidikan Guru Sekolah Dasar (PGSD)",
         foto: "assets/images/guru-06.jpg"
+      },
+      {
+        nama: "Rio Marhasan, S.Pd.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Guru Kelas & Mapel",
+        keterangan: "Pendidikan Guru Sekolah Dasar (PGSD)",
+        foto: "assets/images/guru-03.jpg"
+      },
+      {
+        nama: "Ari Wardana, S.Pd.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Guru Kelas & Mapel",
+        keterangan: "Pendidikan Jasmani, Kesehatan & Rekreasi",
+        foto: "assets/images/guru-05.jpg"
+      },
+      {
+        nama: "Mahfirotin Amalia, S.Pd.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Bahasa & Keislaman",
+        keterangan: "Bahasa Arab",
+        foto: "assets/images/guru-01.jpg"
+      },
+      {
+        nama: "Diah Isnawiyah, S.Pd.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Bahasa & Keislaman",
+        keterangan: "Bahasa Inggris",
+        foto: "assets/images/guru-02.jpg"
+      },
+      {
+        nama: "Muhammad Ridhwan, S.HI.",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Bahasa & Keislaman",
+        keterangan: "Muamalah & Pembinaan Keislaman",
+        foto: "assets/images/guru-05.jpg"
+      },
+      {
+        nama: "Nur Eka Wahyuni",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Guru Kelas & Mapel",
+        keterangan: "Pendampingan Pembelajaran Kelas",
+        foto: "assets/images/guru-04.jpg"
+      },
+      {
+        nama: "Sephtania Herliana Juju",
+        jabatan: "Guru Tetap Yayasan (GTY)",
+        kategori: "Guru Kelas & Mapel",
+        keterangan: "Pendampingan Pembelajaran Kelas",
+        foto: "assets/images/guru-06.jpg"
+      },
+      {
+        nama: "Redi Purwanto",
+        jabatan: "Tenaga Kependidikan (OB)",
+        kategori: "Tenaga Kependidikan",
+        keterangan: "Kebersihan & Operasional Lingkungan Sekolah",
+        foto: "assets/images/guru-03.jpg"
       }
     ]
   },
@@ -306,15 +353,15 @@ window.SCHOOL_DATA = {
       {
         tag: "Program Al-Qur'an",
         ikon: "book",
-        gambar: "assets/images/program-01.jpg",
+        gambar: "assets/images/TAHFIDZ DAN TAHSIN.jpg",
         judul: "Tahsin & Tahfidz Al-Qur'an",
         deskripsi:
-          "Pembelajaran membaca Al-Qur'an berjenjang dalam kelompok kecil (halaqah) setiap pagi dengan target hafalan Juz 30 & Juz 29 yang mutqin."
+          "Pembelajaran membaca Al-Qur'an berjenjang dalam kelompok kecil (halaqah) setiap pagi dengan target hafalan Juz 30, 29, dan 28 yang mutqin."
       },
       {
         tag: "Karakter & Adab",
         ikon: "moon",
-        gambar: "assets/images/program-02.jpg",
+        gambar: "assets/images/sholat-dhuha.jpg",
         judul: "Pembiasaan Ibadah & Adab",
         deskripsi:
           "Praktik wudhu, sholat Dhuha, sholat Dhuhur berjamaah, dzikir pagi, adab makan bersama, dan buku penghubung ibadah di rumah."
@@ -322,80 +369,41 @@ window.SCHOOL_DATA = {
       {
         tag: "Standar JSIT",
         ikon: "layers",
-        gambar: "assets/images/program-03.jpg",
+        gambar: "assets/images/kurikulum-jsit.jpg",
         judul: "Kurikulum Nasional Terpadu JSIT",
         deskripsi:
           "Memadukan Kurikulum Merdeka dengan pendekatan Islam Terpadu sehingga sains, matematika, dan bahasa selaras dengan nilai keimanan."
       },
       {
-        tag: "Rasio 1:15",
-        ikon: "users",
-        gambar: "assets/images/program-04.jpg",
-        judul: "Kelas Kecil, Perhatian Dekat",
+        tag: "Bina Iman & Taqwa",
+        ikon: "sparkles",
+        gambar: "assets/images/MABIT.jpg",
+        judul: "MABIT (Malam Bina Iman & Taqwa)",
         deskripsi:
-          "Jumlah siswa yang terkendali memudahkan guru mengenali gaya belajar setiap anak dan membantu langsung bila ada materi yang perlu diulang."
+          "Kegiatan bermalam di sekolah yang diisi tilawah, tausiyah, qiyamullail, dan kebersamaan untuk menguatkan iman, kemandirian, serta ukhuwah siswa."
       },
       {
-        tag: "Karya & Proyek",
+        tag: "Tangguh & Berani",
         ikon: "compass",
-        gambar: "assets/images/program-05.jpg",
-        judul: "Pembelajaran Aktif & Proyek",
+        gambar: "assets/images/OUTBOND.jpg",
+        judul: "Outbond Edukatif",
         deskripsi:
-          "Anak belajar lewat eksperimen sederhana, kunjungan edukatif, market day, dan kegiatan literasi agar ilmu terasa dekat dengan keseharian."
+          "Aktivitas luar ruang yang melatih keberanian, ketangkasan, kerja sama tim, dan kedisiplinan siswa secara menyenangkan bersama pembina berpengalaman."
       },
       {
-        tag: "Sinergi Rumah",
-        ikon: "message",
-        gambar: "assets/images/program-06.jpg",
-        judul: "Kemitraan Erat Orang Tua",
+        tag: "Peduli & Mandiri",
+        ikon: "heart",
+        gambar: "assets/images/SEHARI BERSAMA MASYARAKAT.jpg",
+        judul: "Sehari Bersama Masyarakat",
         deskripsi:
-          "Laporan perkembangan hafalan dan karakter disampaikan rutin disertai forum parenting hangat agar pendidikan di sekolah dan rumah sejalan."
+          "Pembelajaran langsung di tengah warga untuk menumbuhkan empati sosial, semangat gotong royong, dan pengalaman nyata berkontribusi bagi lingkungan."
       }
     ],
     ekstrakurikuler: [
       { ikon: "compass", nama: "Pramuka SIT", jadwal: "Melatih kemandirian, kerja tim & kepemimpinan" },
-      { ikon: "target", nama: "Panahan & Olahraga", jadwal: "Fokus konsentrasi, ketangkasan & kebugaran" },
-      { ikon: "book", nama: "Tahfidz Club", jadwal: "Pengayaan muraja'ah & persiapan musabaqah" },
-      { ikon: "sparkles", nama: "Seni Islami & Hadroh", jadwal: "Kreativitas kaligrafi, nasyid & seni suara" },
-      { ikon: "layers", nama: "Sains & Eksperimen Cilik", jadwal: "Eksplorasi alam & percobaan seru di sekolah" },
-      { ikon: "edit", nama: "Literasi & Bercerita", jadwal: "Membaca buku cerita, menulis & percaya diri tampil" }
-    ],
-    sehariBersamaKami: [
-      {
-        waktu: "07.15",
-        tag: "Pagi Ceria",
-        gambar: "assets/images/alur-01.jpg",
-        judul: "Penyambutan Hangat & Senyum Salam",
-        deskripsi: "Guru menyambut ananda di gerbang sekolah dengan senyum, menata sepatu rapi, dan menyiapkan hati sebelum belajar."
-      },
-      {
-        waktu: "07.45",
-        tag: "Halaqah Pagi",
-        gambar: "assets/images/alur-02.jpg",
-        judul: "Sholat Dhuha, Muraja'ah & Tahsin-Tahfidz",
-        deskripsi: "Mengawali pagi dengan sholat Dhuha, dzikir singkat, lalu belajar mengaji serta setoran hafalan dalam kelompok kecil."
-      },
-      {
-        waktu: "09.15",
-        tag: "Belajar Aktif",
-        gambar: "assets/images/alur-03.jpg",
-        judul: "Pembelajaran Terpadu & Istirahat Sehat",
-        deskripsi: "Belajar tematik aktif di kelas dengan diselingi istirahat makan bekal sehat dan bermain bersama teman."
-      },
-      {
-        waktu: "12.00",
-        tag: "Ibadah Siang",
-        gambar: "assets/images/alur-04.jpg",
-        judul: "Sholat Dhuhur Berjamaah & Makan Bersama",
-        deskripsi: "Melatih tertib berwudhu, sholat berjamaah di mushola sekolah, dan pembiasaan adab makan dengan tenang."
-      },
-      {
-        waktu: "13.30",
-        tag: "Bakat & Pulang",
-        gambar: "assets/images/alur-05.jpg",
-        judul: "Pengembangan Diri, Refleksi & Doa Pulang",
-        deskripsi: "Kegiatan literasi atau ekstrakurikuler terjadwal, merapikan kelas bersama, doa penutup, lalu dijemput ayah bunda."
-      }
+      { ikon: "sun", nama: "Futsal", jadwal: "Melatih kebugaran, sportivitas & kekompakan tim" },
+      { ikon: "target", nama: "Panahan", jadwal: "Melatih fokus, konsentrasi & ketangkasan" },
+      { ikon: "sparkles", nama: "Hadrah", jadwal: "Mengasah seni Islami, irama & kecintaan bersholawat" }
     ]
   },
 
@@ -404,101 +412,195 @@ window.SCHOOL_DATA = {
    * ========================================================================== */
   fasilitas: [
     {
-      tag: "Kelas Nyaman",
+      tag: "Ruang Kelas",
       ikon: "home",
-      gambar: "assets/images/fasilitas-01.jpg",
+      gambar: "assets/images/fasilitas-kelas.jpg",
       nama: "Ruang Kelas Terang & Nyaman",
-      keterangan: "Ventilasi baik, tertata rapi, dan kapasitas kelas kecil yang kondusif."
+      keterangan: "Ruang belajar bersih, ventilasi baik, dan tertata rapi dengan kapasitas kelas yang kondusif."
     },
     {
       tag: "Pusat Ibadah",
       ikon: "moon",
-      gambar: "assets/images/fasilitas-02.jpg",
-      nama: "Mushola Sekolah",
-      keterangan: "Pusat pembiasaan sholat berjamaah dan halaqah Al-Qur'an siswa."
+      gambar: "assets/images/fasilitas-masjid.jpg",
+      nama: "Masjid / Musholla Sekolah",
+      keterangan: "Pusat pembiasaan sholat Dhuha, sholat Dhuhur berjamaah, dzikir pagi, dan halaqah Al-Qur'an siswa."
     },
     {
-      tag: "Literasi",
-      ikon: "book",
-      gambar: "assets/images/fasilitas-03.jpg",
-      nama: "Perpustakaan & Sudut Baca",
-      keterangan: "Koleksi buku cerita Islami, ensiklopedia anak, dan sudut baca santai."
-    },
-    {
-      tag: "Ruang Gerak",
+      tag: "Lahan 2.100 m²",
       ikon: "sun",
-      gambar: "assets/images/fasilitas-04.jpg",
-      nama: "Halaman & Area Bermain",
-      keterangan: "Ruang terbuka aman untuk olahraga pagi, upacara, dan Pramuka SIT."
+      gambar: "assets/images/HALAMAN.jpeg",
+      nama: "Halaman Luas & Lingkungan Asri",
+      keterangan: "Berdiri di atas tanah wakaf milik sendiri seluas 2.100 m², asri, teduh, dan jauh dari bising kendaraan."
     },
     {
-      tag: "Kesehatan",
+      tag: "Sanitasi Bersih",
       ikon: "shield",
-      gambar: "assets/images/fasilitas-05.jpg",
-      nama: "UKS & Lingkungan Aman",
-      keterangan: "Ruang kesehatan bersih dengan pengawasan guru selama jam sekolah."
-    },
-    {
-      tag: "Gizi Anak",
-      ikon: "heart",
-      gambar: "assets/images/fasilitas-06.jpg",
-      nama: "Kantin Sehat Terpantau",
-      keterangan: "Jajanan higienis serta mendorong kebiasaan membawa bekal sehat."
+      gambar: "assets/images/fasilitas-wc.jpg",
+      nama: "Kamar Mandi & WC Terpisah",
+      keterangan: "Fasilitas toilet putra dan putri terpisah yang bersih, rapi, serta membiasakan adab menjaga kebersihan."
     }
   ],
 
   /**
    * Galeri Foto:
-   * Kategori yang tersedia: "Kegiatan Al-Qur'an", "Belajar di Kelas", "Ekstrakurikuler", "Fasilitas"
+   * Kategori yang tersedia: "Ibadah & Al-Qur'an", "Pramuka & Outbond", "Belajar & Edukasi", "Sosial & Lingkungan"
    */
   galeri: [
     {
-      gambar: "assets/images/galeri-01.jpg",
-      judul: "Halaqah Tahfidz Pagi",
-      kategori: "Kegiatan Al-Qur'an",
-      deskripsi: "Pendampingan membaca dan menghafal Al-Qur'an dalam kelompok kecil agar makhraj terjaga."
+      gambar: "assets/images/TAHFIDZ DAN TAHSIN.jpg",
+      judul: "Munaqosah & Tahfidz Al-Qur'an",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Ujian munaqosah dan penyimakan tahsin-tahfidz Al-Qur'an bersama ustadzah agar makhraj dan hafalan siswa terjaga."
     },
     {
-      gambar: "assets/images/galeri-02.jpg",
-      judul: "Tadarus & Bimbingan Tahsin",
-      kategori: "Kegiatan Al-Qur'an",
-      deskripsi: "Ananda belajar membaca Al-Qur'an dengan suasana tenang dan penuh semangat."
+      gambar: "assets/images/BMQ.jpg",
+      judul: "Bimbingan Membaca Al-Qur'an (BMQ)",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Suasana hangat halaqah BMQ di saung terbuka bersama ustadz dalam kelompok kecil yang akrab."
     },
     {
-      gambar: "assets/images/galeri-03.jpg",
-      judul: "Diskusi & Menulis di Kelas",
-      kategori: "Belajar di Kelas",
-      deskripsi: "Pembelajaran aktif yang mengajak siswa berani bertanya dan bekerja sama."
+      gambar: "assets/images/DZIKIR PAGI.jpg",
+      judul: "Dzikir Pagi Bersama di Musholla",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Pembiasaan dzikir pagi dan doa bersama sebelum memulai pembelajaran agar hati tenang dan siap menuntut ilmu."
     },
     {
-      gambar: "assets/images/galeri-04.jpg",
-      judul: "Kreativitas & Proyek Tematik",
-      kategori: "Belajar di Kelas",
-      deskripsi: "Mengasah motorik halus, literasi, dan daya imajinasi melalui kegiatan berkarya."
+      gambar: "assets/images/sholat-dhuha.jpg",
+      judul: "Sholat Dhuha Berjamaah",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Pembiasaan ibadah sholat Dhuha berjamaah secara tertib di musholla sekolah setiap pagi."
     },
     {
-      gambar: "assets/images/galeri-05.jpg",
-      judul: "Kegiatan Luar Ruang & Olahraga",
-      kategori: "Ekstrakurikuler",
-      deskripsi: "Melatih kebugaran, sportivitas, dan kekompakan melalui kegiatan lapangan."
+      gambar: "assets/images/MABIT.jpg",
+      judul: "MABIT (Malam Bina Iman & Taqwa)",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Kegiatan bermalam di sekolah diisi tilawah, tausiyah, qiyamullail, dan kebersamaan untuk menguatkan iman siswa."
     },
     {
-      gambar: "assets/images/galeri-06.jpg",
-      judul: "Ekstrakurikuler Pramuka & Seni",
-      kategori: "Ekstrakurikuler",
-      deskripsi: "Membangun kemandirian dan keberanian tampil di depan teman-teman."
+      gambar: "assets/images/MANASIK HAJI.jpg",
+      judul: "Praktik Manasik Haji (Thawaf)",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Siswa mempraktikkan rangkaian ibadah thawaf mengelilingi miniatur Ka'bah dengan mengenakan pakaian ihram."
     },
     {
-      gambar: "assets/images/galeri-07.jpg",
-      judul: "Ruang Kelas Bersih & Terang",
-      kategori: "Fasilitas",
-      deskripsi: "Penataan meja dan sudut kelas yang mendukung fokus belajar siswa."
+      gambar: "assets/images/MANASIK HAJI2.jpg",
+      judul: "Bimbingan Rukun Manasik Haji",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Pengarahan dan praktik sa'i di bukit Shofa saat kegiatan Manasik Haji di lingkungan SDIT Ulul Albab Kertosono."
     },
     {
-      gambar: "assets/images/galeri-08.jpg",
-      judul: "Perpustakaan & Sudut Literasi",
-      kategori: "Fasilitas",
-      deskripsi: "Menumbuhkan kebiasaan gemar membaca sejak kelas awal sekolah dasar."
+      gambar: "assets/images/PARENTING QURAN.jpg",
+      judul: "Parenting Qur'ani Bersama Wali Murid",
+      kategori: "Ibadah & Al-Qur'an",
+      deskripsi: "Forum parenting bersama orang tua dan siswa untuk menyinergikan pendidikan Al-Qur'an di sekolah dan rumah."
+    },
+    {
+      gambar: "assets/images/EKSKUL PRAMUKA.jpg",
+      judul: "Ekstrakurikuler Pramuka SIT",
+      kategori: "Pramuka & Outbond",
+      deskripsi: "Latihan kepanduan Pramuka SIT untuk menumbuhkan disiplin, kebersamaan, dan jiwa kepemimpinan siswa."
+    },
+    {
+      gambar: "assets/images/KEMAH UKHUWAH.jpg",
+      judul: "Kemah Ukhuwah di Alam Terbuka",
+      kategori: "Pramuka & Outbond",
+      deskripsi: "Kebersamaan regu Pramuka SIT di area perkemahan untuk melatih kemandirian, kekompakan, dan tanggung jawab."
+    },
+    {
+      gambar: "assets/images/KEMAH UKHUWAH 2.jpg",
+      judul: "Kontingen Lomba Tingkat Pramuka SIT",
+      kategori: "Pramuka & Outbond",
+      deskripsi: "Kontingen Pramuka SDIT Ulul Albab Kertosono tampil kompak dan tangguh dalam ajang Kemah Ukhuwah."
+    },
+    {
+      gambar: "assets/images/KEMAH UKHUWAH 3.jpg",
+      judul: "Upacara Pembukaan Kemah Ukhuwah",
+      kategori: "Pramuka & Outbond",
+      deskripsi: "Apel dan upacara pembukaan perkemahan Pramuka SIT dengan barisan tertib dan penuh semangat."
+    },
+    {
+      gambar: "assets/images/OUTBOND.jpg",
+      judul: "Outbond Ketangkasan Bersama Koramil",
+      kategori: "Pramuka & Outbond",
+      deskripsi: "Latihan keseimbangan jembatan tali bersama pembina Koramil Kertosono untuk melatih keberanian dan fokus."
+    },
+    {
+      gambar: "assets/images/PENANAMAN POHON.jpg",
+      judul: "Aksi Penanaman Pohon & Cinta Alam",
+      kategori: "Pramuka & Outbond",
+      deskripsi: "Kegiatan peduli lingkungan Pramuka SIT menanam pohon di alam terbuka untuk menumbuhkan kepedulian ekologis."
+    },
+    {
+      gambar: "assets/images/kurikulum-jsit.jpg",
+      judul: "Pembelajaran Interaktif di Kelas",
+      kategori: "Belajar & Edukasi",
+      deskripsi: "Belajar aktif memakai layar interaktif di kelas agar ananda lebih bersemangat dalam literasi dan numerasi."
+    },
+    {
+      gambar: "assets/images/MARKET DAY.jpg",
+      judul: "Market Day & Jiwa Wirausaha",
+      kategori: "Belajar & Edukasi",
+      deskripsi: "Siswa belajar bertransaksi, berkomunikasi, dan menumbuhkan jiwa wirausaha sejak dini melalui Market Day."
+    },
+    {
+      gambar: "assets/images/OUTINGCLASS.jpg",
+      judul: "Outing Class Edukatif ke Surabaya Zoo",
+      kategori: "Belajar & Edukasi",
+      deskripsi: "Kunjungan edukatif bersama guru dan wali murid ke Kebun Binatang Surabaya untuk mengenal satwa secara langsung."
+    },
+    {
+      gambar: "assets/images/DAMKAR1.jpg",
+      judul: "Kunjungan Edukasi Damkar Nganjuk",
+      kategori: "Belajar & Edukasi",
+      deskripsi: "Pengenalan keselamatan dan profesi pemadam kebakaran bersama tim Damkar Kabupaten Nganjuk di sekolah."
+    },
+    {
+      gambar: "assets/images/DAMKAR2.jpg",
+      judul: "Simulasi Semprot Air Bersama Damkar",
+      kategori: "Belajar & Edukasi",
+      deskripsi: "Keceriaan siswa saat mengikuti simulasi penyemprotan air yang aman dan edukatif di halaman sekolah."
+    },
+    {
+      gambar: "assets/images/PAWAI MUHARAM.jpg",
+      judul: "Pawai Semarak Tahun Baru Islam",
+      kategori: "Belajar & Edukasi",
+      deskripsi: "Siswa berbaris rapi mengenakan busana muslim dan membawa poster kreatif menyambut Tahun Baru Hijriah."
+    },
+    {
+      gambar: "assets/images/SEHARI BERSAMA MASYARAKAT.jpg",
+      judul: "Sehari Bersama Masyarakat di Ladang",
+      kategori: "Sosial & Lingkungan",
+      deskripsi: "Siswa terjun langsung membantu warga memanen di ladang jagung untuk belajar menghargai kerja keras dan gotong royong."
+    },
+    {
+      gambar: "assets/images/SEHARI BERSAMA AMSYARAKAT1.jpg",
+      judul: "Belajar Bercocok Tanam Bersama Warga",
+      kategori: "Sosial & Lingkungan",
+      deskripsi: "Siswi membantu merawat dan memetik sayuran bersama masyarakat sekitar sebagai pembelajaran kehidupan nyata."
+    },
+    {
+      gambar: "assets/images/BERBAGI.jpg",
+      judul: "Aksi Berbagi Makanan untuk Warga",
+      kategori: "Sosial & Lingkungan",
+      deskripsi: "Pembiasaan empati dan kepedulian sosial dengan membagikan paket makanan kepada warga sekitar sekolah."
+    },
+    {
+      gambar: "assets/images/JUMAT BERSIH.jpg",
+      judul: "Jumat Bersih & Kerja Bakti Sekolah",
+      kategori: "Sosial & Lingkungan",
+      deskripsi: "Kegiatan rutin membersihkan halaman sekolah bersama-sama agar lingkungan belajar selalu bersih dan asri."
+    },
+    {
+      gambar: "assets/images/Cover.jpg",
+      judul: "Upacara Bendera di Halaman Sekolah",
+      kategori: "Sosial & Lingkungan",
+      deskripsi: "Pembiasaan disiplin dan cinta tanah air melalui upacara bendera pagi bersama seluruh siswa dan dewan guru."
+    },
+    {
+      gambar: "assets/images/HALAMAN.jpeg",
+      judul: "Halaman Luas & Lingkungan Asri Sekolah",
+      kategori: "Sosial & Lingkungan",
+      deskripsi: "Suasana gedung dan halaman luas SDIT Ulul Albab Kertosono yang teduh, tertata, dan aman untuk aktivitas siswa."
     }
   ],
 
@@ -507,40 +609,28 @@ window.SCHOOL_DATA = {
    * ========================================================================== */
   testimoni: [
     {
-      bintang: 5,
-      sorotan: "Semangat berangkat & lancar Juz 30",
+      sorotan: "Lulus 2 juz & tetap istiqomah hingga SMA",
       kutipan:
-        "Alhamdulillah, anak saya jadi lebih senang bangun pagi dan semangat berangkat sekolah. Gurunya sangat sabar menyimak ngaji dari dasar sampai sekarang lancar hafalan Juz 30.",
-      nama: "Ibu Rina Wulandari",
-      peran: "Wali Murid Kelas 3",
-      foto: "assets/images/testimoni-01.jpg"
+        "Alhamdulillah.. Bersyukur anak kami bs menjadi bagian dr SDIT ULUL ALBAB KERTOSONO angkatan ke-2 selama 6 tahun... lulus membawa 2 juz hafalan Al qur'an nya.. dan sampe skrng kelas 12 Alhamdulillah masih istiqomah bersama Al qur'an... terlebih lagi mandiri dalam ibadahnya.. Jazakumullah khairan katsiran ustadz ustadzah. Terus maju dan berkembang SDIT ULUL ALBAB KERTOSONO.",
+      nama: "Yanny Rachmawati",
+      peran: "Wali Murid Angkatan 2",
+      foto: "assets/images/testimoni-yanny.jpg"
     },
     {
-      bintang: 5,
-      sorotan: "Perhatian guru terasa sangat dekat",
+      sorotan: "Lingkungan aman, islami & membentuk akhlak",
       kutipan:
-        "Karena kelasnya tidak terlalu besar, kami merasa anak benar-benar diperhatikan. Kalau ada perkembangan belajar atau hafalan, wali kelas langsung memberi kabar dengan ramah.",
-      nama: "Bapak Hendra Wijaya",
-      peran: "Wali Murid Kelas 5",
-      foto: "assets/images/testimoni-02.jpg"
+        "Alhamdulillah, ketiga anak kami berkesempatan menempuh pendidikan di SDIT ULA. Lingkungan sekolah yang aman, nyaman, dan islami menjadi salah satu alasan kami percaya. Tidak hanya mengutamakan prestasi akademik, SDIT ULA juga menanamkan adab, hafalan Al-Qur'an, serta pembiasaan ibadah dan akhlak mulia dalam kehidupan sehari-hari. Terus bertumbuh dan menginspirasi. Maju terus SDIT ULA!",
+      nama: "Yonnie Chandra",
+      peran: "Wali Murid Angkatan 1",
+      foto: "assets/images/testimoni-yonnie.jpg"
     },
     {
-      bintang: 5,
-      sorotan: "Adab harian terbawa sampai ke rumah",
+      sorotan: "Salat tepat waktu, adab & sopan santun",
       kutipan:
-        "Yang paling terasa di rumah adalah adabnya. Sekarang tanpa disuruh sudah terbiasa merapikan sandal, berdoa sebelum makan, dan mengingatkan sholat berjamaah.",
-      nama: "Ibu Siti Maryam",
-      peran: "Wali Murid Kelas 2",
-      foto: "assets/images/testimoni-03.jpg"
-    },
-    {
-      bintang: 5,
-      sorotan: "Bekal kuat saat lanjut ke SMPIT",
-      kutipan:
-        "Bekal hafalan dan kebiasaan belajar mandiri dari SDIT Ulul Albab sangat membantu putri kami saat melanjutkan ke jenjang SMPIT. Lingkungan guru dan teman-temannya selalu dirindukan.",
-      nama: "Bapak Dedi Kurniawan",
-      peran: "Orang Tua Alumni Angkatan 2025",
-      foto: "assets/images/testimoni-04.jpg"
+        "Alhamdulillah, ketiga anak kami pernah dan sedang bersekolah di SDIT ULA, bahkan salah satunya sudah menjadi alumni. Banyak perubahan positif yang kami rasakan, terutama dalam kebiasaan salat tepat waktu, adab, dan sopan santun. Bukan sekadar mendidik, tetapi juga membentuk karakter dan akhlak mulia. Terima kasih SDIT ULA. Maju terus, cetak generasi Qur'ani!",
+      nama: "Anisah Putri",
+      peran: "Wali Murid Angkatan 9",
+      foto: "assets/images/testimoni-annisah.jpg"
     }
   ],
 
@@ -556,6 +646,19 @@ window.SCHOOL_DATA = {
     judulHalaman: "Penerimaan Peserta Didik Baru (PPDB)",
     subjudulHalaman:
       "Kami menyambut hangat ayah dan bunda yang sedang mencari lingkungan SDIT yang akrab, tertata, dan menguatkan karakter Qur'ani ananda. Karena tautan formulir (Google Form) diperbarui secara berkala, silakan hubungi admin melalui WhatsApp untuk mendapatkan link terbaru.",
+    brosur: {
+      file: "assets/docs/Brosur-PPDB-SDIT-Ulul-Albab-2027-2028.pdf",
+      namaFile: "Brosur-PPDB-SDIT-Ulul-Albab-Kertosono-2027-2028.pdf",
+      labelBadge: "Brosur Resmi PDF • 2 Halaman",
+      judul: "Download Brosur Resmi PPDB 2027/2028",
+      deskripsi:
+        "Brosur ringkas berdesain siap cetak & nyaman dibaca di HP—berisi waktu pendaftaran, rincian biaya administrasi, persyaratan, alur pendaftaran, serta QR WhatsApp admin.",
+      poin: [
+        "Waktu Pendaftaran Gelombang 1 & 2 + Ringkasan Program",
+        "Rincian Biaya Administrasi Lengkap TA 2027/2028",
+        "Persyaratan, Alur 4 Langkah & QR Code WhatsApp Admin"
+      ]
+    },
     gelombang: [
       {
         nama: "Gelombang 1 (Inden)",
@@ -629,7 +732,7 @@ window.SCHOOL_DATA = {
       {
         tanya: "Pukul berapa jam belajar harian siswa di SDIT Ulul Albab?",
         jawab:
-          "Kegiatan belajar dimulai pukul 07.00 WIB hingga sekitar pukul 14.00 WIB (untuk kelas awal disesuaikan bertahap pada masa adaptasi) termasuk sholat Dhuha, tahsin-tahfidz, KBM, dan sholat Dhuhur berjamaah."
+          "Hari efektif belajar berlangsung Senin sampai Sabtu. Kelas I–II masuk pukul 07.00 – 12.30 WIB dan Kelas III–VI masuk pukul 07.00 – 13.30 WIB, sedangkan kegiatan ekstrakurikuler dilaksanakan pada hari Sabtu dan Minggu."
       },
       {
         tanya: "Bagaimana program tahfidz untuk anak yang baru mulai belajar Iqro?",

@@ -13,7 +13,6 @@
     initScrollReveal();
     initWordRotator();
     initStatCounters();
-    initDailyStoryTimeline();
     initGalleryAndLightbox();
     initTeacherFilter();
     initWowTestimonials();
@@ -124,107 +123,7 @@
     counters.forEach(function (el) { obs.observe(el); });
   }
 
-  /* 4. INTERACTIVE VISUAL STORY TIMELINE — "SEHARI BERSAMA KAMI" */
-  function initDailyStoryTimeline() {
-    const showcase = document.getElementById("daily-showcase");
-    const stage = document.getElementById("story-stage");
-    const stepsWrap = document.getElementById("story-steps");
-    const imgEl = document.getElementById("story-img");
-    const clockEl = document.getElementById("story-clock");
-    const tagEl = document.getElementById("story-tag");
-    const titleEl = document.getElementById("story-title");
-    const descEl = document.getElementById("story-desc");
-
-    const items =
-      window.SCHOOL_DATA &&
-      window.SCHOOL_DATA.program &&
-      Array.isArray(window.SCHOOL_DATA.program.sehariBersamaKami)
-        ? window.SCHOOL_DATA.program.sehariBersamaKami
-        : [];
-
-    if (!showcase || !stage || !stepsWrap || !items.length) return;
-
-    const buttons = Array.from(stepsWrap.querySelectorAll("[data-story-index]"));
-    const clockSvg = window.SchoolSite ? window.SchoolSite.getIcon("clock") : "";
-    let activeIdx = 0;
-    let isPaused = false;
-    let timer = null;
-
-    function selectStep(index, animate) {
-      const nextIdx = ((index % items.length) + items.length) % items.length;
-      const item = items[nextIdx];
-      activeIdx = nextIdx;
-
-      buttons.forEach(function (btn, i) {
-        const isActive = i === nextIdx;
-        btn.classList.toggle("is-active", isActive);
-        btn.setAttribute("aria-selected", String(isActive));
-        // Restart progress bar CSS animation cleanly
-        const bar = btn.querySelector(".story-step-progress");
-        if (bar && isActive) {
-          bar.style.animation = "none";
-          void bar.offsetWidth;
-          bar.style.animation = "";
-        }
-      });
-
-      const applyContent = function () {
-        imgEl.src = item.gambar;
-        imgEl.alt = item.judul;
-        clockEl.innerHTML = clockSvg + " " + item.waktu + " WIB";
-        tagEl.textContent = item.tag;
-        titleEl.textContent = item.judul;
-        descEl.textContent = item.deskripsi;
-      };
-
-      if (animate && !prefersReducedMotion) {
-        stage.classList.add("is-switching");
-        window.setTimeout(function () {
-          applyContent();
-          stage.classList.remove("is-switching");
-        }, 180);
-      } else {
-        applyContent();
-      }
-    }
-
-    function startTimer() {
-      if (prefersReducedMotion) return;
-      if (timer) window.clearInterval(timer);
-      timer = window.setInterval(function () {
-        if (!isPaused) selectStep(activeIdx + 1, true);
-      }, 5500);
-    }
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const idx = parseInt(btn.dataset.storyIndex || "0", 10);
-        selectStep(idx, true);
-        startTimer();
-      });
-    });
-
-    showcase.addEventListener("mouseenter", function () {
-      isPaused = true;
-      showcase.classList.add("is-paused");
-    });
-    showcase.addEventListener("mouseleave", function () {
-      isPaused = false;
-      showcase.classList.remove("is-paused");
-    });
-    showcase.addEventListener("focusin", function () {
-      isPaused = true;
-      showcase.classList.add("is-paused");
-    });
-    showcase.addEventListener("focusout", function () {
-      isPaused = false;
-      showcase.classList.remove("is-paused");
-    });
-
-    startTimer();
-  }
-
-  /* 5. GALERI FILTER KATEGORI & LIGHTBOX KEYBOARD-ACCESSIBLE */
+  /* 4. GALERI FILTER KATEGORI & LIGHTBOX KEYBOARD-ACCESSIBLE */
   function initGalleryAndLightbox() {
     const filterWrap = document.getElementById("gallery-filters");
     const grid = document.getElementById("gallery-grid");
@@ -233,6 +132,13 @@
 
     const allData = (window.SCHOOL_DATA && window.SCHOOL_DATA.galeri) || [];
     const cards = Array.from(grid.querySelectorAll("[data-gallery-item]"));
+    const railWrap = document.getElementById("gallery-rail-wrap");
+    const railFooter = document.getElementById("gallery-rail-footer");
+    const railPrevBtn = document.getElementById("gallery-prev");
+    const railNextBtn = document.getElementById("gallery-next");
+    const countEl = document.getElementById("gallery-count");
+    const progressTrack = document.getElementById("gallery-progress-track");
+    const progressThumb = document.getElementById("gallery-progress");
     const imgEl = document.getElementById("lightbox-img");
     const catEl = document.getElementById("lightbox-cat");
     const titleEl = document.getElementById("lightbox-title");
@@ -246,14 +152,122 @@
     let currentPos = 0;
     let lastTrigger = null;
 
+    function updateRailState() {
+      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+      const hasOverflow = maxScroll > 6;
+      const scrollLeft = grid.scrollLeft;
+
+      if (railPrevBtn) railPrevBtn.disabled = !hasOverflow || scrollLeft <= 4;
+      if (railNextBtn) railNextBtn.disabled = !hasOverflow || scrollLeft >= maxScroll - 4;
+
+      if (railWrap) {
+        railWrap.classList.toggle("has-left", hasOverflow && scrollLeft > 8);
+        railWrap.classList.toggle("has-right", hasOverflow && scrollLeft < maxScroll - 8);
+      }
+
+      if (railFooter) {
+        railFooter.classList.toggle("is-static", !hasOverflow);
+      }
+
+      if (progressThumb) {
+        if (!hasOverflow) {
+          progressThumb.style.width = "100%";
+          progressThumb.style.transform = "translateX(0%)";
+        } else {
+          const ratio = grid.clientWidth / grid.scrollWidth;
+          const thumbPct = Math.max(18, Math.min(100, ratio * 100));
+          const progress = maxScroll > 0 ? scrollLeft / maxScroll : 0;
+          const maxOffsetPct = 100 - thumbPct;
+          progressThumb.style.width = thumbPct.toFixed(2) + "%";
+          progressThumb.style.transform = "translateX(" + (progress * (maxOffsetPct / thumbPct) * 100).toFixed(2) + "%)";
+        }
+      }
+    }
+
+    function scrollRailBy(direction) {
+      const stepPx = Math.max(240, Math.round(grid.clientWidth * 0.82));
+      grid.scrollBy({
+        left: direction * stepPx,
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
+    }
+
+    if (railPrevBtn) railPrevBtn.addEventListener("click", function () { scrollRailBy(-1); });
+    if (railNextBtn) railNextBtn.addEventListener("click", function () { scrollRailBy(1); });
+
+    if (progressTrack) {
+      progressTrack.addEventListener("click", function (e) {
+        const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+        if (maxScroll <= 0) return;
+        const rect = progressTrack.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        grid.scrollTo({
+          left: pct * maxScroll,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      });
+    }
+
+    grid.addEventListener("scroll", updateRailState, { passive: true });
+    window.addEventListener("resize", updateRailState, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      const railRo = new ResizeObserver(updateRailState);
+      railRo.observe(grid);
+    }
+    window.requestAnimationFrame(updateRailState);
+
+    /* Mouse drag-to-scroll (touch menggunakan native momentum scroll) */
+    let isPointerDown = false;
+    let didDrag = false;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+
+    grid.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      isPointerDown = true;
+      didDrag = false;
+      dragStartX = e.clientX;
+      dragStartScroll = grid.scrollLeft;
+      grid.classList.add("is-dragging");
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (!isPointerDown) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) didDrag = true;
+      if (didDrag) {
+        grid.scrollLeft = dragStartScroll - dx;
+      }
+    });
+
+    function endDrag() {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      grid.classList.remove("is-dragging");
+      if (didDrag) {
+        window.setTimeout(function () { didDrag = false; }, 40);
+      }
+    }
+
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
     function updateFilter(cat) {
       activeIndices = [];
       cards.forEach(function (card) {
         const idx = parseInt(card.dataset.index || "0", 10);
         const match = cat === "Semua" || card.dataset.category === cat;
         card.hidden = !match;
-        if (match) activeIndices.push(idx);
+        if (match) {
+          card.classList.add("is-visible");
+          activeIndices.push(idx);
+        }
       });
+      if (countEl) {
+        countEl.textContent = activeIndices.length + " Foto";
+      }
+      grid.scrollLeft = 0;
+      window.requestAnimationFrame(updateRailState);
     }
 
     if (filterWrap) {
@@ -310,7 +324,11 @@
     }
 
     cards.forEach(function (card) {
-      card.addEventListener("click", function () {
+      card.addEventListener("click", function (e) {
+        if (didDrag) {
+          e.preventDefault();
+          return;
+        }
         openLightbox(parseInt(card.dataset.index || "0", 10), card);
       });
     });
@@ -349,7 +367,9 @@
           b.setAttribute("aria-selected", String(active));
         });
         cards.forEach(function (card) {
-          card.hidden = !(cat === "Semua" || card.dataset.category === cat);
+          const match = cat === "Semua" || card.dataset.category === cat;
+          card.hidden = !match;
+          if (match) card.classList.add("is-visible");
         });
       });
     });

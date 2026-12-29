@@ -41,16 +41,12 @@
     const profil = data.profil;
     const kepsek = profil.kepalaSekolah;
     const pimpinan = data.strukturOrganisasi.tingkat3;
-    const harian = data.program.sehariBersamaKami;
     const galeri = data.galeri;
     const testimoni = data.testimoni;
-    const firstDaily = harian[0];
     const firstTesti = testimoni[0];
     const kategoriGaleri = ["Semua"].concat(
       Array.from(new Set(galeri.map(function (g) { return g.kategori; })))
     );
-
-    const stars5 = Array(5).fill(icon("star")).join("");
 
     return (
       /* 1. HERO FULL-BLEED SCENE (TANPA BADGE PPDB, LANGSUNG FOTO SEKOLAH CERAH) */
@@ -87,21 +83,6 @@
       '          <div class="hero-float-pill-val">' + esc(hero.badgeKiriNilai) + "</div>" +
       "        </div>" +
       "      </div>" +
-
-      '      <a href="#testimoni" class="hero-rating-pill" aria-label="Lihat testimoni wali murid">' +
-      '        <div class="avatar-stack">' +
-      testimoni
-        .slice(0, 4)
-        .map(function (t) {
-          return '<img src="' + esc(t.foto) + '" alt="' + esc(t.nama) + '" width="34" height="34">';
-        })
-        .join("") +
-      "        </div>" +
-      '        <div>' +
-      '          <div class="hero-rating-score">' + icon("star") + " " + esc(hero.ratingSkor) + "</div>" +
-      '          <div class="hero-rating-label">' + esc(hero.ratingLabel) + "</div>" +
-      "        </div>" +
-      "      </a>" +
 
       '      <a href="#program" class="hero-preview-card" aria-label="Lihat program unggulan sekolah">' +
       '        <img src="' + esc(hero.gambarMini) + '" alt="' + esc(hero.gambarMiniLabel) + '" width="256" height="160">' +
@@ -189,7 +170,7 @@
       "  </div>" +
       "</section>" +
 
-      /* 4. PROGRAM UNGGULAN (BERGAMBAR + ANIMASI), EKSTRAKURIKULER & ALUR HARIAN (BERGAMBAR + MOTION) */
+      /* 4. PROGRAM UNGGULAN (BERGAMBAR + ANIMASI) & EKSTRAKURIKULER */
       '<section class="section section--alt" id="program">' +
       '  <div class="container">' +
       '    <div class="section-head--split reveal">' +
@@ -228,7 +209,7 @@
       data.program.ekstrakurikuler
         .map(function (ex, idx) {
           return (
-            '<div class="ekskul-item reveal" style="--reveal-delay:' + (idx % 3) * 60 + 'ms">' +
+            '<div class="ekskul-item reveal" style="--reveal-delay:' + (idx % 4) * 60 + 'ms">' +
             '  <div class="ekskul-icon">' + icon(ex.ikon) + "</div>" +
             '  <div>' +
             '    <div class="ekskul-name">' + esc(ex.nama) + "</div>" +
@@ -238,48 +219,6 @@
           );
         })
         .join("") +
-      "      </div>" +
-      "    </div>" +
-
-      /* ALUR KEGIATAN — "SEHARI BERSAMA KAMI" (VISUAL STORY BERGAMBAR + MOTION) */
-      '    <div class="subblock" id="sehari-bersama-kami">' +
-      '      <div class="section-head reveal" style="margin-bottom:28px;">' +
-      '        <div class="section-eyebrow">Sehari Bersama Kami</div>' +
-      '        <h3 class="section-title">Alur kegiatan siswa dari pagi hingga waktu pulang</h3>' +
-      '        <p class="section-desc">Klik setiap sesi waktu untuk melihat suasana rutinitas harian ananda di ' + esc(data.identitas.nama) + ".</p>" +
-      "      </div>" +
-      '      <div class="daily-showcase reveal" id="daily-showcase">' +
-      '        <div class="story-stage" id="story-stage">' +
-      '          <div class="story-stage-media">' +
-      '            <img id="story-img" src="' + esc(firstDaily.gambar) + '" alt="' + esc(firstDaily.judul) + '" loading="lazy">' +
-      "          </div>" +
-      '          <div class="story-stage-scrim" aria-hidden="true"></div>' +
-      '          <div class="story-stage-top">' +
-      '            <span class="story-clock-pill" id="story-clock">' + icon("clock") + " " + esc(firstDaily.waktu) + " WIB</span>" +
-      '            <span class="story-tag-pill" id="story-tag">' + esc(firstDaily.tag) + "</span>" +
-      "          </div>" +
-      '          <div class="story-stage-content">' +
-      '            <h4 class="story-stage-title" id="story-title">' + esc(firstDaily.judul) + "</h4>" +
-      '            <p class="story-stage-desc" id="story-desc">' + esc(firstDaily.deskripsi) + "</p>" +
-      "          </div>" +
-      "        </div>" +
-
-      '        <div class="story-steps" id="story-steps" role="tablist" aria-label="Pilih waktu kegiatan harian">' +
-      harian
-        .map(function (step, idx) {
-          return (
-            '<button type="button" class="story-step-btn' + (idx === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (idx === 0 ? "true" : "false") + '" data-story-index="' + idx + '">' +
-            '  <img class="story-step-thumb" src="' + esc(step.gambar) + '" alt="' + esc(step.judul) + '" loading="lazy" width="64" height="52">' +
-            '  <div class="story-step-meta">' +
-            '    <div class="story-step-time">' + esc(step.waktu) + " WIB • " + esc(step.tag) + "</div>" +
-            '    <div class="story-step-title">' + esc(step.judul) + "</div>" +
-            "  </div>" +
-            '  <span class="story-step-progress" aria-hidden="true"></span>' +
-            "</button>"
-          );
-        })
-        .join("") +
-      "        </div>" +
       "      </div>" +
       "    </div>" +
       "  </div>" +
@@ -298,7 +237,7 @@
       data.fasilitas
         .map(function (fas, idx) {
           return (
-            '<article class="facility-photo-card reveal" style="--reveal-delay:' + (idx % 3) * 80 + 'ms">' +
+            '<article class="facility-photo-card reveal" style="--reveal-delay:' + (idx % 2) * 80 + 'ms">' +
             '  <img src="' + esc(fas.gambar) + '" alt="' + esc(fas.nama) + '" loading="lazy" width="480" height="360">' +
             '  <div class="facility-photo-scrim" aria-hidden="true"></div>' +
             '  <span class="facility-photo-tag">' + icon(fas.ikon) + " " + esc(fas.tag) + "</span>" +
@@ -314,10 +253,11 @@
 
       '    <div class="subblock-head reveal" style="margin-bottom:20px;">' +
       '      <h3 class="subblock-title">Galeri Momen Belajar & Mengaji</h3>' +
-      '      <p class="subblock-desc">Pilih kategori atau klik foto untuk melihat tampilan penuh.</p>' +
+      '      <p class="subblock-desc">Pilih kategori, geser ke samping untuk menjelajahi foto, atau klik foto untuk tampilan penuh.</p>' +
       "    </div>" +
 
-      '    <div class="filter-tabs" role="tablist" aria-label="Filter kategori galeri" id="gallery-filters">' +
+      '    <div class="gallery-toolbar reveal">' +
+      '      <div class="filter-tabs filter-tabs--rail" role="tablist" aria-label="Filter kategori galeri" id="gallery-filters">' +
       kategoriGaleri
         .map(function (kat, idx) {
           return (
@@ -327,15 +267,22 @@
           );
         })
         .join("") +
+      "      </div>" +
+      '      <div class="gallery-nav-controls">' +
+      '        <span class="gallery-count-pill" id="gallery-count">' + galeri.length + " Foto</span>" +
+      '        <button type="button" class="gallery-arrow-btn" id="gallery-prev" aria-label="Geser galeri ke kiri" disabled>' + icon("chevronLeft") + "</button>" +
+      '        <button type="button" class="gallery-arrow-btn" id="gallery-next" aria-label="Geser galeri ke kanan">' + icon("chevronRight") + "</button>" +
+      "      </div>" +
       "    </div>" +
 
-      '    <div class="gallery-grid" id="gallery-grid">' +
+      '    <div class="gallery-rail-wrap reveal" id="gallery-rail-wrap">' +
+      '      <div class="gallery-rail" id="gallery-grid" tabindex="0" aria-label="Daftar foto galeri kegiatan">' +
       galeri
         .map(function (item, idx) {
           return (
-            '<button type="button" class="gallery-card reveal" style="--reveal-delay:' + (idx % 4) * 60 + 'ms" data-gallery-item data-category="' + esc(item.kategori) + '" data-index="' + idx + '" aria-label="Lihat foto ' + esc(item.judul) + '">' +
+            '<button type="button" class="gallery-card" data-gallery-item data-category="' + esc(item.kategori) + '" data-index="' + idx + '" aria-label="Lihat foto ' + esc(item.judul) + '">' +
             '  <div class="gallery-thumb">' +
-            '    <img src="' + esc(item.gambar) + '" alt="' + esc(item.judul) + '" loading="lazy" width="400" height="300">' +
+            '    <img src="' + esc(item.gambar) + '" alt="' + esc(item.judul) + '" loading="lazy" draggable="false" width="400" height="300">' +
             "  </div>" +
             '  <div class="gallery-meta">' +
             '    <div class="gallery-cat">' + esc(item.kategori) + "</div>" +
@@ -345,6 +292,14 @@
           );
         })
         .join("") +
+      "      </div>" +
+      "    </div>" +
+
+      '    <div class="gallery-rail-footer reveal" id="gallery-rail-footer">' +
+      '      <div class="gallery-progress-track" id="gallery-progress-track" aria-hidden="true">' +
+      '        <div class="gallery-progress-thumb" id="gallery-progress"></div>' +
+      "      </div>" +
+      '      <span class="gallery-hint">Geser ke samping atau klik foto untuk perbesar</span>' +
       "    </div>" +
       "  </div>" +
       "</section>" +
@@ -359,7 +314,6 @@
       '        <p class="section-desc section-desc--light">Cerita nyata para ayah dan bunda yang mempercayakan pendidikan dasar ananda di ' + esc(data.identitas.nama) + ".</p>" +
       "      </div>" +
       '      <div class="wow-controls-top">' +
-      '        <span class="wow-score-pill">' + icon("star") + " " + esc(hero.ratingSkor) + " / 5.0 • Wali Murid</span>" +
       '        <button type="button" class="wow-arrow-btn" id="wow-prev" aria-label="Testimoni sebelumnya">' + icon("chevronLeft") + "</button>" +
       '        <button type="button" class="wow-arrow-btn" id="wow-next" aria-label="Testimoni berikutnya">' + icon("chevronRight") + "</button>" +
       "      </div>" +
@@ -369,7 +323,6 @@
       '      <article class="wow-spotlight" id="wow-spotlight">' +
       '        <span class="wow-quote-watermark" aria-hidden="true">&ldquo;</span>' +
       '        <div class="wow-spotlight-body">' +
-      '          <div class="stars" id="wow-stars" aria-label="Rating 5 dari 5 bintang">' + stars5 + "</div>" +
       '          <h3 class="wow-highlight-heading" id="wow-sorotan">' + esc(firstTesti.sorotan) + "</h3>" +
       '          <p class="wow-quote-text" id="wow-quote">&ldquo;' + esc(firstTesti.kutipan) + '&rdquo;</p>' +
       "        </div>" +
@@ -763,6 +716,7 @@
     const icon = site.getIcon;
     const waUrl = site.buildWhatsAppUrl;
     const ppdb = data.ppdb;
+    const brosur = ppdb.brosur;
 
     return (
       /* 1. PAGE HEADER & STATUS PPDB */
@@ -778,10 +732,59 @@
       '    <p class="page-lead">' + esc(ppdb.subjudulHalaman) + "</p>" +
       '    <div class="page-header-actions">' +
       '      <a href="' + waUrl("ppdb") + '" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg">' + icon("whatsapp") + " Daftar / Minta Link Formulir via WA</a>" +
+      (brosur
+        ? '      <a href="' + esc(brosur.file) + '" download="' + esc(brosur.namaFile) + '" class="btn btn--secondary btn--lg">' + icon("download") + " Download Brosur PDF</a>"
+        : "") +
       '      <a href="' + waUrl("kunjungan") + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">' + icon("calendar") + " Jadwalkan Kunjungan Sekolah</a>" +
       "    </div>" +
       "  </div>" +
       "</section>" +
+
+      /* 1B. BANNER MENCOLOK DOWNLOAD BROSUR PPDB (PDF) */
+      (brosur
+        ? '<section class="section brochure-section" id="brosur-ppdb">' +
+          '  <div class="container">' +
+          '    <div class="brochure-banner reveal">' +
+          '      <div class="brochure-copy">' +
+          '        <span class="badge badge--yellow"><span class="badge-dot"></span>' + esc(brosur.labelBadge) + "</span>" +
+          '        <h2 class="brochure-title">' + esc(brosur.judul) + "</h2>" +
+          '        <p class="brochure-desc">' + esc(brosur.deskripsi) + "</p>" +
+          '        <ul class="brochure-points">' +
+          brosur.poin
+            .map(function (pt) {
+              return "<li>" + icon("check") + "<span>" + esc(pt) + "</span></li>";
+            })
+            .join("") +
+          "        </ul>" +
+          '        <div class="brochure-actions">' +
+          '          <a href="' + esc(brosur.file) + '" download="' + esc(brosur.namaFile) + '" class="btn btn--primary btn--lg brochure-dl-btn">' + icon("download") + " Download Brosur PPDB (PDF)</a>" +
+          '          <a href="' + esc(brosur.file) + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--lg">' + icon("fileText") + " Buka Preview PDF</a>" +
+          "        </div>" +
+          "      </div>" +
+          '      <div class="brochure-visual" aria-hidden="true">' +
+          '        <div class="brochure-sheet">' +
+          '          <div class="brochure-sheet-top">' +
+          '            <img src="' + esc(data.identitas.logoGambar) + '" alt="">' +
+          '            <div>' +
+          '              <div class="brochure-sheet-school">' + esc(data.identitas.nama) + "</div>" +
+          '              <div class="brochure-sheet-sub">Jaringan Sekolah Islam Terpadu</div>' +
+          "            </div>" +
+          "          </div>" +
+          '          <div class="brochure-sheet-hero">' +
+          '            <img src="' + esc(data.hero.gambar) + '" alt="" loading="lazy">' +
+          '            <span class="brochure-sheet-pill">PPDB ' + esc(ppdb.tahunAjaran) + "</span>" +
+          "          </div>" +
+          '          <div class="brochure-sheet-lines">' +
+          '            <div class="brochure-sheet-heading">Panduan Lengkap &amp; Rincian Biaya Administrasi</div>' +
+          '            <div class="brochure-sheet-tags"><span>Visi &amp; Program</span><span>Persyaratan</span><span>Biaya</span></div>' +
+          "          </div>" +
+          '          <span class="brochure-pdf-chip">PDF &bull; Nyaman di HP &amp; Cetak</span>' +
+          "        </div>" +
+          "      </div>" +
+          "    </div>" +
+          "  </div>" +
+          "</section>"
+        : "") +
 
       /* 2. JADWAL & GELOMBANG PENDAFTARAN */
       '<section class="section">' +

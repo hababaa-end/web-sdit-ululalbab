@@ -40,7 +40,13 @@
     const hero = data.hero;
     const profil = data.profil;
     const kepsek = profil.kepalaSekolah;
-    const pimpinan = data.strukturOrganisasi.tingkat3;
+    const org = data.strukturOrganisasi;
+    const pimpinan = [
+      org.ketuaYayasan,
+      org.komiteSekolah,
+      org.kepalaSekolah,
+      org.waliKelas[0]
+    ].filter(Boolean);
     const galeri = data.galeri;
     const testimoni = data.testimoni;
     const firstTesti = testimoni[0];
@@ -461,9 +467,6 @@
     const profil = data.profil;
     const kepsek = profil.kepalaSekolah;
     const org = data.strukturOrganisasi;
-    const kategoriGuru = ["Semua"].concat(
-      Array.from(new Set(org.dewanGuru.map(function (g) { return g.kategori; })))
-    );
 
     return (
       /* 1. PAGE HEADER */
@@ -584,38 +587,14 @@
       '      <p class="section-desc">Tata kelola yang tertib dan pendidik yang hangat untuk mendampingi proses belajar serta hafalan Al-Qur\'an siswa setiap hari.</p>' +
       "    </div>" +
 
-      '    <div class="org-chart reveal" aria-label="Bagan hierarki pimpinan inti sekolah">' +
+      '    <div class="org-chart reveal" aria-label="Bagan susunan organisasi sekolah">' +
       '      <div class="org-tier">' +
-      '        <span class="org-tier-label">Pembina Yayasan & Komite Sekolah</span>' +
-      '        <div class="org-row-top">' +
-      org.tingkat1
-        .map(function (p) {
-          return (
-            '<div class="org-card">' +
-            '  <img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '" loading="lazy" width="58" height="58">' +
-            '  <div>' +
-            '    <div class="org-card-role">' + esc(p.jabatan) + "</div>" +
-            '    <div class="org-card-name">' + esc(p.nama) + "</div>" +
-            '    <div class="org-card-note">' + esc(p.keterangan) + "</div>" +
-            "  </div>" +
-            "</div>"
-          );
-        })
-        .join("") +
-      "        </div>" +
-      "      </div>" +
-
-      '      <div class="org-connector" aria-hidden="true"></div>' +
-
-      '      <div class="org-tier">' +
-      '        <span class="org-tier-label">Pimpinan Sekolah</span>' +
-      '        <div class="org-row-mid">' +
-      '          <div class="org-card org-card--lead">' +
-      '            <img src="' + esc(org.tingkat2.foto) + '" alt="' + esc(org.tingkat2.nama) + '" loading="lazy" width="58" height="58">' +
+      '        <div class="org-row-yayasan">' +
+      '          <div class="org-card org-card--yayasan">' +
+      '            <img src="' + esc(org.ketuaYayasan.foto) + '" alt="' + esc(org.ketuaYayasan.nama) + '" loading="lazy" width="64" height="64">' +
       '            <div>' +
-      '              <div class="org-card-role">' + esc(org.tingkat2.jabatan) + "</div>" +
-      '              <div class="org-card-name">' + esc(org.tingkat2.nama) + "</div>" +
-      '              <div class="org-card-note">' + esc(org.tingkat2.keterangan) + "</div>" +
+      '              <div class="org-card-role">' + esc(org.ketuaYayasan.jabatan) + "</div>" +
+      '              <div class="org-card-name">' + esc(org.ketuaYayasan.nama) + "</div>" +
       "            </div>" +
       "          </div>" +
       "        </div>" +
@@ -624,17 +603,43 @@
       '      <div class="org-connector" aria-hidden="true"></div>' +
 
       '      <div class="org-tier">' +
-      '        <span class="org-tier-label">Wakil Kepala Sekolah & Administrasi</span>' +
-      '        <div class="org-row-bottom">' +
-      org.tingkat3
-        .map(function (p) {
+      '        <div class="org-row-pimpinan">' +
+      '          <div class="org-pimpinan-side">' +
+      '            <div class="org-card org-card--komite">' +
+      '              <img src="' + esc(org.komiteSekolah.foto) + '" alt="' + esc(org.komiteSekolah.nama) + '" loading="lazy" width="60" height="60">' +
+      '              <div>' +
+      '                <div class="org-card-role">' + esc(org.komiteSekolah.jabatan) + "</div>" +
+      '                <div class="org-card-name">' + esc(org.komiteSekolah.nama) + "</div>" +
+      "              </div>" +
+      "            </div>" +
+      '            <span class="org-coord-line" aria-hidden="true"></span>' +
+      "          </div>" +
+      '          <div class="org-card org-card--lead">' +
+      '            <img src="' + esc(org.kepalaSekolah.foto) + '" alt="' + esc(org.kepalaSekolah.nama) + '" loading="lazy" width="64" height="64">' +
+      '            <div>' +
+      '              <div class="org-card-role">' + esc(org.kepalaSekolah.jabatan) + "</div>" +
+      '              <div class="org-card-name">' + esc(org.kepalaSekolah.nama) + "</div>" +
+      "            </div>" +
+      "          </div>" +
+      '          <div class="org-pimpinan-spacer" aria-hidden="true"></div>' +
+      "        </div>" +
+      "      </div>" +
+
+      '      <div class="org-connector" aria-hidden="true"></div>' +
+
+      '      <div class="org-tier org-tier--wali">' +
+      '        <span class="org-tier-label">Wali Kelas</span>' +
+      '        <div class="org-branch-grid org-row-wali">' +
+      org.waliKelas
+        .map(function (w) {
           return (
-            '<div class="org-card org-card--vertical">' +
-            '  <img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '" loading="lazy" width="68" height="68">' +
-            '  <div>' +
-            '    <div class="org-card-role">' + esc(p.jabatan) + "</div>" +
-            '    <div class="org-card-name">' + esc(p.nama) + "</div>" +
-            '    <div class="org-card-note">' + esc(p.keterangan) + "</div>" +
+            '<div class="org-branch-item">' +
+            '  <div class="org-card org-card--vertical org-card--wali">' +
+            '    <img src="' + esc(w.foto) + '" alt="' + esc(w.nama) + '" loading="lazy" width="72" height="72">' +
+            '    <div class="org-card-body">' +
+            '      <div class="org-card-role">' + esc(w.jabatan) + "</div>" +
+            '      <div class="org-card-name">' + esc(w.nama) + "</div>" +
+            "    </div>" +
             "  </div>" +
             "</div>"
           );
@@ -642,40 +647,47 @@
         .join("") +
       "        </div>" +
       "      </div>" +
-      "    </div>" +
 
-      '    <div class="subblock">' +
-      '      <div class="subblock-head reveal">' +
-      '        <h3 class="subblock-title">Dewan Guru, Wali Kelas & Pembimbing Al-Qur\'an</h3>' +
-      '        <p class="subblock-desc">Kenali para ustadz dan ustadzah yang mendampingi proses belajar harian di kelas maupun halaqah Al-Qur\'an.</p>' +
-      "      </div>" +
-      '      <div class="filter-tabs" role="tablist" aria-label="Filter kategori guru" id="teacher-filters">' +
-      kategoriGuru
-        .map(function (kat, idx) {
+      '      <div class="org-group-divider" aria-hidden="true"></div>' +
+
+      '      <div class="org-tier org-tier--mapel">' +
+      '        <span class="org-tier-label">Guru Mata Pelajaran</span>' +
+      '        <div class="org-branch-grid org-row-mapel">' +
+      org.guruMapel
+        .map(function (m) {
+          const fotos = Array.isArray(m.foto) ? m.foto : [m.foto];
+          const names = Array.isArray(m.nama) ? m.nama : [m.nama];
+          const isPair = fotos.length > 1;
+          const altText = names.join(" & ");
           return (
-            '<button type="button" class="filter-tab' + (idx === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (idx === 0 ? "true" : "false") + '" data-teacher-filter="' + esc(kat) + '">' +
-            esc(kat) +
-            "</button>"
-          );
-        })
-        .join("") +
-      "      </div>" +
-      '      <div class="teachers-grid" id="teachers-grid">' +
-      org.dewanGuru
-        .map(function (g, idx) {
-          return (
-            '<article class="teacher-card reveal" style="--reveal-delay:' + (idx % 3) * 60 + 'ms" data-teacher-item data-category="' + esc(g.kategori) + '">' +
-            '  <img src="' + esc(g.foto) + '" alt="' + esc(g.nama) + '" loading="lazy" width="74" height="74">' +
-            '  <div>' +
-            '    <span class="teacher-cat">' + esc(g.kategori) + "</span>" +
-            '    <h4 class="teacher-name">' + esc(g.nama) + "</h4>" +
-            '    <div class="teacher-role">' + esc(g.jabatan) + "</div>" +
-            '    <p class="teacher-note">' + esc(g.keterangan) + "</p>" +
+            '<div class="org-branch-item">' +
+            '  <div class="org-card org-card--vertical org-card--mapel">' +
+            '    <div class="' + (isPair ? "org-avatar-pair" : "org-avatar-single") + '">' +
+            fotos
+              .map(function (src, i) {
+                const nameAlt = names[i] || altText;
+                return '<img src="' + esc(src) + '" alt="' + esc(nameAlt) + '" loading="lazy" width="72" height="72">';
+              })
+              .join("") +
+            "    </div>" +
+            '    <div class="org-card-body">' +
+            '      <div class="org-card-role">' + esc(m.jabatan) + "</div>" +
+            (isPair
+              ? '<div class="org-card-names">' +
+                names
+                  .map(function (nm) {
+                    return '<div class="org-card-name">' + esc(nm) + "</div>";
+                  })
+                  .join("") +
+                "</div>"
+              : '<div class="org-card-name">' + esc(names[0]) + "</div>") +
+            "    </div>" +
             "  </div>" +
-            "</article>"
+            "</div>"
           );
         })
         .join("") +
+      "        </div>" +
       "      </div>" +
       "    </div>" +
       "  </div>" +

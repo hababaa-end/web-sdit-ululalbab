@@ -136,12 +136,12 @@ window.SCHOOL_DATA = {
     judulBeranda: "Ruang Tumbuh yang Hangat untuk Belajar, Mengaji & Berkarya",
     ringkasanBeranda:
       "Berdiri lebih dari sepuluh tahun dan tergabung dalam Jaringan Sekolah Islam Terpadu (JSIT), SDIT Ulul Albab menghadirkan kelas kecil yang akrab. Setiap guru mengenal karakter, perkembangan belajar, serta capaian hafalan Al-Qur'an ananda secara personal.",
-    collageFoto1: "assets/images/TAHFIDZ DAN TAHSIN.jpg",
-    collageFoto1Alt: "Suasana hangat siswa SDIT Ulul Albab Kertosono mengikuti munaqosah dan tahfidz Al-Qur'an bersama ustadzah",
+    collageFoto1: "assets/images/tahfidz-tahsin.jpg",
+    collageFoto1Alt: "Suasana hangat siswi SDIT Ulul Albab Kertosono membaca dan menghafal Al-Qur'an bersama di halaman sekolah",
     collageFoto2: "assets/images/EKSKUL PRAMUKA.jpg",
     collageFoto2Alt: "Semangat siswa SDIT Ulul Albab Kertosono mengibarkan bendera Pramuka Sekolah Islam Terpadu",
-    gambarGedung: "assets/images/profil-sekolah.jpg",
-    gambarGedungAlt: "Lingkungan ruang belajar SDIT Ulul Albab yang rapi dan terang",
+    gambarGedung: "assets/images/profil-identitas.jpg",
+    gambarGedungAlt: "Kegiatan Pramuka SDIT Ulul Albab Kertosono di alam terbuka",
     sejarah: [
       "SDIT Ulul Albab Kertosono didirikan oleh Yayasan An-Nurhadi Kertosono–Nganjuk (SK Menkumham Nomor AHU-0030999.AH.01.04.Tahun 2015) berdasarkan hasil musyawarah pengurus pada tanggal 2 Januari 2014, dan mulai beroperasi pada tahun 2014 sebagai wujud tanggung jawab peningkatan kualitas pendidikan Islam yang integral dan terpadu.",
       "Nama Ulul Albab diambil dari Al-Qur'an surat Ali Imran ayat 190–192, yang menggambarkan pribadi yang mempergunakan akalnya untuk berpikir dan hatinya untuk berdzikir kepada Allah SWT. Sebagai bagian dari Jaringan Sekolah Islam Terpadu (JSIT), sekolah memadukan pendidikan nasional dengan nilai-nilai keislaman untuk mencetak generasi muslim yang berilmu, beriman, dan beramal.",
@@ -183,7 +183,7 @@ window.SCHOOL_DATA = {
       }
     ],
     kepalaSekolah: {
-      nama: "Ustadzah Yani Purwanti, S.Pd, M.Pd.",
+      nama: "Yani Purwanti, S.Pd., M.Pd.",
       jabatan: "Kepala SDIT Ulul Albab Kertosono",
       foto: "assets/images/IMG-20260710-WA0169.jpg",
       kutipanSingkat:
@@ -197,148 +197,73 @@ window.SCHOOL_DATA = {
   },
 
   /* ==========================================================================
-   * 6. STRUKTUR ORGANISASI & DEWAN GURU
-   * Format Kombinasi: Bagan Hierarki Pimpinan Inti + Grid Kartu Dewan Guru
+   * 6. STRUKTUR ORGANISASI
+   * Hierarki: Ketua Yayasan -> Komite Sekolah & Kepala Sekolah ->
+   *           Wali Kelas (1-6) & Guru Mata Pelajaran (3 bidang)
    * ========================================================================== */
   strukturOrganisasi: {
-    tingkat1: [
-      {
-        nama: "Andi Prihatos Setyawan, S.Pd.",
-        jabatan: "Ketua Yayasan An-Nurhadi",
-        keterangan: "Pembina & Arah Kebijakan Yayasan An-Nurhadi Kertosono",
-        foto: "assets/images/pengurus-01.jpg"
-      }
-    ],
-    tingkat2: {
-      nama: "Ustadzah Yani Purwanti, S.Pd, M.Pd.",
+    ketuaYayasan: {
+      jabatan: "Ketua Yayasan",
+      nama: "Andi Prihatos Setyawan, S.Pd.",
+      foto: "assets/images/guru/andi.jpg"
+    },
+    komiteSekolah: {
+      jabatan: "Komite Sekolah",
+      nama: "Agus Santoso",
+      foto: "assets/images/guru/agus-santoso.jpg"
+    },
+    kepalaSekolah: {
       jabatan: "Kepala Sekolah",
-      keterangan: "Penanggung Jawab Pendidikan & Mutu SDIT Ulul Albab Kertosono",
+      nama: "Yani Purwanti, S.Pd., M.Pd.",
       foto: "assets/images/IMG-20260710-WA0169.jpg"
     },
-    tingkat3: [
+    waliKelas: [
       {
-        nama: "Ustadzah Siti Rahmawati, S.Pd.",
-        jabatan: "Waka Kurikulum",
-        keterangan: "Pengembangan Pembelajaran Terpadu",
-        foto: "assets/images/pengurus-03.jpg"
+        jabatan: "Wali Kelas 1",
+        nama: "Winda Nur Amalia, S.Pd.",
+        foto: "assets/images/guru/winda.jpg"
       },
       {
-        nama: "Ustadz M. Ridwan Hakim, S.Pd.",
-        jabatan: "Waka Kesiswaan",
-        keterangan: "Pembinaan Karakter & Ekstrakurikuler",
-        foto: "assets/images/pengurus-04.jpg"
+        jabatan: "Wali Kelas 2",
+        nama: "Afdillah Mar’atus Sita, S.Pd.",
+        foto: "assets/images/guru/dilla.jpg"
       },
       {
-        nama: "Ustadz Hafidz Abdurrahman, Lc.",
-        jabatan: "Waka Keislaman & Al-Qur'an",
-        keterangan: "Program Tahsin, Tahfidz & Ibadah",
-        foto: "assets/images/pengurus-05.jpg"
+        jabatan: "Wali Kelas 3",
+        nama: "Ichwanul Cholifatun Nikmah, S.Pd.",
+        foto: "assets/images/guru/cholifah.jpg"
       },
       {
-        nama: "Ibu Nurul Aini, A.Md.",
-        jabatan: "Tata Usaha & Admin PPDB",
-        keterangan: "Layanan Administrasi & Informasi",
-        foto: "assets/images/pengurus-06.jpg"
+        jabatan: "Wali Kelas 4",
+        nama: "Ahmad Vikrul Hanip",
+        foto: "assets/images/guru/vikrul.jpg"
+      },
+      {
+        jabatan: "Wali Kelas 5",
+        nama: "Dinatul Amaliyah, S.Pd.",
+        foto: "assets/images/guru/dina.jpg"
+      },
+      {
+        jabatan: "Wali Kelas 6",
+        nama: "Agustin Reni FeraTania, S.Pd.",
+        foto: "assets/images/guru/reni.jpg"
       }
     ],
-    dewanGuru: [
+    guruMapel: [
       {
-        nama: "Sulisno, S.Pd.I.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "PAI & Al-Qur'an",
-        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
-        foto: "assets/images/guru-05.jpg"
+        jabatan: "PJOK",
+        nama: ["Yeni Puspo Wahyuni, S.Pd., Gr."],
+        foto: ["assets/images/guru/yeni.jpg"]
       },
       {
-        nama: "Shofiya Ulfah, S.Pd.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "PAI & Al-Qur'an",
-        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
-        foto: "assets/images/guru-01.jpg"
+        jabatan: "Bahasa Arab",
+        nama: ["Muhammad Ridhwan, S.H.I.", "Ghufron Affandi"],
+        foto: ["assets/images/guru/ridwan.jpg", "assets/images/guru/gufron.jpg"]
       },
       {
-        nama: "Isti Mubarokah, S.Pd.I.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "PAI & Al-Qur'an",
-        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
-        foto: "assets/images/guru-02.jpg"
-      },
-      {
-        nama: "Agustin Reniferatania, S.Pd.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "PAI & Al-Qur'an",
-        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
-        foto: "assets/images/guru-04.jpg"
-      },
-      {
-        nama: "Mokh. Arif Hadi Sucahyo, S.Pd.I.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "PAI & Al-Qur'an",
-        keterangan: "Pendidikan Agama Islam (PAI Tarbiyah)",
-        foto: "assets/images/guru-03.jpg"
-      },
-      {
-        nama: "Ayu Hartini, M.Pd.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Guru Kelas & Mapel",
-        keterangan: "Pendidikan Guru Sekolah Dasar (PGSD)",
-        foto: "assets/images/guru-06.jpg"
-      },
-      {
-        nama: "Rio Marhasan, S.Pd.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Guru Kelas & Mapel",
-        keterangan: "Pendidikan Guru Sekolah Dasar (PGSD)",
-        foto: "assets/images/guru-03.jpg"
-      },
-      {
-        nama: "Ari Wardana, S.Pd.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Guru Kelas & Mapel",
-        keterangan: "Pendidikan Jasmani, Kesehatan & Rekreasi",
-        foto: "assets/images/guru-05.jpg"
-      },
-      {
-        nama: "Mahfirotin Amalia, S.Pd.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Bahasa & Keislaman",
-        keterangan: "Bahasa Arab",
-        foto: "assets/images/guru-01.jpg"
-      },
-      {
-        nama: "Diah Isnawiyah, S.Pd.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Bahasa & Keislaman",
-        keterangan: "Bahasa Inggris",
-        foto: "assets/images/guru-02.jpg"
-      },
-      {
-        nama: "Muhammad Ridhwan, S.HI.",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Bahasa & Keislaman",
-        keterangan: "Muamalah & Pembinaan Keislaman",
-        foto: "assets/images/guru-05.jpg"
-      },
-      {
-        nama: "Nur Eka Wahyuni",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Guru Kelas & Mapel",
-        keterangan: "Pendampingan Pembelajaran Kelas",
-        foto: "assets/images/guru-04.jpg"
-      },
-      {
-        nama: "Sephtania Herliana Juju",
-        jabatan: "Guru Tetap Yayasan (GTY)",
-        kategori: "Guru Kelas & Mapel",
-        keterangan: "Pendampingan Pembelajaran Kelas",
-        foto: "assets/images/guru-06.jpg"
-      },
-      {
-        nama: "Redi Purwanto",
-        jabatan: "Tenaga Kependidikan (OB)",
-        kategori: "Tenaga Kependidikan",
-        keterangan: "Kebersihan & Operasional Lingkungan Sekolah",
-        foto: "assets/images/guru-03.jpg"
+        jabatan: "Qur'an Hadits",
+        nama: ["Sulisno, S.Pd.I."],
+        foto: ["assets/images/guru/sulisno.jpg"]
       }
     ]
   },
@@ -351,7 +276,7 @@ window.SCHOOL_DATA = {
       {
         tag: "Program Al-Qur'an",
         ikon: "book",
-        gambar: "assets/images/TAHFIDZ DAN TAHSIN.jpg",
+        gambar: "assets/images/tahfidz-tahsin.jpg",
         judul: "Tahsin & Tahfidz Al-Qur'an",
         deskripsi:
           "Pembelajaran membaca Al-Qur'an berjenjang dalam kelompok kecil (halaqah) setiap pagi dengan target hafalan Juz 30, 29, dan 28 yang mutqin."
@@ -445,10 +370,10 @@ window.SCHOOL_DATA = {
    */
   galeri: [
     {
-      gambar: "assets/images/TAHFIDZ DAN TAHSIN.jpg",
-      judul: "Munaqosah & Tahfidz Al-Qur'an",
+      gambar: "assets/images/tahfidz-tahsin.jpg",
+      judul: "Muraja'ah & Tahfidz Al-Qur'an",
       kategori: "Ibadah & Al-Qur'an",
-      deskripsi: "Ujian munaqosah dan penyimakan tahsin-tahfidz Al-Qur'an bersama ustadzah agar makhraj dan hafalan siswa terjaga."
+      deskripsi: "Kebersamaan siswi SDIT Ulul Albab Kertosono membaca dan memuraja'ah hafalan Al-Qur'an dengan khusyuk di halaman sekolah yang teduh."
     },
     {
       gambar: "assets/images/BMQ.jpg",

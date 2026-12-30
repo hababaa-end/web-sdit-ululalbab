@@ -2581,9 +2581,12 @@
 }
 
 /* ============================================================================
- * BAGAN STRUKTUR ORGANISASI KOMBINASI (RESPONSIF TANPA OVERFLOW)
+ * BAGAN STRUKTUR ORGANISASI HIERARKIS (RESPONSIF & GARIS PRESISI)
  * ============================================================================ */
 .org-chart {
+  --org-line: #E4A87B;
+  --org-line-w: 2px;
+  --org-stem: 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2600,59 +2603,152 @@
 }
 
 .org-tier-label {
+  position: relative;
+  z-index: 2;
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-500);
-  margin-bottom: var(--space-3);
-  padding: 4px 14px;
+  font-weight: 700;
+  color: var(--orange-700);
+  margin-bottom: var(--space-4);
+  padding: 6px 18px;
   border-radius: var(--radius-pill);
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-warm);
+  background-color: var(--orange-50);
+  border: 1.5px solid #E4A87B;
+  letter-spacing: 0.015em;
+  box-shadow: var(--shadow-xs);
 }
 
-.org-row-top {
+.org-row-yayasan {
+  width: 100%;
+  max-width: 390px;
+  margin-inline: auto;
+}
+
+.org-row-pimpinan {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   width: 100%;
-  max-width: 680px;
+  max-width: 390px;
   margin-inline: auto;
 }
 
-@media (min-width: 640px) {
-  .org-row-top {
-    grid-template-columns: repeat(2, 1fr);
+.org-pimpinan-side {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.org-pimpinan-side .org-card {
+  width: 100%;
+}
+
+.org-coord-line,
+.org-pimpinan-spacer {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .org-row-pimpinan {
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+    max-width: 520px;
+  }
+
+  /* Batang vertikal tengah menghubungkan Ketua Yayasan ke Wali Kelas tanpa melewati kartu */
+  .org-row-pimpinan::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    bottom: -1px;
+    transform: translateX(-50%);
+    width: var(--org-line-w);
+    background-color: var(--org-line);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Garis koordinasi horizontal setara di antara Komite Sekolah & Kepala Sekolah */
+  .org-row-pimpinan::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(50% - 9px);
+    right: calc(50% - 9px);
+    border-top: 2px dashed var(--org-line);
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .org-pimpinan-side {
+    align-items: stretch;
+  }
+
+  .org-card--komite,
+  .org-card--lead {
+    position: relative;
+    z-index: 1;
+    flex-direction: column;
+    text-align: center;
+    justify-content: flex-start;
+    padding: var(--space-4) 10px;
+    gap: 10px;
+  }
+
+  .org-card--komite img,
+  .org-card--lead img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .org-card--komite .org-card-name,
+  .org-card--lead .org-card-name {
+    font-size: 0.8125rem;
+    line-height: 1.3;
   }
 }
 
-.org-row-mid {
+.org-group-divider {
   width: 100%;
-  max-width: 380px;
-  margin-inline: auto;
+  max-width: 820px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--border-strong) 18%, var(--border-strong) 82%, transparent 100%);
+  margin-block: var(--space-10) var(--space-8);
 }
 
-.org-row-bottom {
+.org-branch-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
   width: 100%;
   margin-inline: auto;
 }
 
-@media (min-width: 600px) {
-  .org-row-bottom {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.org-row-wali {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
 }
 
-@media (min-width: 960px) {
-  .org-row-bottom {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.org-row-mapel {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: 880px;
+}
+
+.org-branch-item {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.org-branch-item > .org-card {
+  width: 100%;
 }
 
 .org-card {
   position: relative;
+  z-index: 1;
   background-color: var(--surface-white);
   border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-lg);
@@ -2660,106 +2756,368 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-width: 0;
   box-shadow: var(--shadow-xs);
-  transition: transform 260ms var(--ease-spring), box-shadow 260ms var(--ease-out);
+  transition: transform 260ms var(--ease-spring),
+    box-shadow 260ms var(--ease-out),
+    border-color 220ms var(--ease-out);
 }
 
 .org-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-sm);
+  border-color: var(--orange-200);
+}
+
+.org-card--yayasan {
+  background-color: var(--ink-900);
+  background-image: var(--pattern-islamic-dark);
+  border-color: rgba(250, 204, 21, 0.36);
+  color: var(--surface-white);
+  box-shadow: var(--shadow-md);
+}
+
+.org-card--yayasan .org-card-role {
+  color: var(--yellow-300);
+}
+
+.org-card--yayasan .org-card-name {
+  color: var(--surface-white);
+}
+
+.org-card--yayasan img {
+  border-color: var(--yellow-400);
 }
 
 .org-card--lead {
-  border-color: var(--orange-500);
+  border: 1.5px solid var(--orange-500);
   background-color: var(--orange-50);
   box-shadow: var(--shadow-sm);
 }
 
+.org-card--lead img {
+  border-color: var(--orange-500);
+}
+
+.org-card--komite {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background-color: var(--surface-white);
+}
+
+.org-card--vertical {
+  flex-direction: column;
+  text-align: center;
+  justify-content: flex-start;
+  padding: var(--space-4) var(--space-3);
+  gap: var(--space-3);
+}
+
 .org-card img {
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
   object-position: top center;
   flex-shrink: 0;
-  border: 2px solid var(--surface-white);
+  border: 2.5px solid var(--surface-white);
   box-shadow: var(--shadow-xs);
+}
+
+.org-card--vertical img {
+  width: 68px;
+  height: 68px;
+}
+
+.org-avatar-single {
+  display: flex;
+  justify-content: center;
+}
+
+.org-avatar-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.org-avatar-pair img {
+  width: 64px;
+  height: 64px;
+  border: 2.5px solid var(--surface-white);
+}
+
+.org-avatar-pair img + img {
+  margin-left: -14px;
+}
+
+.org-card-body {
+  min-width: 0;
+  width: 100%;
 }
 
 .org-card-role {
   font-size: 0.78125rem;
   font-weight: 700;
   color: var(--orange-700);
+  line-height: 1.25;
 }
 
 .org-card-name {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--ink-900);
-  margin-top: 2px;
+  margin-top: 3px;
   line-height: 1.3;
+  overflow-wrap: break-word;
 }
 
-.org-card-note {
-  font-size: 0.78125rem;
-  color: var(--ink-500);
+.org-card--wali .org-card-name {
+  font-size: 0.8125rem;
+  line-height: 1.32;
+}
+
+.org-card-names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin-top: 3px;
-  line-height: 1.4;
+}
+
+.org-card-names .org-card-name {
+  margin-top: 0;
+  font-size: 0.875rem;
 }
 
 .org-connector {
-  width: 2px;
-  height: 28px;
-  background-color: var(--orange-500);
-  margin-block: 4px;
+  width: var(--org-line-w);
+  height: 24px;
+  background-color: var(--org-line);
+  margin-block: -1px;
+  position: relative;
+  z-index: 0;
 }
 
-@media (min-width: 960px) {
-  .org-connector {
-    height: 32px;
-    margin-block: 0;
+@media (min-width: 640px) {
+  .org-row-wali {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
   }
+}
 
+@media (min-width: 720px) {
   .org-tier-label {
-    margin-bottom: 10px;
-    margin-top: 6px;
+    margin-bottom: var(--org-stem);
   }
 
-  .org-card--vertical {
-    flex-direction: column;
-    text-align: center;
-    padding: var(--space-5) var(--space-4);
+  /* Stem seamless dari bawah pill ke atas garis horizontal */
+  .org-tier--mapel .org-tier-label::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(100% - 1px);
+    transform: translateX(-50%);
+    width: var(--org-line-w);
+    height: calc(var(--org-stem) + 3px);
+    background-color: var(--org-line);
+    z-index: -1;
   }
 
-  .org-card--vertical img {
-    width: 68px;
-    height: 68px;
+  /* Grid zero-gap + padding cell => garis horizontal & siku 100% presisi tanpa offset */
+  .org-row-mapel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
   }
 
-  .org-row-bottom {
-    position: relative;
-    padding-top: 24px;
+  .org-row-mapel > .org-branch-item {
+    padding-inline: 10px;
+    padding-top: var(--org-stem);
   }
 
-  .org-row-bottom::before {
+  .org-row-mapel > .org-branch-item::before,
+  .org-row-mapel > .org-branch-item::after {
     content: "";
     position: absolute;
     top: 0;
-    left: calc(12.5% - 6px);
-    right: calc(12.5% - 6px);
-    height: 2px;
-    background-color: var(--orange-500);
+    pointer-events: none;
   }
 
-  .org-row-bottom .org-card::before {
-    content: "";
-    position: absolute;
-    top: -25px;
+  /* Kartu pertama: siku kiri membulat */
+  .org-row-mapel > .org-branch-item:first-child::before {
+    left: calc(50% - 1px);
+    right: 0;
+    height: calc(var(--org-stem) + 2px);
+    border-top: var(--org-line-w) solid var(--org-line);
+    border-left: var(--org-line-w) solid var(--org-line);
+    border-top-left-radius: 12px;
+  }
+  .org-row-mapel > .org-branch-item:first-child::after {
+    display: none;
+  }
+
+  /* Kartu terakhir: siku kanan membulat */
+  .org-row-mapel > .org-branch-item:last-child::before {
+    left: 0;
+    right: calc(50% - 1px);
+    height: calc(var(--org-stem) + 2px);
+    border-top: var(--org-line-w) solid var(--org-line);
+    border-right: var(--org-line-w) solid var(--org-line);
+    border-top-right-radius: 12px;
+  }
+  .org-row-mapel > .org-branch-item:last-child::after {
+    display: none;
+  }
+
+  /* Kartu tengah: garis horizontal edge-to-edge + batang vertikal tengah */
+  .org-row-mapel > .org-branch-item:not(:first-child):not(:last-child)::before {
+    left: 0;
+    right: 0;
+    height: var(--org-line-w);
+    background-color: var(--org-line);
+  }
+  .org-row-mapel > .org-branch-item:not(:first-child):not(:last-child)::after {
     left: 50%;
     transform: translateX(-50%);
-    width: 2px;
-    height: 25px;
-    background-color: var(--orange-500);
+    width: var(--org-line-w);
+    height: calc(var(--org-stem) + 2px);
+    background-color: var(--org-line);
+  }
+}
+
+@media (min-width: 900px) {
+  .org-connector {
+    height: 30px;
+    margin-block: -1px;
+  }
+
+  .org-row-pimpinan {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 370px) minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+  }
+
+  .org-pimpinan-side {
+    justify-content: flex-end;
+  }
+
+  .org-pimpinan-side .org-card {
+    width: auto;
+    min-width: 240px;
+    max-width: 300px;
+  }
+
+  .org-coord-line {
+    display: block;
+    width: 36px;
+    border-top: 2px dashed var(--org-line);
+    flex-shrink: 0;
+  }
+
+  .org-pimpinan-spacer {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .org-tier--wali .org-tier-label::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(100% - 1px);
+    transform: translateX(-50%);
+    width: var(--org-line-w);
+    height: calc(var(--org-stem) + 3px);
+    background-color: var(--org-line);
+    z-index: -1;
+  }
+
+  /* 6 kartu Wali Kelas zero-gap + siku membulat presisi pixel */
+  .org-row-wali {
+    position: relative;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    margin-inline: -6px;
+    width: calc(100% + 12px);
+  }
+
+  /* Batang vertikal tengah dari cabang Wali Kelas lurus ke Guru Mata Pelajaran */
+  .org-row-wali::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: -1px;
+    transform: translateX(-50%);
+    width: var(--org-line-w);
+    background-color: var(--org-line);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .org-row-wali > .org-branch-item {
+    padding-inline: 6px;
+    padding-top: var(--org-stem);
+  }
+
+  .org-row-wali > .org-branch-item::before,
+  .org-row-wali > .org-branch-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    pointer-events: none;
+  }
+
+  .org-row-wali > .org-branch-item:first-child::before {
+    left: calc(50% - 1px);
+    right: 0;
+    height: calc(var(--org-stem) + 2px);
+    border-top: var(--org-line-w) solid var(--org-line);
+    border-left: var(--org-line-w) solid var(--org-line);
+    border-top-left-radius: 12px;
+  }
+  .org-row-wali > .org-branch-item:first-child::after {
+    display: none;
+  }
+
+  .org-row-wali > .org-branch-item:last-child::before {
+    left: 0;
+    right: calc(50% - 1px);
+    height: calc(var(--org-stem) + 2px);
+    border-top: var(--org-line-w) solid var(--org-line);
+    border-right: var(--org-line-w) solid var(--org-line);
+    border-top-right-radius: 12px;
+  }
+  .org-row-wali > .org-branch-item:last-child::after {
+    display: none;
+  }
+
+  .org-row-wali > .org-branch-item:not(:first-child):not(:last-child)::before {
+    left: 0;
+    right: 0;
+    height: var(--org-line-w);
+    background-color: var(--org-line);
+  }
+  .org-row-wali > .org-branch-item:not(:first-child):not(:last-child)::after {
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--org-line-w);
+    height: calc(var(--org-stem) + 2px);
+    background-color: var(--org-line);
+  }
+
+  .org-row-wali .org-card--vertical {
+    padding: var(--space-4) 10px;
+  }
+
+  /* Sambungkan batang vertikal tepat dari bawah baris Wali Kelas ke pill Guru Mapel */
+  .org-group-divider {
+    width: var(--org-line-w);
+    max-width: none;
+    height: 44px;
+    background: var(--org-line);
+    margin-block: 0 -1px;
+    position: relative;
+    z-index: 0;
   }
 }
 

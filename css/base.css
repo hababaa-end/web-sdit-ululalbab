@@ -427,11 +427,11 @@ ul, ol {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
-.site-header--hero .nav-toggle {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.35);
+.site-header--hero .nav-toggle--menu {
+  background-color: var(--orange-600);
+  border-color: rgba(255, 255, 255, 0.42);
   color: var(--surface-white);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), 0 4px 12px rgba(234, 88, 12, 0.35);
 }
 
 /* Saat di-scroll: kembali solid cream bersih */
@@ -474,10 +474,11 @@ ul, ol {
   background-color: var(--orange-50);
 }
 
-.site-header--hero.is-scrolled .nav-toggle {
-  background-color: var(--surface-white);
-  border-color: var(--border-warm);
-  color: var(--ink-900);
+.site-header--hero.is-scrolled .nav-toggle--menu {
+  background-color: var(--orange-600);
+  border-color: transparent;
+  color: var(--surface-white);
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
 }
 
 .nav-inner {
@@ -629,6 +630,47 @@ ul, ol {
 .nav-toggle svg {
   width: 22px;
   height: 22px;
+  flex-shrink: 0;
+}
+
+.nav-toggle--menu {
+  width: auto;
+  height: 40px;
+  padding-inline: 13px 14px;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  background-color: var(--orange-600);
+  color: var(--surface-white);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.nav-toggle--menu svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-toggle--menu:hover {
+  background-color: var(--orange-700);
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
+  transform: translateY(-1px);
+}
+
+.nav-toggle--menu:active {
+  transform: scale(0.96);
+}
+
+.nav-toggle-label {
+  line-height: 1;
 }
 
 .nav-jsit {

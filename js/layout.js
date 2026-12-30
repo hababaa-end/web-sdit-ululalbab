@@ -158,8 +158,9 @@
         '    <span class="nav-jsit-text">Jaringan Sekolah<br>Islam Terpadu</span>' +
         '    <span class="nav-jsit-mark">' + getJsitMark(id) + "</span>" +
         "  </div>" +
-        '  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">' +
+        '  <button type="button" class="nav-toggle nav-toggle--menu" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">' +
         getIcon("menu") +
+        '    <span class="nav-toggle-label">Menu</span>' +
         "  </button>" +
         "</div>";
 

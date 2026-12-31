@@ -1,0 +1,99 @@
+{
+  "tahunAjaran": "2027/2028",
+  "statusBadge": "Gelombang 1 Sedang Dibuka",
+  "ringkasanBeranda": "Pendaftaran peserta didik baru SDIT Ulul Albab dilakukan secara praktis bersama admin kami. Hubungi WhatsApp sekolah untuk berkonsultasi dan mendapatkan tautan formulir pendaftaran resmi terbaru.",
+  "judulHalaman": "Penerimaan Peserta Didik Baru (PPDB)",
+  "subjudulHalaman": "Kami menyambut hangat ayah dan bunda yang sedang mencari lingkungan SDIT yang akrab, tertata, dan menguatkan karakter Qur'ani ananda. Karena tautan formulir (Google Form) diperbarui secara berkala, silakan hubungi admin melalui WhatsApp untuk mendapatkan link terbaru.",
+  "brosur": {
+    "file": "assets/docs/Brosur-PPDB-SDIT-Ulul-Albab-2027-2028.pdf",
+    "namaFile": "Brosur-PPDB-SDIT-Ulul-Albab-Kertosono-2027-2028.pdf",
+    "labelBadge": "Brosur Resmi PDF • 2 Halaman",
+    "judul": "Download Brosur Resmi PPDB 2027/2028",
+    "deskripsi": "Brosur ringkas berdesain siap cetak & nyaman dibaca di HP—berisi waktu pendaftaran, rincian biaya administrasi, persyaratan, alur pendaftaran, serta QR WhatsApp admin.",
+    "poin": [
+      "Waktu Pendaftaran Gelombang 1 & 2 + Ringkasan Program",
+      "Rincian Biaya Administrasi Lengkap TA 2027/2028",
+      "Persyaratan, Alur 4 Langkah & QR Code WhatsApp Admin"
+    ]
+  },
+  "gelombang": [
+    {
+      "nama": "Gelombang 1 (Inden)",
+      "periode": "Januari – Maret",
+      "status": "Sedang Dibuka",
+      "aktif": true,
+      "deskripsi": "Kesempatan awal untuk berkonsultasi, survey sekolah lebih leluasa, dan memastikan kuota kelas."
+    },
+    {
+      "nama": "Gelombang 2 (Reguler)",
+      "periode": "April – Juni",
+      "status": "Segera",
+      "aktif": false,
+      "deskripsi": "Dibuka selama kuota rombongan belajar kelas 1 masih tersedia."
+    },
+    {
+      "nama": "Observasi & Daftar Ulang",
+      "periode": "Terjadwal Setelah Daftar",
+      "status": "Bertahap",
+      "aktif": false,
+      "deskripsi": "Jadwal kunjungan perkenalan anak bersama orang tua diinformasikan langsung oleh admin."
+    }
+  ],
+  "alur": [
+    {
+      "nomor": "01",
+      "judul": "Hubungi Admin via WhatsApp",
+      "deskripsi": "Klik tombol WhatsApp di halaman ini untuk berkonsultasi singkat dan meminta tautan formulir pendaftaran resmi."
+    },
+    {
+      "nomor": "02",
+      "judul": "Isi Formulir Resmi (Google Form)",
+      "deskripsi": "Admin mengirimkan link Google Form pendaftaran terbaru agar ayah bunda dapat mengisi data calon siswa dari rumah."
+    },
+    {
+      "nomor": "03",
+      "judul": "Kunjungan & Observasi Kesiapan Anak",
+      "deskripsi": "Orang tua dan ananda berkunjung ke sekolah untuk mengenal lingkungan kelas sekaligus observasi kesiapan belajar yang santai."
+    },
+    {
+      "nomor": "04",
+      "judul": "Pengumuman & Daftar Ulang",
+      "deskripsi": "Admin menginformasikan hasil observasi dan panduan daftar ulang beserta kelengkapan berkas."
+    }
+  ],
+  "persyaratan": [
+    "Berusia minimal 6 tahun pada bulan Juli tahun ajaran berjalan (atau sesuai ketentuan kesiapan belajar yang berlaku).",
+    "Menyiapkan fotokopi Akta Kelahiran calon siswa (2 lembar).",
+    "Menyiapkan fotokopi Kartu Keluarga / KK (2 lembar).",
+    "Menyiapkan fotokopi KTP Ayah dan Ibu / Wali (masing-masing 1 lembar).",
+    "Pas foto terbaru calon siswa ukuran 3x4 berwarna (2 lembar).",
+    "Menyiapkan fotokopi Ijazah TK (2 Lembar).",
+    "Khusus siswa pindahan: melampirkan rapor terakhir dan surat keterangan pindah dari sekolah asal."
+  ],
+  "faq": [
+    {
+      "tanya": "Apakah ananda harus sudah bisa membaca atau mengaji sebelum mendaftar?",
+      "jawab": "Tidak wajib. Observasi kesiapan belajar dilakukan dengan cara yang santai dan ramah anak untuk memetakan kebutuhan bimbingan. Baik baca tulis maupun mengaji akan dibimbing bertahap mulai dari tingkat dasar."
+    },
+    {
+      "tanya": "Bagaimana cara mendapatkan formulir pendaftaran SDIT Ulul Albab?",
+      "jawab": "Ayah dan bunda cukup mengklik tombol WhatsApp di website ini. Admin akan langsung mengirimkan tautan Google Form pendaftaran terbaru agar data masuk ke sistem PPDB yang aktif."
+    },
+    {
+      "tanya": "Apakah orang tua boleh berkunjung atau survey sekolah terlebih dahulu?",
+      "jawab": "Sangat boleh dan kami anjurkan. Silakan klik tombol 'Jadwalkan Kunjungan Sekolah' agar tim kami dapat menyambut dan mengajak ayah bunda berkeliling melihat suasana belajar."
+    },
+    {
+      "tanya": "Pukul berapa jam belajar harian siswa di SDIT Ulul Albab?",
+      "jawab": "Hari efektif belajar berlangsung Senin sampai Sabtu. Kelas I–II masuk pukul 07.00 – 12.30 WIB dan Kelas III–VI masuk pukul 07.00 – 13.30 WIB, sedangkan kegiatan ekstrakurikuler dilaksanakan pada hari Sabtu dan Minggu."
+    },
+    {
+      "tanya": "Bagaimana program tahfidz untuk anak yang baru mulai belajar Iqro?",
+      "jawab": "Setiap anak ditempatkan pada kelompok halaqah sesuai kemampuan membacanya. Untuk pemula, guru membimbing dengan metode talaqqi (mendengar dan menirukan pelan-pelan) tanpa menekan anak."
+    },
+    {
+      "tanya": "Apakah SDIT Ulul Albab menerima siswa pindahan dari sekolah lain?",
+      "jawab": "Penerimaan siswa pindahan menyesuaikan ketersediaan kursi di kelas tujuan. Silakan konfirmasi langsung melalui WhatsApp admin dengan menyebutkan kelas yang dituju."
+    }
+  ]
+}

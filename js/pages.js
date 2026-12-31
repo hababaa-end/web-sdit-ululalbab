@@ -6,8 +6,44 @@
  */
 
 (function () {
-  function initPage() {
-    const data = window.SCHOOL_DATA;
+  function loadJsonData(url) {
+    return fetch(url, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status + " on " + url);
+      return res.json();
+    });
+  }
+
+  function hydrateDataFromCms() {
+    const fallback = window.SCHOOL_DATA || {};
+    const canFetch =
+      typeof window.fetch === "function" &&
+      (window.location.protocol === "http:" || window.location.protocol === "https:");
+
+    if (!canFetch) {
+      return Promise.resolve(fallback);
+    }
+
+    return Promise.allSettled([
+      loadJsonData("data/sekolah.json"),
+      loadJsonData("data/ppdb.json"),
+      loadJsonData("data/galeri.json")
+    ]).then(function (results) {
+      const merged = Object.assign({}, fallback);
+      if (results[0].status === "fulfilled" && results[0].value && typeof results[0].value === "object") {
+        Object.assign(merged, results[0].value);
+      }
+      if (results[1].status === "fulfilled" && results[1].value && typeof results[1].value === "object") {
+        merged.ppdb = results[1].value;
+      }
+      if (results[2].status === "fulfilled" && Array.isArray(results[2].value)) {
+        merged.galeri = results[2].value;
+      }
+      window.SCHOOL_DATA = merged;
+      return merged;
+    });
+  }
+
+  function renderWithData(data) {
     const site = window.SchoolSite;
     if (!data || !site) return;
 
@@ -28,6 +64,14 @@
     if (window.SchoolAnimations && typeof window.SchoolAnimations.initAll === "function") {
       window.SchoolAnimations.initAll();
     }
+  }
+
+  function initPage() {
+    hydrateDataFromCms()
+      .then(renderWithData)
+      .catch(function () {
+        renderWithData(window.SCHOOL_DATA);
+      });
   }
 
   /* ==========================================================================

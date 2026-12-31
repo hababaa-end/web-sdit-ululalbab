@@ -204,7 +204,7 @@ window.SCHOOL_DATA = {
   strukturOrganisasi: {
     ketuaYayasan: {
       jabatan: "Ketua Yayasan",
-      nama: "Andi Prihatos Setyawan, S.Pd.",
+      nama: "H. Andi Prihatos Setyawan, S.Pd.",
       foto: "assets/images/guru/andi.jpg"
     },
     komiteSekolah: {
@@ -215,7 +215,7 @@ window.SCHOOL_DATA = {
     kepalaSekolah: {
       jabatan: "Kepala Sekolah",
       nama: "Yani Purwanti, S.Pd., M.Pd.",
-      foto: "assets/images/IMG-20260710-WA0169.jpg"
+      foto: "assets/images/guru/yani.jpg"
     },
     waliKelas: [
       {
@@ -345,7 +345,7 @@ window.SCHOOL_DATA = {
       tag: "Pusat Ibadah",
       ikon: "moon",
       gambar: "assets/images/fasilitas-masjid.jpg",
-      nama: "Masjid / Musholla Sekolah",
+      nama: "Masjid Sekolah",
       keterangan: "Pusat pembiasaan sholat Dhuha, sholat Dhuhur berjamaah, dzikir pagi, dan halaqah Al-Qur'an siswa."
     },
     {
@@ -356,11 +356,11 @@ window.SCHOOL_DATA = {
       keterangan: "Berdiri di atas tanah wakaf milik sendiri seluas 2.100 m², asri, teduh, dan jauh dari bising kendaraan."
     },
     {
-      tag: "Sanitasi Bersih",
-      ikon: "shield",
-      gambar: "assets/images/fasilitas-wc.jpg",
-      nama: "Kamar Mandi & WC Terpisah",
-      keterangan: "Fasilitas toilet putra dan putri terpisah yang bersih, rapi, serta membiasakan adab menjaga kebersihan."
+      tag: "Kesehatan",
+      ikon: "heart",
+      gambar: "assets/images/fasilitas-uks.jpg",
+      nama: "Ruang UKS Sekolah",
+      keterangan: "Ruang kesehatan yang bersih, rapi, dan nyaman untuk pertolongan pertama serta istirahat siswa."
     }
   ],
 
@@ -632,7 +632,7 @@ window.SCHOOL_DATA = {
       "Menyiapkan fotokopi Akta Kelahiran calon siswa (2 lembar).",
       "Menyiapkan fotokopi Kartu Keluarga / KK (2 lembar).",
       "Menyiapkan fotokopi KTP Ayah dan Ibu / Wali (masing-masing 1 lembar).",
-      "Pas foto terbaru calon siswa ukuran 3x4 (2 lembar).",
+      "Pas foto terbaru calon siswa ukuran 3x4 berwarna (2 lembar).",
       "Menyiapkan fotokopi Ijazah TK (2 Lembar).",
       "Khusus siswa pindahan: melampirkan rapor terakhir dan surat keterangan pindah dari sekolah asal."
     ],

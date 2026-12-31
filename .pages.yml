@@ -1,0 +1,605 @@
+# Konfigurasi Pages CMS — SDIT Ulul Albab Kertosono
+# Dokumentasi: https://pagescms.org/docs/configuration
+
+media:
+  - name: images
+    label: Foto Umum & Kegiatan
+    input: assets/images
+    output: assets/images
+    categories: [image]
+    rename: safe
+
+  - name: guru
+    label: Foto Pengurus & Guru
+    input: assets/images/guru
+    output: assets/images/guru
+    categories: [image]
+    rename: safe
+
+  - name: docs
+    label: Dokumen Brosur PDF
+    input: assets/docs
+    output: assets/docs
+    extensions: [pdf]
+    rename: safe
+
+content:
+  # ==========================================================================
+  # 1. MENU UTAMA KLIEN: STATUS, TANGGAL, GELOMBANG & BROSUR PPDB
+  # ==========================================================================
+  - name: ppdb
+    label: Status & Jadwal PPDB
+    type: file
+    path: data/ppdb.json
+    format: json
+    fields:
+      - name: tahunAjaran
+        label: Tahun Ajaran (contoh 2027/2028)
+        type: string
+        required: true
+      - name: statusBadge
+        label: Status PPDB (Tampil di Badge Utama)
+        type: string
+        required: true
+        description: "Contoh: Gelombang 1 Sedang Dibuka, Gelombang 2 Sedang Dibuka, atau Pendaftaran Ditutup"
+      - name: ringkasanBeranda
+        label: Ringkasan PPDB di Beranda
+        type: text
+      - name: judulHalaman
+        label: Judul Halaman PPDB
+        type: string
+      - name: subjudulHalaman
+        label: Subjudul / Pengantar Halaman PPDB
+        type: text
+      - name: brosur
+        label: File & Teks Brosur PPDB (PDF)
+        type: object
+        fields:
+          - name: file
+            label: File Brosur PDF
+            type: file
+            options:
+              media: docs
+              extensions: [pdf]
+          - name: namaFile
+            label: Nama File Saat Diunduh
+            type: string
+          - name: labelBadge
+            label: Teks Badge Brosur
+            type: string
+          - name: judul
+            label: Judul Banner Brosur
+            type: string
+          - name: deskripsi
+            label: Deskripsi Banner Brosur
+            type: text
+          - name: poin
+            label: Poin Ringkasan Isi Brosur
+            type: string
+            list: true
+      - name: gelombang
+        label: Daftar Gelombang & Tanggal PPDB
+        type: object
+        list: true
+        fields:
+          - name: nama
+            label: Nama Gelombang
+            type: string
+            required: true
+          - name: periode
+            label: Tanggal / Periode
+            type: string
+            required: true
+            description: "Contoh: Januari – Maret 2027"
+          - name: status
+            label: Status Gelombang
+            type: select
+            options:
+              values: ["Sedang Dibuka", "Segera", "Bertahap", "Ditutup"]
+          - name: aktif
+            label: Sorot sebagai Gelombang Aktif?
+            type: boolean
+            default: false
+          - name: deskripsi
+            label: Keterangan Singkat
+            type: text
+      - name: alur
+        label: Alur Pendaftaran
+        type: object
+        list: true
+        fields:
+          - name: nomor
+            label: Nomor Langkah (01, 02, dst)
+            type: string
+          - name: judul
+            label: Judul Langkah
+            type: string
+          - name: deskripsi
+            label: Deskripsi Langkah
+            type: text
+      - name: persyaratan
+        label: Persyaratan & Berkas Pendaftaran
+        type: string
+        list: true
+      - name: faq
+        label: Pertanyaan Umum (FAQ)
+        type: object
+        list: true
+        fields:
+          - name: tanya
+            label: Pertanyaan
+            type: string
+          - name: jawab
+            label: Jawaban
+            type: text
+
+  # ==========================================================================
+  # 2. GALERI KEGIATAN (TAMBAH / GANTI / HAPUS FOTO)
+  # ==========================================================================
+  - name: galeri
+    label: Galeri Foto Kegiatan
+    type: file
+    path: data/galeri.json
+    format: json
+    list: true
+    fields:
+      - name: gambar
+        label: Foto Kegiatan
+        type: image
+        options:
+          media: images
+        required: true
+      - name: judul
+        label: Judul Foto
+        type: string
+        required: true
+      - name: kategori
+        label: Kategori
+        type: select
+        options:
+          values:
+            - "Ibadah & Al-Qur'an"
+            - "Pramuka & Outbond"
+            - "Belajar & Edukasi"
+            - "Sosial & Lingkungan"
+        required: true
+      - name: deskripsi
+        label: Keterangan Foto
+        type: text
+
+  # ==========================================================================
+  # 3. FOTO UTAMA, PROGRAM, FASILITAS, STRUKTUR & KONTAK
+  # ==========================================================================
+  - name: sekolah
+    label: Foto Utama, Program & Profil
+    type: file
+    path: data/sekolah.json
+    format: json
+    fields:
+      - name: identitas
+        label: Identitas & Kontak Sekolah
+        type: object
+        fields:
+          - name: nama
+            label: Nama Sekolah
+            type: string
+          - name: subNama
+            label: Sub Nama / Jaringan
+            type: string
+          - name: badgeSingkat
+            label: Label Jaringan Singkat
+            type: string
+          - name: tagline
+            label: Tagline Footer
+            type: text
+          - name: logoGambar
+            label: Logo Sekolah
+            type: image
+            options:
+              media: images
+          - name: logoJsit
+            label: Logo JSIT
+            type: image
+            options:
+              media: images
+          - name: tahunBerdiri
+            label: Tahun Berdiri
+            type: string
+          - name: npsn
+            label: NPSN
+            type: string
+          - name: akreditasi
+            label: Akreditasi
+            type: string
+          - name: alamat
+            label: Alamat Lengkap (Kontak & Footer)
+            type: text
+          - name: alamatSingkat
+            label: Alamat (Halaman Profil)
+            type: text
+          - name: jamLayanan
+            label: Jam Layanan
+            type: string
+          - name: email
+            label: Email Sekolah
+            type: string
+          - name: googleMapsEmbed
+            label: URL Embed Google Maps
+            type: string
+          - name: googleMapsLink
+            label: Link Google Maps
+            type: string
+          - name: sosialMedia
+            label: Sosial Media
+            type: object
+            fields:
+              - name: instagram
+                label: URL Instagram
+                type: string
+              - name: instagramHandle
+                label: Username Instagram
+                type: string
+              - name: youtube
+                label: URL YouTube
+                type: string
+              - name: facebook
+                label: URL Facebook
+                type: string
+          - name: hakCipta
+            label: Nama Hak Cipta Footer
+            type: string
+
+      - name: whatsapp
+        label: Nomor WhatsApp Admin
+        type: object
+        fields:
+          - name: nomor
+            label: Nomor WA (awalan 62, tanpa spasi)
+            type: string
+          - name: nomorTampil
+            label: Nomor WA Tampil di Web
+            type: string
+          - name: namaAdmin
+            label: Nama Admin
+            type: string
+          - name: pesan
+            label: Pesan Otomatis
+            type: object
+            fields:
+              - name: umum
+                label: Pesan Umum
+                type: text
+              - name: ppdb
+                label: Pesan PPDB
+                type: text
+              - name: kunjungan
+                label: Pesan Jadwal Kunjungan
+                type: text
+
+      - name: hero
+        label: Banner Utama (Hero Beranda)
+        type: object
+        fields:
+          - name: judulSebelum
+            label: Judul Awal
+            type: string
+          - name: kataHighlight
+            label: Kata Bergantian (Highlight)
+            type: string
+            list: true
+          - name: deskripsi
+            label: Deskripsi Hero
+            type: text
+          - name: ctaUtamaLabel
+            label: Teks Tombol Utama
+            type: string
+          - name: ctaUtamaLink
+            label: Link Tombol Utama
+            type: string
+          - name: ctaSekunderLabel
+            label: Teks Tombol Kedua (WA)
+            type: string
+          - name: gambar
+            label: Foto Utama Hero (Cover)
+            type: image
+            options:
+              media: images
+          - name: gambarAlt
+            label: Deskripsi Singkat Foto Cover
+            type: string
+          - name: badgeKiriLabel
+            label: Label Badge Kecil Kiri
+            type: string
+          - name: badgeKiriNilai
+            label: Isi Badge Kecil Kiri
+            type: string
+
+      - name: statistik
+        label: Angka Keunggulan (Bawah Hero)
+        type: object
+        list: true
+        fields:
+          - name: angka
+            label: Angka
+            type: number
+          - name: prefix
+            label: Awalan (contoh 1:)
+            type: string
+          - name: suffix
+            label: Akhiran (contoh +, Juz, %)
+            type: string
+          - name: label
+            label: Judul Singkat
+            type: string
+          - name: sub
+            label: Keterangan
+            type: string
+          - name: aksen
+            label: Warna Angka
+            type: select
+            options:
+              values: [ink, orange, amber]
+
+      - name: profil
+        label: Profil, Foto Kolase, Visi-Misi & Sambutan
+        type: object
+        fields:
+          - name: judulBeranda
+            label: Judul Profil di Beranda
+            type: string
+          - name: ringkasanBeranda
+            label: Ringkasan Profil di Beranda
+            type: text
+          - name: collageFoto1
+            label: Foto Kolase Utama (Depan)
+            type: image
+            options:
+              media: images
+          - name: collageFoto1Alt
+            label: Alt Foto Kolase Utama
+            type: string
+          - name: collageFoto2
+            label: Foto Kolase Pendamping (Belakang)
+            type: image
+            options:
+              media: images
+          - name: collageFoto2Alt
+            label: Alt Foto Kolase Pendamping
+            type: string
+          - name: gambarGedung
+            label: Foto Kartu Identitas Sekolah
+            type: image
+            options:
+              media: images
+          - name: gambarGedungAlt
+            label: Alt Foto Identitas Sekolah
+            type: string
+          - name: sejarah
+            label: Paragraf Sejarah Sekolah
+            type: text
+            list: true
+          - name: visi
+            label: Visi Sekolah
+            type: text
+          - name: misi
+            label: Daftar Misi
+            type: text
+            list: true
+          - name: nilaiJsit
+            label: Nilai Karakter JSIT
+            type: object
+            list: true
+            fields:
+              - name: ikon
+                label: Nama Ikon
+                type: select
+                options:
+                  values: [sparkles, moon, heart, compass, book, shield, sun, users, layers, target, message, edit, home]
+              - name: judul
+                label: Judul
+                type: string
+              - name: sub
+                label: Subjudul
+                type: string
+              - name: deskripsi
+                label: Deskripsi
+                type: text
+          - name: kepalaSekolah
+            label: Sambutan Kepala Sekolah
+            type: object
+            fields:
+              - name: nama
+                label: Nama & Gelar
+                type: string
+              - name: jabatan
+                label: Jabatan
+                type: string
+              - name: foto
+                label: Foto Kepala Sekolah
+                type: image
+                options:
+                  media: images
+              - name: kutipanSingkat
+                label: Kutipan Singkat (Beranda)
+                type: text
+              - name: sambutan
+                label: Paragraf Sambutan (Profil)
+                type: text
+                list: true
+
+      - name: strukturOrganisasi
+        label: Struktur Organisasi & Guru
+        type: object
+        fields:
+          - name: ketuaYayasan
+            label: Ketua Yayasan
+            type: object
+            fields:
+              - name: jabatan
+                label: Jabatan
+                type: string
+              - name: nama
+                label: Nama & Gelar
+                type: string
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: guru
+          - name: komiteSekolah
+            label: Komite Sekolah
+            type: object
+            fields:
+              - name: jabatan
+                label: Jabatan
+                type: string
+              - name: nama
+                label: Nama
+                type: string
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: guru
+          - name: kepalaSekolah
+            label: Kepala Sekolah
+            type: object
+            fields:
+              - name: jabatan
+                label: Jabatan
+                type: string
+              - name: nama
+                label: Nama & Gelar
+                type: string
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: images
+          - name: waliKelas
+            label: Wali Kelas (1 – 6)
+            type: object
+            list: true
+            fields:
+              - name: jabatan
+                label: Jabatan
+                type: string
+              - name: nama
+                label: Nama & Gelar
+                type: string
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: guru
+          - name: guruMapel
+            label: Guru Mata Pelajaran
+            type: object
+            list: true
+            fields:
+              - name: jabatan
+                label: Bidang / Mapel
+                type: string
+              - name: nama
+                label: Daftar Nama Guru
+                type: string
+                list: true
+              - name: foto
+                label: Daftar Foto Guru
+                type: image
+                list: true
+                options:
+                  media: guru
+
+      - name: program
+        label: Program Unggulan & Ekstrakurikuler
+        type: object
+        fields:
+          - name: unggulan
+            label: Program Unggulan
+            type: object
+            list: true
+            fields:
+              - name: tag
+                label: Label Badge
+                type: string
+              - name: ikon
+                label: Nama Ikon
+                type: select
+                options:
+                  values: [book, moon, layers, sparkles, compass, heart, users, sun, target, shield, message, edit, home]
+              - name: gambar
+                label: Foto Program
+                type: image
+                options:
+                  media: images
+              - name: judul
+                label: Judul Program
+                type: string
+              - name: deskripsi
+                label: Deskripsi
+                type: text
+          - name: ekstrakurikuler
+            label: Ekstrakurikuler
+            type: object
+            list: true
+            fields:
+              - name: ikon
+                label: Nama Ikon
+                type: select
+                options:
+                  values: [compass, sun, target, sparkles, book, users, layers, heart, shield, edit, home, moon]
+              - name: nama
+                label: Nama Ekskul
+                type: string
+              - name: jadwal
+                label: Keterangan Singkat
+                type: string
+
+      - name: fasilitas
+        label: Fasilitas Sekolah
+        type: object
+        list: true
+        fields:
+          - name: tag
+            label: Label Badge
+            type: string
+          - name: ikon
+            label: Nama Ikon
+            type: select
+            options:
+              values: [home, moon, sun, shield, book, users, heart, sparkles, compass]
+          - name: gambar
+            label: Foto Fasilitas
+            type: image
+            options:
+              media: images
+          - name: nama
+            label: Nama Fasilitas
+            type: string
+          - name: keterangan
+            label: Keterangan
+            type: text
+
+      - name: testimoni
+        label: Testimoni Wali Murid
+        type: object
+        list: true
+        fields:
+          - name: sorotan
+            label: Judul Sorotan
+            type: string
+          - name: kutipan
+            label: Isi Testimoni
+            type: text
+          - name: nama
+            label: Nama Wali Murid
+            type: string
+          - name: peran
+            label: Keterangan (mis. Wali Murid Angkatan 2)
+            type: string
+          - name: foto
+            label: Foto Profil
+            type: image
+            options:
+              media: images

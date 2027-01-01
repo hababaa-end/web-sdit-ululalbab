@@ -49,7 +49,8 @@ window.SCHOOL_DATA = {
       instagram: "https://www.instagram.com/sdit.ululalbabkertosono/",
       instagramHandle: "@sdit.ululalbabkertosono",
       youtube: "https://www.youtube.com/@ulatvchannel961",
-      facebook: "https://www.facebook.com/sditululalbab.kertosono.9"
+      facebook: "https://www.facebook.com/sditululalbab.kertosono.9",
+      tiktok: "https://www.tiktok.com/@sdit.ululalbab.kertosono"
     },
     hakCipta: "SDIT Ulul Albab"
   },

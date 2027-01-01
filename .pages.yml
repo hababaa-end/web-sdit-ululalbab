@@ -245,6 +245,9 @@ content:
               - name: facebook
                 label: URL Facebook
                 type: string
+              - name: tiktok
+                label: URL TikTok
+                type: string
           - name: hakCipta
             label: Nama Hak Cipta Footer
             type: string

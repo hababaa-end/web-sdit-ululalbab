@@ -48,7 +48,7 @@ window.SCHOOL_DATA = {
     sosialMedia: {
       instagram: "https://www.instagram.com/sdit.ululalbabkertosono/",
       instagramHandle: "@sdit.ululalbabkertosono",
-      youtube: "https://youtube.com/@sditululalbab",
+      youtube: "https://www.youtube.com/@ulatvchannel961",
       facebook: "https://www.facebook.com/sditululalbab.kertosono.9"
     },
     hakCipta: "SDIT Ulul Albab"

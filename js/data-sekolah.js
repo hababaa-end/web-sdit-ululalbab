@@ -46,10 +46,10 @@ window.SCHOOL_DATA = {
     googleMapsEmbed: "https://maps.google.com/maps?q=SDIT+Ulul+Albab+Kertosono,+Jl.+KH.+Abdul+Fattah,+Dsn.+Mentaos,+Desa+Nglawak,+Kec.+Kertosono,+Kab.+Nganjuk&t=&z=16&ie=UTF8&iwloc=&output=embed",
     googleMapsLink: "https://maps.google.com/?q=SDIT+Ulul+Albab+Kertosono,+Jl.+KH.+Abdul+Fattah,+Dsn.+Mentaos,+Desa+Nglawak,+Kec.+Kertosono,+Kab.+Nganjuk",
     sosialMedia: {
-      instagram: "https://instagram.com/sditululalbab.official",
-      instagramHandle: "@sditululalbab.official",
+      instagram: "https://www.instagram.com/sdit.ululalbabkertosono/",
+      instagramHandle: "@sdit.ululalbabkertosono",
       youtube: "https://youtube.com/@sditululalbab",
-      facebook: "https://facebook.com/sditululalbab"
+      facebook: "https://www.facebook.com/sditululalbab.kertosono.9"
     },
     hakCipta: "SDIT Ulul Albab"
   },
@@ -245,7 +245,7 @@ window.SCHOOL_DATA = {
       },
       {
         jabatan: "Wali Kelas 6",
-        nama: "Agustin Reni FeraTania, S.Pd.",
+        nama: "Agustin Reni Fera Tania, S.Pd.",
         foto: "assets/images/guru/reni.jpg"
       }
     ],

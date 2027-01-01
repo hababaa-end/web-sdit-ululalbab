@@ -37,7 +37,7 @@ window.SCHOOL_DATA = {
     alamat: "Jl. KH. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk",
     alamatSingkat: "Jl. Kh. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk",
     jamLayanan: "Senin – Sabtu: 07.00 – 13.30 WIB",
-    email: "info@sditululalbab.sch.id",
+    email: "Ululalbabkertosono@gmail.com",
     /**
      * Cara ganti Peta Lokasi:
      * Buka Google Maps -> cari lokasi sekolah -> Bagikan -> Sematkan Peta ->
@@ -257,9 +257,14 @@ window.SCHOOL_DATA = {
         foto: ["assets/images/guru/yeni.jpg"]
       },
       {
+        jabatan: "Pendidikan Agama Islam",
+        nama: ["Muhammad Ridhwan, S.H.I."],
+        foto: ["assets/images/guru/ridwan.jpg"]
+      },
+      {
         jabatan: "Bahasa Arab",
-        nama: ["Muhammad Ridhwan, S.H.I.", "Ghufron Affandi"],
-        foto: ["assets/images/guru/ridwan.jpg", "assets/images/guru/gufron.jpg"]
+        nama: ["Ghufron Affandi"],
+        foto: ["assets/images/guru/gufron.jpg"]
       },
       {
         jabatan: "Qur'an Hadits",

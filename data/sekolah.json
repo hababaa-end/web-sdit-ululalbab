@@ -12,7 +12,7 @@
     "alamat": "Jl. KH. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk",
     "alamatSingkat": "Jl. Kh. Abdul Fattah, Dsn. Mentaos, Desa Nglawak, Kec. Kertosono, Kab. Nganjuk",
     "jamLayanan": "Senin – Sabtu: 07.00 – 13.30 WIB",
-    "email": "info@sditululalbab.sch.id",
+    "email": "Ululalbabkertosono@gmail.com",
     "googleMapsEmbed": "https://maps.google.com/maps?q=SDIT+Ulul+Albab+Kertosono,+Jl.+KH.+Abdul+Fattah,+Dsn.+Mentaos,+Desa+Nglawak,+Kec.+Kertosono,+Kab.+Nganjuk&t=&z=16&ie=UTF8&iwloc=&output=embed",
     "googleMapsLink": "https://maps.google.com/?q=SDIT+Ulul+Albab+Kertosono,+Jl.+KH.+Abdul+Fattah,+Dsn.+Mentaos,+Desa+Nglawak,+Kec.+Kertosono,+Kab.+Nganjuk",
     "sosialMedia": {
@@ -203,13 +203,20 @@
         ]
       },
       {
+        "jabatan": "Pendidikan Agama Islam",
+        "nama": [
+          "Muhammad Ridhwan, S.H.I."
+        ],
+        "foto": [
+          "assets/images/guru/ridwan.jpg"
+        ]
+      },
+      {
         "jabatan": "Bahasa Arab",
         "nama": [
-          "Muhammad Ridhwan, S.H.I.",
           "Ghufron Affandi"
         ],
         "foto": [
-          "assets/images/guru/ridwan.jpg",
           "assets/images/guru/gufron.jpg"
         ]
       },

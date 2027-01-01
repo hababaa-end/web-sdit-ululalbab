@@ -2719,7 +2719,7 @@
 .org-row-mapel {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  max-width: 880px;
+  max-width: 980px;
 }
 
 .org-branch-item {
@@ -2910,7 +2910,7 @@
 
   /* Grid zero-gap + padding cell => garis horizontal & siku 100% presisi tanpa offset */
   .org-row-mapel {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
   }
 

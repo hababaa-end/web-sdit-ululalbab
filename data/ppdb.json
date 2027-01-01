@@ -20,15 +20,15 @@
     {
       "nama": "Gelombang 1 (Inden)",
       "periode": "Januari – Maret",
-      "status": "Sedang Dibuka",
-      "aktif": true,
+      "status": "Ditutup",
+      "aktif": false,
       "deskripsi": "Kesempatan awal untuk berkonsultasi, survey sekolah lebih leluasa, dan memastikan kuota kelas."
     },
     {
       "nama": "Gelombang 2 (Reguler)",
       "periode": "April – Juni",
-      "status": "Segera",
-      "aktif": false,
+      "status": "Sedang Dibuka",
+      "aktif": true,
       "deskripsi": "Dibuka selama kuota rombongan belajar kelas 1 masih tersedia."
     },
     {

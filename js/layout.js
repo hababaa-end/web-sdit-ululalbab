@@ -254,10 +254,31 @@
     if (waSlot) {
       const waContext = activePage === "ppdb" ? "ppdb" : "umum";
       waSlot.innerHTML =
-        '<a class="wa-float" href="' + buildWhatsAppUrl(waContext) + '" target="_blank" rel="noopener noreferrer" aria-label="Chat ' + escapeHtml(wa.namaAdmin) + ' di WhatsApp">' +
+        '<a class="wa-float' + (isHome ? " is-hidden" : "") + '" href="' + buildWhatsAppUrl(waContext) + '" target="_blank" rel="noopener noreferrer" aria-label="Chat ' + escapeHtml(wa.namaAdmin) + ' di WhatsApp">' +
         getIcon("whatsapp") +
         '<span class="wa-float-label">Tanya Admin</span>' +
         "</a>";
+
+      const waFloat = waSlot.querySelector(".wa-float");
+      if (waFloat) {
+        let footerVisible = false;
+        const updateWaVisibility = function () {
+          const hideForHero = isHome && window.scrollY < 260;
+          waFloat.classList.toggle("is-hidden", hideForHero || footerVisible);
+        };
+        window.addEventListener("scroll", updateWaVisibility, { passive: true });
+        if (footerEl && typeof IntersectionObserver !== "undefined") {
+          const footerObs = new IntersectionObserver(
+            function (entries) {
+              footerVisible = entries.some(function (entry) { return entry.isIntersecting; });
+              updateWaVisibility();
+            },
+            { threshold: 0.05 }
+          );
+          footerObs.observe(footerEl);
+        }
+        updateWaVisibility();
+      }
     }
   }
 

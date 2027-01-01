@@ -900,7 +900,11 @@ ul, ol {
   background-color: var(--ink-950);
   color: #D6D3D1;
   padding-top: var(--space-16);
-  padding-bottom: var(--space-8);
+  padding-bottom: calc(var(--space-8) + 12px);
+}
+
+section[id] {
+  scroll-margin-top: 96px;
 }
 
 .footer-grid {
@@ -1068,7 +1072,14 @@ ul, ol {
   font-weight: 600;
   box-shadow: 0 10px 24px rgba(22, 163, 74, 0.34);
   transition: transform var(--dur-fast) var(--ease-spring),
-    background-color var(--dur-fast) var(--ease-out);
+    background-color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.wa-float.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
 }
 
 .wa-float::before {

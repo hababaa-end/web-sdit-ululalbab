@@ -475,7 +475,7 @@ content:
                 label: Foto
                 type: image
                 options:
-                  media: images
+                  media: guru
           - name: waliKelas
             label: Wali Kelas (1 – 6)
             type: object

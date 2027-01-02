@@ -99,6 +99,31 @@
     return getIcon("shield");
   }
 
+  const isProdHost =
+    window.location.hostname === "sditululalbabkertosono.sch.id" ||
+    window.location.hostname.endsWith(".pages.dev");
+
+  /**
+   * Memakai URL canonical bersih (/, /profil, /ppdb) di domain produksi
+   * sambil tetap mendukung file *.html saat preview lokal.
+   */
+  function pageUrl(fileOrPath) {
+    const raw = String(fileOrPath || "");
+    if (!isProdHost) return raw;
+    const map = {
+      "index.html": "/",
+      "profil.html": "/profil",
+      "ppdb.html": "/ppdb"
+    };
+    const hashIdx = raw.indexOf("#");
+    const base = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+    const hash = hashIdx >= 0 ? raw.slice(hashIdx) : "";
+    if (Object.prototype.hasOwnProperty.call(map, base)) {
+      return map[base] + hash;
+    }
+    return raw;
+  }
+
   function renderLayout(activePage) {
     const data = window.SCHOOL_DATA;
     if (!data) return;
@@ -106,9 +131,12 @@
     const id = data.identitas;
     const wa = data.whatsapp;
     const isHome = activePage === "beranda";
-    const programHref = isHome ? "#program" : "index.html#program";
-    const galeriHref = isHome ? "#galeri" : "index.html#galeri";
-    const kontakHref = isHome ? "#kontak" : "index.html#kontak";
+    const homeHref = pageUrl("index.html");
+    const profilHref = pageUrl("profil.html");
+    const ppdbHref = pageUrl("ppdb.html");
+    const programHref = isHome ? "#program" : pageUrl("index.html#program");
+    const galeriHref = isHome ? "#galeri" : pageUrl("index.html#galeri");
+    const kontakHref = isHome ? "#kontak" : pageUrl("index.html#kontak");
 
     const pageTitleMap = {
       beranda: id.nama + " — " + id.subNama,
@@ -120,8 +148,8 @@
     }
 
     const navItems = [
-      { key: "beranda", label: "Beranda", href: "index.html" },
-      { key: "profil", label: "Profil & Struktur", href: "profil.html" },
+      { key: "beranda", label: "Beranda", href: homeHref },
+      { key: "profil", label: "Profil & Struktur", href: profilHref },
       { key: "program", label: "Program", href: programHref },
       { key: "galeri", label: "Galeri", href: galeriHref },
       { key: "kontak", label: "Kontak", href: kontakHref }
@@ -133,7 +161,7 @@
       headerEl.className = isHome ? "site-header site-header--hero" : "site-header";
       headerEl.innerHTML =
         '<div class="container nav-inner">' +
-        '  <a href="index.html" class="brand" aria-label="Beranda ' + escapeHtml(id.nama) + '">' +
+        '  <a href="' + homeHref + '" class="brand" aria-label="Beranda ' + escapeHtml(id.nama) + '">' +
         '    <span class="brand-logos">' +
         '      <span class="' + brandMarkClass + '">' + getBrandMark(id) + "</span>" +
         '      <span class="nav-jsit-mark brand-jsit-mark--mobile" aria-hidden="true">' + getJsitMark(id) + "</span>" +
@@ -153,7 +181,7 @@
           })
           .join("") +
         "    </nav>" +
-        '    <a href="ppdb.html" class="btn btn--primary btn--sm"' + (activePage === "ppdb" ? ' aria-current="page"' : "") + ">Info PPDB</a>" +
+        '    <a href="' + ppdbHref + '" class="btn btn--primary btn--sm"' + (activePage === "ppdb" ? ' aria-current="page"' : "") + ">Info PPDB</a>" +
         "  </div>" +
         '  <div class="nav-jsit" aria-label="Jaringan Sekolah Islam Terpadu">' +
         '    <span class="nav-jsit-text">Jaringan Sekolah<br>Islam Terpadu</span>' +
@@ -169,7 +197,7 @@
         '<div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>' +
         '<aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu navigasi mobile" aria-hidden="true">' +
         '  <div class="mobile-drawer-head">' +
-        '    <a href="index.html" class="brand">' +
+        '    <a href="' + homeHref + '" class="brand">' +
         '      <span class="' + brandMarkClass + '">' + getBrandMark(id) + "</span>" +
         '      <span class="brand-text">' +
         '        <span class="brand-name">' + escapeHtml(id.nama) + "</span>" +
@@ -187,10 +215,10 @@
             return '<a class="mobile-nav-link' + activeCls + '" href="' + item.href + '">' + escapeHtml(item.label) + "</a>";
           })
           .join("") +
-        '    <a class="mobile-nav-link' + (activePage === "ppdb" ? " is-active" : "") + '" href="ppdb.html">Info PPDB ' + escapeHtml(data.ppdb.tahunAjaran) + "</a>" +
+        '    <a class="mobile-nav-link' + (activePage === "ppdb" ? " is-active" : "") + '" href="' + ppdbHref + '">Info PPDB ' + escapeHtml(data.ppdb.tahunAjaran) + "</a>" +
         "  </nav>" +
         '  <div class="mobile-drawer-actions">' +
-        '    <a href="ppdb.html" class="btn btn--primary">Info & Alur PPDB</a>' +
+        '    <a href="' + ppdbHref + '" class="btn btn--primary">Info & Alur PPDB</a>' +
         '    <a href="' + buildWhatsAppUrl("ppdb") + '" target="_blank" rel="noopener noreferrer" class="btn btn--wa">' +
         getIcon("whatsapp") + " Tanya Admin via WA" +
         "    </a>" +
@@ -209,7 +237,7 @@
         '<div class="container">' +
         '  <div class="footer-grid">' +
         '    <div class="footer-brand">' +
-        '      <a href="index.html" class="brand">' +
+        '      <a href="' + homeHref + '" class="brand">' +
         '        <span class="' + brandMarkClass + '">' + getBrandMark(id) + "</span>" +
         '        <span class="brand-text">' +
         '          <span class="brand-name">' + escapeHtml(id.nama) + "</span>" +
@@ -222,11 +250,11 @@
         '    <div>' +
         '      <h3 class="footer-title">Navigasi Cepat</h3>' +
         '      <ul class="footer-links">' +
-        '        <li><a href="index.html">Beranda</a></li>' +
-        '        <li><a href="profil.html">Profil & Struktur Organisasi</a></li>' +
+        '        <li><a href="' + homeHref + '">Beranda</a></li>' +
+        '        <li><a href="' + profilHref + '">Profil & Struktur Organisasi</a></li>' +
         '        <li><a href="' + programHref + '">Program & Ekstrakurikuler</a></li>' +
         '        <li><a href="' + galeriHref + '">Fasilitas & Galeri Kegiatan</a></li>' +
-        '        <li><a href="ppdb.html">Info PPDB ' + escapeHtml(data.ppdb.tahunAjaran) + "</a></li>" +
+        '        <li><a href="' + ppdbHref + '">Info PPDB ' + escapeHtml(data.ppdb.tahunAjaran) + "</a></li>" +
         "      </ul>" +
         "    </div>" +
         '    <div>' +
@@ -330,6 +358,7 @@
   window.SchoolSite = {
     escapeHtml: escapeHtml,
     buildWhatsAppUrl: buildWhatsAppUrl,
+    pageUrl: pageUrl,
     getIcon: getIcon,
     getBrandMark: getBrandMark,
     renderLayout: renderLayout

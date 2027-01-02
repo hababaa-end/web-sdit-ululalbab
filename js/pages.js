@@ -120,7 +120,7 @@
       "      </div>" +
       '      <p class="hero-scene-desc">' + esc(hero.deskripsi) + "</p>" +
       '      <div class="hero-scene-actions">' +
-      '        <a href="' + esc(hero.ctaUtamaLink) + '" class="btn btn--primary btn--lg">' + esc(hero.ctaUtamaLabel) + " " + icon("arrowRight") + "</a>" +
+      '        <a href="' + esc(site.pageUrl(hero.ctaUtamaLink)) + '" class="btn btn--primary btn--lg">' + esc(hero.ctaUtamaLabel) + " " + icon("arrowRight") + "</a>" +
       '        <a href="' + waUrl("umum") + '" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--lg">' + icon("whatsapp") + " " + esc(hero.ctaSekunderLabel) + "</a>" +
       "      </div>" +
       "    </div>" +
@@ -209,7 +209,7 @@
       '            <div class="leaders-dock-sub">Bagan struktur organisasi & wali kelas</div>' +
       "          </div>" +
       "        </div>" +
-      '        <a href="profil.html" class="btn btn--secondary btn--sm">Lihat Profil Lengkap ' + icon("arrowRight") + "</a>" +
+      '        <a href="' + site.pageUrl("profil.html") + '" class="btn btn--secondary btn--sm">Lihat Profil Lengkap ' + icon("arrowRight") + "</a>" +
       "      </div>" +
       "    </div>" +
       "  </div>" +
@@ -415,7 +415,7 @@
       '          <p class="cta-banner-desc">' + esc(data.ppdb.ringkasanBeranda) + "</p>" +
       "        </div>" +
       '        <div class="cta-banner-actions">' +
-      '          <a href="ppdb.html" class="btn btn--primary btn--lg">Lihat Info PPDB Selengkapnya ' + icon("arrowRight") + "</a>" +
+      '          <a href="' + site.pageUrl("ppdb.html") + '" class="btn btn--primary btn--lg">Lihat Info PPDB Selengkapnya ' + icon("arrowRight") + "</a>" +
       '          <a href="' + waUrl("ppdb") + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--lg">' + icon("whatsapp") + " Chat Admin PPDB via WA</a>" +
       "        </div>" +
       "      </div>" +
@@ -441,7 +441,7 @@
       "          </div>" +
       '          <div style="display:flex; flex-wrap:wrap; gap:10px;">' +
       '            <a href="' + waUrl("kunjungan") + '" target="_blank" rel="noopener noreferrer" class="btn btn--wa">' + icon("whatsapp") + " Jadwalkan Kunjungan</a>" +
-      '            <a href="ppdb.html" class="btn btn--outline-light">Alur Pendaftaran</a>' +
+      '            <a href="' + site.pageUrl("ppdb.html") + '" class="btn btn--outline-light">Alur Pendaftaran</a>' +
       "          </div>" +
       "        </div>" +
 
@@ -517,7 +517,7 @@
       '<section class="page-header">' +
       '  <div class="container">' +
       '    <nav class="breadcrumb" aria-label="Breadcrumb">' +
-      '      <a href="index.html">Beranda</a>' +
+      '      <a href="' + site.pageUrl("index.html") + '">Beranda</a>' +
       '      <span aria-hidden="true">/</span>' +
       "      <span>Profil & Struktur Organisasi</span>" +
       "    </nav>" +
@@ -748,7 +748,7 @@
       '          <p class="cta-banner-desc">Ayah dan bunda dapat membaca alur pendaftaran PPDB atau langsung menjadwalkan kunjungan santai ke sekolah bersama admin kami.</p>' +
       "        </div>" +
       '        <div class="cta-banner-actions">' +
-      '          <a href="ppdb.html" class="btn btn--primary btn--lg">Lihat Info PPDB ' + icon("arrowRight") + "</a>" +
+      '          <a href="' + site.pageUrl("ppdb.html") + '" class="btn btn--primary btn--lg">Lihat Info PPDB ' + icon("arrowRight") + "</a>" +
       '          <a href="' + waUrl("kunjungan") + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--lg">' + icon("whatsapp") + " Jadwalkan Kunjungan</a>" +
       "        </div>" +
       "      </div>" +
@@ -774,7 +774,7 @@
       '<section class="page-header">' +
       '  <div class="container">' +
       '    <nav class="breadcrumb" aria-label="Breadcrumb">' +
-      '      <a href="index.html">Beranda</a>' +
+      '      <a href="' + site.pageUrl("index.html") + '">Beranda</a>' +
       '      <span aria-hidden="true">/</span>' +
       "      <span>PPDB</span>" +
       "    </nav>" +

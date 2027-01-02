@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sdit-ululalbab.pages.dev/sitemap.xml
+Sitemap: https://sditululalbabkertosono.sch.id/sitemap.xml
